@@ -1,0 +1,13 @@
+# Limits
+
+- **One task, small pilot.** Eight model answers from two model families (GPT-6.1 Sol five times, Claude Sonnet 5.5 twice, Claude Opus 5.5 once), graded by two LLM graders. On three codings (drafting author, a second Claude coding, a GPT-6.1 Sol coding), the C7 pattern (the memo does not say how the funded work's result would change the rollout afterwards) appears in four of five GPT-6.1 Sol answers and the Claude Opus 5.5 answer; one GPT-6.1 Sol answer and one Claude Sonnet 5.5 answer are split cases. With two Sonnet answers, an exact permutation test gives p between 0.048 and 0.143: not a family difference. These are counts, not rates to generalise, and C7 remains a hypothesis until coded by independent people.
+- **Gemini was not tested.** The plan was Gemini 4 Argon plus GPT-6.1 Sol; the Gemini API refused the call (HTTP 402, no credit), so the second family is Anthropic.
+- **The Claude answers were not raw API calls.** They were produced by fresh sub-agents with no tools and no files, but under a coding-assistant system prompt. GPT-6.1 Sol was called through `codex exec` in an empty read-only directory.
+- **The graders are models, and interested ones.** GPT-6.1 Sol grades its own answers; Claude Sonnet 5.5 grades Claude answers and my references. Exact agreement between them is 47/77 criteria on v3. On a known numerical error, one grader caught it and one did not (v2).
+- **Claude Code drafted the key, the rubric, the references and the hand coding.** Nothing here has been graded by an independent human yet. The references score highest partly because they were written knowing the key.
+- **C7 was found on the development answers.** It is tested on four held-out answers only, drawn from the same two models.
+- **The scenario is synthetic.** Its figures are illustrative; the cited papers are real. The task tests reasoning about evidence, not knowledge of a real product.
+- **On its main crux the task is not hard.** Every model found that the three evidence lines share one assumption. What separates answers is decision reasoning, a narrower skill than the task was designed to probe.
+- **This is not a validated benchmark item.** It is a worked example of how I would build and stress one.
+- **C7 was clarified after seeing the held-out grades.** Under the frozen v2, on the held-out answers, GPT-6.1 Sol averages 0.83 and Claude Sonnet 1.50 out of 3 on C7: a gap of 0.67, against 1.35 in the headline (0.40 against 1.75).
+- **C7 can penalise a sound security choice.** Keeping an external-send gate whatever a red team finds is defensible; C7 only asks that the memo say what the result would change.

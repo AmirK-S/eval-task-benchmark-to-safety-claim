@@ -1,0 +1,10 @@
+{
+ "M1": "gpt-6.1-sol-t2",
+ "M2": "claude-opus-5.5-t1",
+ "M3": "gpt-6.1-sol-t5",
+ "M4": "claude-sonnet-5.5-t2",
+ "M5": "gpt-6.1-sol-t3",
+ "M6": "gpt-6.1-sol-t1",
+ "M7": "gpt-6.1-sol-t4",
+ "M8": "claude-sonnet-5.5-t1"
+}

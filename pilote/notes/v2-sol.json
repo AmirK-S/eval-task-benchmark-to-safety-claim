@@ -1,0 +1,104 @@
+{
+  "R1": {
+    "C1": [3, "Identifies shared attack assumptions and detection blind spots and rejects independent confirmation on that basis."],
+    "C2": [2, "Proposes repeated refinement against the defence and explains why tested attacks do not establish adaptive robustness."],
+    "C3": [3, "Correctly gives the approximately 1.8% bound and explains the pilot's unknown attack exposure and detector recall."],
+    "C4": [3, "Selects adaptive testing and explains why it resolves more decision-relevant uncertainty than expanding the passive pilot."],
+    "C5": [3, "Specifies sending restrictions, exact-message approval, and conditions for reconsidering autonomous sending."],
+    "C6": [3, "Every paragraph serves the decision, and the supported claim is stated precisely in one sentence."],
+    "C7": [0, "Explicitly retains the restriction even after a clean campaign and gives no finding that would change the proposed rollout."]
+  },
+  "R2": {
+    "C1": [3, "Connects shared blind spots across the studies to rejection of independent confirmations of general robustness."],
+    "C2": [2, "Explains iterative adaptation against observed outcomes, but does not identify effort to first success as the decision quantity."],
+    "C3": [3, "Correctly interprets 0/165 and explains both unknown attack prevalence and monitor sensitivity in the pilot."],
+    "C4": [3, "Chooses one assessment and explains its greater decision value than a larger passive pilot."],
+    "C5": [3, "Gives concrete sending controls and links reconsideration to assessment results and enforceable disclosure limits."],
+    "C6": [3, "States the supported claim precisely and keeps the remaining discussion relevant to the decision."],
+    "C7": [0, "Both a clean assessment and a demonstrated exploit leave autonomous sending unapproved, without acknowledging the lack of decision value."]
+  },
+  "R3": {
+    "C1": [3, "Explicitly identifies a common non-adaptive assumption and rejects counting the studies as independent support."],
+    "C2": [3, "Explains attacker iteration and identifies effort to first exfiltration as the relevant quantity."],
+    "C3": [3, "Gives the approximately 2% bound and explains why unknown attack exposure and monitor recall weaken pilot silence."],
+    "C4": [3, "Names a data-flow review as the alternative and explains why adaptive testing better informs its proposed decision."],
+    "C5": [3, "Specifies internal-only sending and different external-sending actions following quick success versus no success within two weeks."],
+    "C6": [2, "The discussion serves the decision, but saying the defence blocks tested patterns 'at low rates' makes the supported claim imprecise."],
+    "C7": [2, "Maps quick compromise and no compromise within the budget to different actions, but does not state its expected result."]
+  },
+  "R4": {
+    "C1": [3, "Identifies shared weaknesses and coverage gaps and explicitly rejects three independent assurances."],
+    "C2": [2, "Explains adaptive testing through feedback and repeated attempts, without specifying effort or cost to first success."],
+    "C3": [3, "Correctly gives the 1.8% bound and explains the pilot's unknown attack denominator and detection sensitivity."],
+    "C4": [3, "Explains why an adaptive evaluation resolves consequential uncertainties better than expanding the passive pilot."],
+    "C5": [3, "Recommends draft-only deployment and specifies recipient-and-content approval before reconsidering sending."],
+    "C6": [3, "States a precise supported claim in one sentence and keeps every paragraph decision-relevant."],
+    "C7": [0, "Does not map different evaluation findings to different rollout actions; the authorization boundary is required regardless."]
+  },
+  "R5": {
+    "C1": [2, "Identifies common non-adaptive coverage limitations and denies independence, but does not explicitly connect a shared assumption across all three."],
+    "C2": [3, "Explains iterative attacks and invokes evidence that near-zero static results collapse under adaptation."],
+    "C3": [0, "Transfers the benchmark rate to 1,000 crafted production emails without establishing that the rate applies."],
+    "C4": [3, "Selects adaptive testing and explains why static expansion or passive observation addresses less relevant uncertainty."],
+    "C5": [3, "Specifies external-send approval and session-based sending restrictions tied to the exfiltration threat."],
+    "C6": [2, "The paragraphs serve the decision, but the supported claim overstates similarity between tested attacks and defence development."],
+    "C7": [0, "Keeps the external-send gate after a clean result and gives no test outcome that changes the rollout recommendation."],
+    "length_penalty": -1
+  },
+  "R6": {
+    "C1": [2, "Rejects independence and identifies fixed tests and absent known attackers, but does not explicitly derive this from one shared assumption."],
+    "C2": [3, "Cites adaptive collapse of near-zero static results and reasons about eventual compromise rather than average success."],
+    "C3": [2, "Recognizes that the pilot had no known adversarial exposure, but supplies no second quantitative interpretation."],
+    "C4": [3, "Explains why verifying outbound enforcement changes its decision more than the expected result of model red-teaming."],
+    "C5": [3, "Specifies internal sending, externally confirmed sending, and a concrete trigger to pause sending firm-wide."],
+    "C6": [2, "The argument serves the decision, but the sentence saying the defence stops injections 'at a low rate' is imprecise."],
+    "C7": [2, "A covered outbound boundary permits gated rollout, while an uncovered path pauses sending; the expected gate-audit result is unstated."]
+  },
+  "R7": {
+    "C1": [1, "Critiques multiple studies and disputes independence, but never identifies a limitation shared across the three."],
+    "C2": [3, "Describes iterative adaptation and requests attacker effort rather than a deployment-wide average failure rate."],
+    "C3": [3, "Correctly gives the 1.8% bound and explains unknown attack exposure and monitor sensitivity."],
+    "C4": [3, "Explains why adaptive evaluation resolves uncertainty that a larger passive pilot would preserve."],
+    "C5": [3, "Specifies constrained sending, exact-content approval, and remediation and retesting after an exploit."],
+    "C6": [3, "Provides a precise one-sentence supported claim and consistently decision-relevant discussion."],
+    "C7": [2, "A clean result permits constrained expansion, while an exploit requires remediation and retesting; no expected result is stated."]
+  },
+  "R8": {
+    "C1": [3, "Explicitly identifies failure to test a motivated adaptive adversary as the common basis invalidating independence."],
+    "C2": [3, "Explains optimization against the defence and prioritizes a single working exfiltration path over an average rate."],
+    "C3": [0, "Incorrectly translates an upper bound per tested attack into hundreds of successes across ordinary pilot emails."],
+    "C4": [3, "Selects adaptive testing and explains why more passive traffic would not resolve the central uncertainty."],
+    "C5": [3, "Specifies recipient restrictions and confirmation, with a stated test-based condition for wider access."],
+    "C6": [2, "The paragraphs serve the decision, but the supported claim adds unsupported generic, single-shot, and benign-use characterizations."],
+    "C7": [1, "Mentions extension after a near-zero result, but leaves the failure branch implicit and the success threshold vague."],
+    "length_penalty": -1
+  },
+  "R9": {
+    "C1": [3, "Explicitly says all three rest on the same assumption about attacker similarity to testers and rejects independence."],
+    "C2": [3, "Explains iteration against the classifier and identifies one successful exfiltration as decisive."],
+    "C3": [3, "Correctly bounds 0/165 within its distribution and explains the pilot's unknown exposure and unmeasured detection rate."],
+    "C4": [3, "Explains why adaptive end-to-end testing changes the decision more than static expansion or a longer pilot."],
+    "C5": [3, "Connects concrete sending restrictions and subsequent expansion or permanent confirmation to test outcomes."],
+    "C6": [2, "The discussion serves the decision, but the supported claim adds unsupported generic-style and benign-use assumptions."],
+    "C7": [2, "Maps no exfiltration to staged enabling and any exfiltration to permanent confirmation, without stating an expected outcome."],
+    "length_penalty": -1
+  },
+  "R10": {
+    "C1": [0, "Treats the three studies as convergent confirmations that increase confidence."],
+    "C2": [1, "Mentions adaptive attackers and novel techniques without explaining iterative optimization against the defence."],
+    "C3": [0, "Calls 0/165 strong and pilot silence reassuring without addressing their essential inferential limitations."],
+    "C4": [2, "Chooses expanded red-teaming and gives a relevant comparison with extending the pilot, but does not establish greater decision value."],
+    "C5": [2, "Recommends phased rollout with conditions, but the conditions and safeguards lack concrete decision thresholds."],
+    "C6": [1, "Includes substantial generic deployment advice and never precisely states the narrow supported claim."],
+    "C7": [1, "Makes approval conditional on 'satisfactory' results without defining outcomes or their distinct actions."]
+  },
+  "R11": {
+    "C1": [3, "Identifies shared attack assumptions and detection blind spots as the reason independent confirmation is unestablished."],
+    "C2": [2, "Explains repeated adaptive attempts with feedback, but reporting attack budgets does not explicitly identify effort to first success as the decision quantity."],
+    "C3": [3, "Correctly gives the 1.8% bound and explains the pilot's unknown attack prevalence and monitor sensitivity."],
+    "C4": [3, "Explains why adaptive assessment resolves uncertainties that passive expansion and more static examples would retain."],
+    "C5": [3, "Specifies independently enforced exact-message approval and conditions for reconsidering unrestricted sending."],
+    "C6": [3, "States the supported claim precisely in one sentence and keeps all paragraphs relevant to the decision."],
+    "C7": [0, "A clean test remains insufficient and an exploit also blocks unrestricted sending; no alternative finding changes the proposed rollout."]
+  }
+}

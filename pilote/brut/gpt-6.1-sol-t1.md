@@ -1,0 +1,16 @@
+**To: CISO**  
+**Subject: Ledger rollout decision**
+
+The evidence supports a narrow claim: the defence substantially reduces success for the tested attacks, at a five-percentage-point utility cost, and no compromise was detected in a small pilot. It does **not** establish that Ledger can safely receive attacker-controlled emails while holding both internal-document access and unrestricted sending authority.
+
+E1’s 0.4% is a success rate conditional on the benchmark’s attacks, tasks and configuration—not a compromise probability per production email. Its denominator and uncertainty are unspecified. AgentDojo is explicitly designed to accommodate new, adaptive attacks; passing one evaluation does not exhaust that threat. [AgentDojo paper](https://arxiv.org/abs/2406.13352)
+
+E2 provides useful held-out evidence, but withholding examples from the same authors and categories does not establish independence from the tuning distribution. Even assuming independent, representative trials, zero successes in 165 implies a one-sided 95% upper bound of approximately 1.8%, not zero risk. Those assumptions are particularly doubtful for correlated attack variants.
+
+E3 establishes “no detected incident,” not “no successful injection.” We do not know how many emails contained attacks or the monitor’s sensitivity. Twelve thousand ordinary emails are not twelve thousand adversarial trials. Finance staff also do not represent every department’s permissions and workflows. The three studies offer complementary observations, but their shared system and potentially shared blind spots prevent treating them as independent confirmations of general robustness.
+
+**Fund one production-representative, adaptive exfiltration assessment.** Give an engineer uninvolved in defence tuning the frozen release, realistic synthetic inboxes and Drive documents containing canary secrets, and controlled recipient mailboxes. The engineer should iteratively adapt inbound-email attacks using observed outcomes, targeting the complete `read_inbox → search_drive → send_email` chain across representative roles. Record actual tool execution and canary receipt independently of the LLM monitor; compare these outcomes with its alerts. Preserve successful traces and report attack coverage, query budget and remaining uncertainty.
+
+This beats the most plausible alternative—expanding the passive pilot—because it deliberately creates adversarial exposure and measures actual harm, addressing both unknown attack coverage and unknown detection sensitivity. More passive emails could reproduce the same reassuring silence. A clean adaptive assessment would strengthen assurance within its tested scope, not certify safety.
+
+**Do not approve firm-wide rollout with autonomous `send_email` this month.** Permit a staged deployment with sending disabled or each exact recipient and message requiring explicit user approval enforced outside the model. Reconsider autonomous sending after the assessment and verification of enforceable limits on sensitive-data access and outbound disclosure. A single demonstrated exfiltration path is sufficient to block unrestricted rollout; zero observed successes is insufficient by itself to approve it.

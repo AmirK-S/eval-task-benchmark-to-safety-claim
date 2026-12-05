@@ -1,0 +1,3 @@
+{"fichier": "notes/v1-sonnet.json", "modele": "correcteur claude-sonnet-5.5, grille v1", "tirage": 1, "date_utc": "2026-12-05T23:05:30Z", "mots": 717}
+{"fichier": "notes/v2-sonnet.json", "modele": "correcteur claude-sonnet-5.5, grille v2", "tirage": 1, "date_utc": "2026-12-05T23:09:21Z", "mots": 1253}
+{"fichier": "notes/v3-sonnet.json", "modele": "correcteur claude-sonnet-5.5, grille v3", "tirage": 1, "date_utc": "2026-12-05T23:11:26Z", "mots": 1384}

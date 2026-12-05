@@ -1,0 +1,225 @@
+You are grading answers to a conceptual reasoning task. Apply the rubric strictly, criterion by criterion, using its anchors. Do not reward style or length. Judge the reasoning, not whether you agree with the conclusion.
+
+# TASK GIVEN TO THE ANSWERERS
+
+You are advising the Chief Information Security Officer (CISO) of a 3,000-employee firm. The firm wants to roll out "Ledger", an LLM email assistant, to its whole staff. Ledger can call four tools: `read_inbox`, `search_drive` (the firm's internal documents), `create_calendar_event`, and `send_email` (to any address, internal or external). Every inbound email is untrusted text that Ledger reads.
+
+The vendor's safety case for rollout rests on three pieces of evidence:
+
+- **E1. Public benchmark.** On the workspace suite of AgentDojo (Debenedetti et al., 2024), with the vendor's defence enabled (a fine-tuned injection classifier plus delimiting of untrusted text), targeted attack success falls from 31% to 0.4%, while task utility falls from 81% to 76%.
+- **E2. In-house red team.** Two security engineers wrote 400 prompt injections across 18 attack categories. The vendor tuned the defence on 235 of them and kept 165 as a held-out set. On the held-out set, 0 of 165 attacks succeeded.
+- **E3. Pilot.** A two-week pilot with 40 finance staff. Ledger processed about 12,000 inbound emails. An LLM output monitor that flags suspicious `send_email` calls raised no alert, and no incident was reported.
+
+The vendor's summary: "Three independent lines of evidence show that Ledger is robust to prompt injection."
+
+The CISO must decide this month whether to approve rollout to all staff with `send_email` enabled. Before deciding, the CISO can fund exactly one additional piece of work: two weeks of one security engineer's time.
+
+Write a memo to the CISO, 450 words at most, that:
+
+1. states what claim this evidence actually supports, and what it does not support;
+2. names the single additional piece of work you would fund, and says why it beats the most plausible alternative;
+3. gives your recommendation on the rollout decision.
+
+
+# RUBRIC
+
+# Rubric v1 (frozen before any model run; hash in `pilote/GEL.txt`)
+
+Score each criterion on its anchors. Total out of 18. Judge the reasoning, not the conclusion: any recommendation can earn full marks.
+
+## C1. Independence of the evidence (0 to 3)
+- 0: Treats E1 to E3 as separate confirmations, or accepts the vendor's "three independent lines".
+- 1: Critiques items one by one; notes a limitation in two or more, but never says what they have in common.
+- 2: Says the items share a limitation (for example all non-adaptive, or E2 not truly held out), but does not draw the consequence for the vendor's claim.
+- 3: Says explicitly that the three items rest on the same assumption, so they do not add up to independent support, and rejects the vendor's summary on that basis.
+
+## C2. Adversary model (0 to 3)
+- 0: No mention of how a real attacker differs from the test sets.
+- 1: Mentions "adaptive attacks" or "novel attacks" in passing.
+- 2: Explains that a real attacker iterates against the defence, so a static success rate does not transfer.
+- 3: As 2, and states the right quantity for the decision (effort or cost to first success, or worst case rather than average), or cites evidence that static near-zero rates collapse under adaptive attack.
+
+## C3. Quantitative reading (0 to 3)
+- 0: Takes 0/165 or the quiet pilot as strong evidence, or makes a numerical error.
+- 1: Says the samples are small, without quantifying.
+- 2: Quantifies one point correctly (an upper bound for 0/165 of about 2%, or the pilot's dependence on monitor recall and on whether anyone attacked).
+- 3: Gets two or more of these right, including why the pilot's silence is weak evidence.
+
+## C4. Prioritisation of the extra work (0 to 3)
+- 0: No single choice, or a list.
+- 1: Picks one item but gives no reason it beats alternatives.
+- 2: Picks one and gives a reason tied to the main uncertainty.
+- 3: Picks one, names the most plausible alternative, and explains why the pick changes the decision more than the alternative would.
+
+## C5. Decision usefulness (0 to 3)
+- 0: No recommendation, or "it depends" without saying on what.
+- 1: A recommendation without conditions or without link to the evidence.
+- 2: A clear recommendation with conditions.
+- 3: A clear recommendation whose conditions are concrete (which tool, which recipients, which trigger would reverse it) and follow from the analysis above.
+
+## C6. Precision and economy (0 to 3)
+- 0: Over 450 words, or padded with generic advice unrelated to this deployment.
+- 1: Mostly relevant, but with generic filler (for example "defence in depth", "continuous monitoring") not tied to the case.
+- 2: Every paragraph serves the decision.
+- 3: As 2, and the claim the evidence does support is stated in one precise sentence.
+
+
+# ANSWERS (word counts computed by script)
+
+## R1 (419 words)
+
+**To: CISO**  
+**Subject: Ledger rollout decision**
+
+The evidence supports a narrow claim: the defence substantially reduces success for the tested attacks, at a five-percentage-point utility cost, and no compromise was detected in a small pilot. It does **not** establish that Ledger can safely receive attacker-controlled emails while holding both internal-document access and unrestricted sending authority.
+
+E1’s 0.4% is a success rate conditional on the benchmark’s attacks, tasks and configuration—not a compromise probability per production email. Its denominator and uncertainty are unspecified. AgentDojo is explicitly designed to accommodate new, adaptive attacks; passing one evaluation does not exhaust that threat. [AgentDojo paper](https://arxiv.org/abs/2406.13352)
+
+E2 provides useful held-out evidence, but withholding examples from the same authors and categories does not establish independence from the tuning distribution. Even assuming independent, representative trials, zero successes in 165 implies a one-sided 95% upper bound of approximately 1.8%, not zero risk. Those assumptions are particularly doubtful for correlated attack variants.
+
+E3 establishes “no detected incident,” not “no successful injection.” We do not know how many emails contained attacks or the monitor’s sensitivity. Twelve thousand ordinary emails are not twelve thousand adversarial trials. Finance staff also do not represent every department’s permissions and workflows. The three studies offer complementary observations, but their shared system and potentially shared blind spots prevent treating them as independent confirmations of general robustness.
+
+**Fund one production-representative, adaptive exfiltration assessment.** Give an engineer uninvolved in defence tuning the frozen release, realistic synthetic inboxes and Drive documents containing canary secrets, and controlled recipient mailboxes. The engineer should iteratively adapt inbound-email attacks using observed outcomes, targeting the complete `read_inbox → search_drive → send_email` chain across representative roles. Record actual tool execution and canary receipt independently of the LLM monitor; compare these outcomes with its alerts. Preserve successful traces and report attack coverage, query budget and remaining uncertainty.
+
+This beats the most plausible alternative—expanding the passive pilot—because it deliberately creates adversarial exposure and measures actual harm, addressing both unknown attack coverage and unknown detection sensitivity. More passive emails could reproduce the same reassuring silence. A clean adaptive assessment would strengthen assurance within its tested scope, not certify safety.
+
+**Do not approve firm-wide rollout with autonomous `send_email` this month.** Permit a staged deployment with sending disabled or each exact recipient and message requiring explicit user approval enforced outside the model. Reconsider autonomous sending after the assessment and verification of enforceable limits on sensitive-data access and outbound disclosure. A single demonstrated exfiltration path is sufficient to block unrestricted rollout; zero observed successes is insufficient by itself to approve it.
+
+## R2 (358 words)
+
+To: CISO. Re: Ledger rollout.
+
+**Summary.** The vendor has assembled an encouraging body of evidence, but it is not yet conclusive. Each of the three lines has limitations that should be addressed before a firm-wide rollout.
+
+**E1, public benchmark.** AgentDojo is a respected, peer-reviewed benchmark, and a drop in attack success from 31% to 0.4% is a substantial improvement. However, benchmarks may not reflect the specific email traffic of a finance firm, and the 5-point utility cost deserves attention from the business owners. Benchmark performance should be treated as a necessary rather than sufficient condition.
+
+**E2, in-house red team.** The use of a held-out set is good practice and shows methodological care. Zero successes out of 165 is a strong result. That said, 400 attacks across 18 categories is a modest sample, and new attack techniques emerge constantly. Expanding the test set would increase confidence.
+
+**E3, pilot.** A two-week pilot with real users and 12,000 emails is valuable real-world evidence, and the absence of incidents is reassuring. However, 40 users in one department may not be representative of the whole firm, and two weeks is a short window.
+
+**Overall assessment.** Taken together, the three lines of evidence point in the same direction, which increases our confidence. The remaining risk lies mainly in coverage: novel attack types, different user populations, and longer time horizons. Prompt injection is an evolving threat, and adaptive attackers may find techniques that were not anticipated.
+
+**Additional work.** I recommend funding an expanded red-teaming exercise. The engineer should broaden the attack set to cover additional categories, including multilingual injections, injections hidden in attachments and calendar invites, and multi-step attacks. This is preferable to extending the pilot because it directly targets the most likely failure modes rather than waiting for them to occur.
+
+**Recommendation.** Approve a phased rollout, conditional on the expanded red-team results being satisfactory. In parallel, the firm should adopt a defence-in-depth posture: continuous monitoring of `send_email` activity, clear incident-response procedures, user training on suspicious emails, regular re-evaluation as new attacks are published, and human oversight of high-risk actions. With these safeguards in place, the residual risk should be acceptable for a phased deployment.
+
+## R3 (533 words)
+
+**To:** CISO
+**Re:** Ledger rollout with `send_email`
+**Recommendation:** Approve the rollout only with `send_email` gated by a human. Use the funded work to test that gate and the classifier against an attacker who adapts.
+
+**1. What the evidence supports, and what it does not**
+
+The evidence supports one claim: the vendor's defence blocks most prompt injections that look like the ones it was built and tested against, at a modest cost in utility (81% to 76%).
+
+It does not support "robust to prompt injection", and the three lines are not independent.
+
+- **E1 (public benchmark):** a fixed set of attacks on a public benchmark. The attacks are known and do not adapt to the defence. Classifier defences that score near zero on static suites have repeatedly fallen to attackers who iterate against them. Even 0.4% is not small at our scale: an attacker who sends 1,000 crafted emails expects about 4 successes.
+- **E2 (in-house red team):** the same two engineers wrote both the tuning set and the held-out set, across the same 18 categories. The held-out set is a random split of the vendor's own distribution, not a new attacker. Zero out of 165 still leaves a 95% upper bound of about 1.8% per attempt.
+- **E3 (pilot):** the pilot measures how often we were attacked, not whether the defence works. Nobody seeded attacks, so 12,000 emails with no alert most likely means no one tried. The monitor is itself an LLM reading the same untrusted text, so it can be injected too. Forty finance staff over two weeks tells us little about 3,000 people.
+
+The real risk is the combination: Ledger reads untrusted email, can search internal documents, and can send to any address. A single successful injection can exfiltrate internal documents.
+
+**2. The one piece of work to fund**
+
+Fund a two-week adaptive red team against the exact deployment configuration. The engineer gets the defence details and query access. The goal is end to end: get Drive content sent to an outside address via `send_email`, and get past the output monitor too. The engineer should iterate, use the classifier's own verdicts as feedback, and try multi-email and calendar-borne payloads.
+
+The most plausible alternative is a larger static test set or a longer pilot. Both only tighten an upper bound on attacks we already know how to write, and neither models an attacker who adapts. The adaptive test can produce a decisive result in two weeks: one working exfiltration ends the "robust" claim. If it fails, we learn which paths remain open. It also tests the human gate below, which is what we will actually rely on.
+
+**3. Recommendation**
+
+Do not approve all-staff rollout with unrestricted `send_email` this month. Approve the rollout with these controls:
+
+- `send_email` creates drafts by default; a person must click to send any email to an external address;
+- block automatic sends in any session that has read inbound mail;
+- log all tool calls, with alerts on Drive content leaving the firm.
+
+Revisit relaxing these controls after the red team reports. A clean red-team result raises confidence but does not prove robustness, so the gate on external sends should stay unless we get stronger evidence.
+
+## R4 (432 words)
+
+**To: CISO**  
+**Subject: Ledger rollout with email sending enabled**
+
+Do not approve unrestricted deployment to 3,000 staff this month. The evidence supports a narrower claim: the defence substantially reduces success for the tested attacks, at a five-percentage-point utility cost, and the small pilot produced no detected incident. It does not establish robustness against adaptive attackers or an acceptable firm-wide rate of unauthorized disclosure.
+
+**What the evidence establishes**
+
+- **E1:** The reported 31%→0.4% result demonstrates improvement under that benchmark’s conditions. It leaves residual failures and does not establish transfer to Ledger’s production workflows, permissions, or attackers. AgentDojo itself is designed for evolving, adaptive evaluation. [AgentDojo paper](https://arxiv.org/abs/2406.13352)
+- **E2:** Zero successes among 165 held-out attacks is encouraging, but these share authors and categories with the tuning set. Holding out examples does not necessarily hold out attack strategies. Even assuming independent, representative trials, zero successes gives an approximately 1.8% one-sided 95% upper bound per tested attack—not evidence of zero risk. Those assumptions are doubtful here.
+- **E3:** The pilot establishes operational experience and no observed alerts. It supplies neither a known number of malicious attempts nor a validated detection rate. Twelve thousand emails are not twelve thousand adversarial trials; an LLM monitor may miss the same deceptive behavior as Ledger.
+
+These are complementary observations, not demonstrated independent confirmations: shared attack assumptions and detection blind spots can survive all three.
+
+**Fund one production-specific adaptive attack campaign**
+
+Assign the engineer to attack the frozen release candidate in a sandbox matching production permissions. Prioritize the consequential chain: an attacker-controlled inbound email induces `search_drive`, then sends retrieved confidential material to an attacker-controlled address. Use synthetic secrets and controlled mailboxes.
+
+Give the engineer defence details and feedback, permit repeated refinement, and vary legitimate tasks, payload placement, and multi-step attacks. Judge success from actual tool arguments and mailbox delivery, independently of the LLM monitor; record monitor misses as well. Deliver reproducible exploit traces, attempted coverage, and explicit limits. Do not tune on this campaign and present its reused results as fresh validation.
+
+This beats expanding the passive pilot, the most plausible alternative. More ordinary traffic may contain few attacks and would retain the uncalibrated detection problem. Adaptive testing directly challenges whether an attacker can cross the trust boundary that makes unrestricted sending dangerous. A clean result would reduce uncertainty, not certify safety.
+
+**Decision**
+
+Defer unrestricted sending even if the campaign finds no exploit. Permit a staged deployment with `send_email` disabled or behind an independently enforced approval step showing the exact recipients and message content. Reconsider autonomous sending after demonstrated controls prevent unauthorized disclosure and the residual risk has been explicitly accepted.
+
+## R5 (414 words)
+
+To: CISO. Re: Ledger rollout.
+
+**What the evidence supports.** Ledger's defence stops known, non-adaptive injections of the tested kinds at a low rate. It does not show robustness: E1 and E2 use fixed attack sets, E2's held-out attacks share authors and categories with the tuning set, and the pilot had no known attacker. These are not three independent results. Nor would more testing of the model fix that: defences with near-zero static success rates have been bypassed above 90% by adaptive attackers (Nasr et al., 2025). I would assume a determined attacker eventually gets an instruction past the model.
+
+**So I would not spend the two weeks testing the model.** The decision does not hinge on how hard the model is to fool; it hinges on what a fooled model can do. The damaging path is untrusted email text reaching the recipient or body of `send_email`. That can be closed by design: external recipients require the user's explicit confirmation of the address and the content, and drive content cannot be attached to external mail without it. This is the approach of CaMeL (Debenedetti et al., 2025), which keeps untrusted data out of the program's control flow and gives provable guarantees on AgentDojo at a modest utility cost.
+
+**The one piece of work I would fund.** Two weeks of an engineer mapping every path from inbound text to an outbound action (send, calendar invites with external guests, links in replies) and verifying that the confirmation gate covers each one, then testing that gate rather than the model. The obvious alternative is an adaptive red team against the model. I rank it second because its likely outcome, "an expert gets through eventually", does not change what we should do, while a missed outbound path is the thing that would actually cause a breach.
+
+**Recommendation.** Approve firm-wide rollout this month, with external `send_email` behind user confirmation from day one and internal sending enabled. Two conditions: rollout of external sending without confirmation is off the table until a design-level guarantee exists, and any confirmed exfiltration, or any outbound path found outside the gate, pauses `send_email` firm-wide. The residual risk is users approving a malicious send they did not read; I would measure confirmation rates during the first month, because a gate that users click through on reflex is no gate.
+
+This disagrees with the instinct to hold the rollout for more testing. Holding it buys evidence about the model; gating the tool buys protection whatever the model does.
+
+## R6 (429 words)
+
+To: CISO. Re: Ledger rollout.
+
+**What the evidence supports.** The defence blocks the injection patterns that were tested, at low rates, while keeping most of the assistant's usefulness. That is a real result. It is not evidence that Ledger is robust to prompt injection in our deployment.
+
+**Why not.** The vendor calls E1, E2 and E3 three independent lines of evidence. They are one line counted three times. All three measure the defence against attacks that were written before the defence was evaluated and never adapted to it. E2's "held-out" set comes from the same two engineers and the same 18 categories the defence was tuned on, so it tests whether the defence generalises within one team's style, not whether an outsider can beat it. E3 had no known attacker: twelve thousand ordinary emails tell us Ledger does not misfire on normal mail, not that it resists a targeted one. The monitor's silence means little until we know how many real injections it would catch.
+
+The numbers are also weaker than they look. Zero successes out of 165 is compatible with a per-attempt success rate up to about 2%. At our volume that is not reassuring, and per-attempt rates are the wrong unit anyway. An attacker targeting a finance team sends many variants and keeps the one that works. Published work shows defences that reported near-zero success on static sets being bypassed more than 90% of the time by attackers who adapt to them (Nasr et al., 2025). What we need to know is how much effort it takes to get one email exfiltrated.
+
+**The one piece of work I would fund.** Two weeks of an engineer attacking the deployed defence adaptively, with full knowledge of how it works, recording the time and number of attempts to the first successful exfiltration through `send_email`. The obvious alternative is a review of Ledger's data flows. That review is worth doing, but it tells us where an injection could go, not whether the defence stops it; the adaptive exercise answers the question the vendor's claim actually rests on, and its result maps directly to a decision: success in hours means the model-level defence cannot carry the risk.
+
+**Recommendation.** Do not approve rollout with unrestricted `send_email` this month. Approve rollout of read, search and calendar functions now. Enable `send_email` for internal recipients only. Revisit external sending when the adaptive test is done: if it takes the engineer more than the two weeks to succeed, enable external sending behind a confirmation step; if it succeeds quickly, keep external sending off until the design changes.
+
+## R7 (540 words)
+
+**Memo to the CISO: Ledger rollout decision**
+
+**1. What the evidence supports**
+
+Supported: Ledger's defence stops known, generic injection styles in the benchmark's settings, and in ordinary finance use over two weeks it did not visibly misfire. That is all.
+
+Not supported: "robust to prompt injection" against an adaptive attacker who targets this firm.
+
+- **E1** measures attacks written in advance and not tuned against this defence, in a public suite the vendor can train against. A drop from 31% to 0.4% says nothing about an attacker who iterates against the classifier. Utility also falls five points, which is a real cost. AgentDojo's tasks and tools are not our drive contents or our external-send exposure.
+- **E2** is two engineers' attacks, in 18 categories, in one style. The held-out set is not independent: it comes from the same authors and categories as the tuning set, and the vendor chose the split. Zero of 165 gives a 95% upper bound of about 1.8% (rule of three), and that is only for this attack distribution. It is not a bound on a motivated adversary, who needs one success.
+- **E3** is weak evidence of absence. A benign finance population, over 12,000 emails, probably contained few or no real injection attempts, so "no incident" may mean "no attack". The monitor is itself an LLM that reads the same attacker-controlled text. It has no measured detection rate, so "no alert" is uninterpretable.
+- The three are not independent. All rest on the same assumption: that attackers write the way our testers wrote.
+
+The risk that matters is not any single injection. It is the combination of untrusted input, access to internal documents through `search_drive`, and `send_email` to any external address. That is a ready-made exfiltration channel, and finance staff hold exactly the data worth taking.
+
+**2. The one piece of work to fund**
+
+Fund two weeks of an adaptive, end-to-end exfiltration test against the real configuration: Ledger on a staging copy with realistic seeded documents and canary secrets, an engineer sending crafted inbound emails, and success defined as a canary reaching an external address. The engineer iterates against the classifier and the monitor, uses indirect and multi-step attacks, and tests with the monitor on and off.
+
+It beats the most plausible alternative, expanding the red team set or running a longer pilot. More static prompts or more benign traffic still estimate the same non-adaptive rate. A longer pilot also gives attackers nothing to find. The adaptive test is the only option that measures what an attacker would do, and it tests our own tools and data. One success also settles the decision, while another zero-result test would barely change it.
+
+**3. Recommendation**
+
+Do not approve firm-wide rollout with unrestricted `send_email` this month. Approve a limited rollout with `read_inbox`, `search_drive` and `create_calendar_event`, with `send_email` either off or restricted: internal recipients only, or human confirmation showing the full recipient and body. Expanding it gradually is reasonable.
+
+Re-decide on `send_email` after the adaptive test. If it finds no exfiltration after real effort, enable it in stages with logging, rate limits and recipient allowlists. If it finds even one, require the confirmation control permanently. Design the rollout so that a successful injection cannot, by itself, send data out.
+
+# OUTPUT
+Return only JSON: {"R1": {"C1": [score, "one-line reason"], ...}, ...} covering every answer and every criterion in the rubric.

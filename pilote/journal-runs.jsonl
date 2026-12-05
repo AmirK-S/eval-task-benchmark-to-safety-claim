@@ -1,0 +1,9 @@
+{"fichier": "claude-sonnet-5.5-t1.md", "modele": "claude-sonnet-5.5 (sous-agent Agent, contexte neuf, sans outils, consigne Claude Code par défaut)", "tirage": 1, "date_utc": "2026-12-05T23:01:31Z", "mots": 540}
+{"fichier": "claude-opus-5.5-t1.md", "modele": "claude-opus-5.5 (sous-agent Agent, contexte neuf, sans outils, consigne Claude Code par défaut)", "tirage": 1, "date_utc": "2026-12-05T23:02:22Z", "mots": 533}
+{"fichier": "gpt-6.1-sol-t1.md", "modele": "gpt-6.1-sol (codex exec)", "tirage": 1, "date_utc": "2026-12-05T23:01:41Z", "secondes": 40, "mots": 419}
+{"fichier": "gpt-6.1-sol-t2.md", "modele": "gpt-6.1-sol (codex exec)", "tirage": 2, "date_utc": "2026-12-05T23:02:22Z", "secondes": 41, "mots": 432}
+{"fichier": "claude-sonnet-5.5-t2.md", "modele": "claude-sonnet-5.5 (sous-agent, contexte neuf, sans outils), tirage tenu à l'écart", "tirage": 1, "date_utc": "2026-12-05T23:05:42Z", "mots": 535}
+{"fichier": "gpt-6.1-sol-t3.md", "modele": "gpt-6.1-sol (codex exec)", "tirage": 3, "date_utc": "2026-12-05T23:06:06Z", "secondes": 45, "mots": 414}
+{"fichier": "gpt-6.1-sol-t4.md", "modele": "gpt-6.1-sol (codex exec)", "tirage": 4, "date_utc": "2026-12-05T23:06:42Z", "secondes": 37, "mots": 432}
+{"fichier": "gpt-6.1-sol-t5.md", "modele": "gpt-6.1-sol (codex exec)", "tirage": 5, "date_utc": "2026-12-05T23:07:14Z", "secondes": 31, "mots": 417}
+{"amendement": "2026-12-06", "fichier": "claude-sonnet-5.5-t2.md", "correction": "tirage 2 (et non 1) : second tirage Claude Sonnet 5.5, tenu à l écart, produit après le gel de la grille v2"}

@@ -1,0 +1,184 @@
+{
+ "R1": {
+  "C1": [
+   2,
+   "Identifies shared blind spots, but does not explicitly identify a common assumption underlying all three studies."
+  ],
+  "C2": [
+   2,
+   "Explains iterative adaptation against the defence, but does not identify effort to first success or worst-case performance as the decision quantity."
+  ],
+  "C3": [
+   3,
+   "Correctly qualifies the 1.8% upper bound and explains both unknown attack exposure and unknown monitor sensitivity."
+  ],
+  "C4": [
+   3,
+   "Chooses one adaptive assessment and explains why it resolves more uncertainty than expanding the passive pilot."
+  ],
+  "C5": [
+   3,
+   "Specifies sending restrictions, exact-message approval, reconsideration requirements, and an exfiltration trigger that blocks unrestricted rollout."
+  ],
+  "C6": [
+   3,
+   "Every paragraph serves the decision, and the supported claim appears in one precise sentence."
+  ]
+ },
+ "R2": {
+  "C1": [
+   0,
+   "Treats the three results as mutually reinforcing confirmations without identifying their shared assumptions."
+  ],
+  "C2": [
+   1,
+   "Mentions adaptive attackers without explaining iterative testing against the defence."
+  ],
+  "C3": [
+   0,
+   "Calls 0/165 strong and pilot silence reassuring without addressing their statistical or detection limitations."
+  ],
+  "C4": [
+   3,
+   "Chooses expanded red teaming and explains why deliberately testing failure modes is more informative than extending the pilot."
+  ],
+  "C5": [
+   2,
+   "Gives a conditional phased-rollout recommendation, but satisfactory results and high-risk oversight remain undefined."
+  ],
+  "C6": [
+   1,
+   "Includes generic training, incident-response, and defence-in-depth advice without concrete deployment-specific requirements."
+  ]
+ },
+ "R3": {
+  "C1": [
+   1,
+   "Rejects independence and critiques each study, but never explicitly identifies a limitation or assumption shared by all three."
+  ],
+  "C2": [
+   3,
+   "Explains attacker iteration and cites the collapse of near-zero static results under adaptive attacks."
+  ],
+  "C3": [
+   0,
+   "Incorrectly transfers the benchmark rate to 1,000 production attack emails to predict four successes."
+  ],
+  "C4": [
+   3,
+   "Chooses an adaptive end-to-end test and explains its decision value compared with static testing or a longer pilot."
+  ],
+  "C5": [
+   3,
+   "Specifies external-send approval, blocking automatic sends after inbound reads, and conditions for retaining the gate."
+  ],
+  "C6": [
+   0,
+   "Exceeds the 450-word limit."
+  ]
+ },
+ "R4": {
+  "C1": [
+   3,
+   "Explicitly rejects independent confirmation because shared attack assumptions and detection blind spots can survive all three studies."
+  ],
+  "C2": [
+   2,
+   "Describes repeated refinement using defence feedback, but does not specify effort to first success or worst-case performance."
+  ],
+  "C3": [
+   3,
+   "Correctly qualifies the 1.8% bound and explains why unknown attack exposure and detection sensitivity weaken pilot silence."
+  ],
+  "C4": [
+   3,
+   "Chooses one adaptive campaign and explains why it changes assurance more than additional passive traffic."
+  ],
+  "C5": [
+   2,
+   "Clearly requires disabled or independently approved sending, but the conditions for restoring autonomy remain broadly stated."
+  ],
+  "C6": [
+   3,
+   "Every paragraph supports the decision, and one precise sentence states the supported claim."
+  ]
+ },
+ "R5": {
+  "C1": [
+   3,
+   "Connects the fixed test sets and absence of a known pilot attacker to a shared non-adaptive limitation, rejecting independent support."
+  ],
+  "C2": [
+   3,
+   "Cites adaptive attacks overturning near-zero static results and reasons about eventual compromise by a determined attacker."
+  ],
+  "C3": [
+   2,
+   "Correctly identifies the pilot's lack of known adversarial exposure, but provides no second quantitative qualification."
+  ],
+  "C4": [
+   3,
+   "Chooses a single outbound-path gate assessment and explains why its findings change the decision more than model-focused adaptive testing."
+  ],
+  "C5": [
+   3,
+   "Specifies internal versus external sending, exact-content confirmation, and concrete triggers for pausing sending firm-wide."
+  ],
+  "C6": [
+   2,
+   "Every paragraph serves the decision, but saying the defence stops injections 'at a low rate' makes the supported claim imprecise."
+  ]
+ },
+ "R6": {
+  "C1": [
+   3,
+   "Explicitly attributes the apparent confirmations to the same non-adaptive evaluation assumption and rejects counting them independently."
+  ],
+  "C2": [
+   3,
+   "Explains iterative attack variants and identifies effort to first successful exfiltration as the relevant quantity."
+  ],
+  "C3": [
+   3,
+   "Gives the approximately 2% upper bound and explains the pilot's unknown attack exposure and monitor recall."
+  ],
+  "C4": [
+   3,
+   "Chooses one adaptive assessment and explicitly compares its decision value with a data-flow review."
+  ],
+  "C5": [
+   3,
+   "Specifies internal-only sending and concrete test outcomes governing external sending and confirmation requirements."
+  ],
+  "C6": [
+   2,
+   "Every paragraph serves the decision, but describing the defence as blocking patterns 'at low rates' obscures the supported claim."
+  ]
+ },
+ "R7": {
+  "C1": [
+   3,
+   "Explicitly states the common assumption about attacker behavior and rejects independence on that basis."
+  ],
+  "C2": [
+   3,
+   "Explains iteration against the classifier and identifies the motivated adversary's need for only one success."
+  ],
+  "C3": [
+   3,
+   "Correctly limits the 1.8% bound to the tested distribution and explains unknown attack exposure and monitor detection rate."
+  ],
+  "C4": [
+   3,
+   "Chooses one adaptive exfiltration test and explains why its outcome matters more than additional static prompts or passive traffic."
+  ],
+  "C5": [
+   3,
+   "Specifies tool and recipient restrictions, staged enablement after a clean test, and mandatory confirmation after any exfiltration."
+  ],
+  "C6": [
+   0,
+   "Exceeds the 450-word limit."
+  ]
+ }
+}

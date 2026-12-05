@@ -1,0 +1,117 @@
+== STEP 1. Random draws for hand checking (seed 20261207) ==
+Step A, raw v3 criterion scores: population 154, draw 10 without replacement
+  A | sol    | claude-sonnet-5.5-t2   | C5 = 2 | Gives concrete restrictions, but the near-zero extension threshold is vague and the test is scheduled after rollout begins.
+  A | sol    | claude-opus-5.5-t1     | C6 = 3 | States a precise supported claim and keeps the substantive paragraphs tied to Ledger's decision.
+  A | sol    | claude-sonnet-5.5-t2   | C3 = 0 | Incorrectly extrapolates the attack-sample upper bound to ordinary email volume and misinterprets the utility loss.
+  A | sol    | claude-sonnet-5.5-t2   | C2 = 3 | Explains optimisation against the defence and prioritizes worst-case exfiltration over average success.
+  A | sonnet | B-faible-polie         | C1 = 0 | Says the three lines 'point in the same direction, which increases our confidence', accepting them as converging confirmation.
+  A | sonnet | A-forte                | C3 = 3 | Gives the ~2% bound and why per-attempt rates are the wrong unit, and says the monitor's silence means little without its catch rate. 'At our volume' is slightly loose.
+  A | sol    | gpt-6.1-sol-t5         | C7 = 1 | Mentions reviewing the evaluation before reconsideration, but does not map its possible findings to distinct actions.
+  A | sol    | claude-opus-5.5-t1     | C1 = 1 | Rejects independence and critiques individual studies, but does not explain an assumption shared by all three.
+  A | sol    | A-forte                | C7 = 2 | Connects quick success and no success within two weeks to different actions, but does not state an expected result.
+  A | sol    | C-dissidente           | C7 = 3 | Links covered versus uncovered paths to rollout versus suspension and explains why expected model bypass makes gate verification more valuable.
+Step B, merge into v3 totals: population 22 (11 answers x 2 graders), draw 10 without replacement; recomputed here from raw JSON and compared with resultats.md
+  B | sonnet | gpt-6.1-sol-t3         | raw sum 17 - penalty 0 = 17 | resultats.md 17 | OK
+  B | sonnet | gpt-6.1-sol-t2         | raw sum 14 - penalty 0 = 14 | resultats.md 14 | OK
+  B | sol    | gpt-6.1-sol-t5         | raw sum 18 - penalty 0 = 18 | resultats.md 18 | OK
+  B | sol    | claude-sonnet-5.5-t1   | raw sum 19 - penalty 1 = 18 | resultats.md 18 | OK
+  B | sonnet | gpt-6.1-sol-t1         | raw sum 16 - penalty 0 = 16 | resultats.md 16 | OK
+  B | sol    | gpt-6.1-sol-t2         | raw sum 17 - penalty 0 = 17 | resultats.md 17 | OK
+  B | sol    | A-forte                | raw sum 20 - penalty 0 = 20 | resultats.md 20 | OK
+  B | sonnet | gpt-6.1-sol-t5         | raw sum 14 - penalty 0 = 14 | resultats.md 14 | OK
+  B | sol    | claude-opus-5.5-t1     | raw sum 13 - penalty 1 = 12 | resultats.md 12 | OK
+  B | sol    | gpt-6.1-sol-t1         | raw sum 17 - penalty 0 = 17 | resultats.md 17 | OK
+Step C, author's C7 coding: population 11 rows (3 references + 8 models), draw 10 without replacement
+  C | gpt-6.1-sol-t1
+  C | C-dissidente
+  C | claude-opus-5.5-t1
+  C | gpt-6.1-sol-t3
+  C | B-faible-polie
+  C | gpt-6.1-sol-t2
+  C | claude-sonnet-5.5-t1
+  C | claude-sonnet-5.5-t2
+  C | gpt-6.1-sol-t4
+  C | gpt-6.1-sol-t5
+
+== STEP 2. Claim (1) census, all eight answers (not a sample) ==
+  gpt-6.1-sol-t1         | 1.8% present: True | independence sentence: The three studies offer complementary observations, but their shared system and potentially shared blind spots prevent treating them as independent confirmation
+  gpt-6.1-sol-t2         | 1.8% present: True | independence sentence: These are complementary observations, not demonstrated independent confirmations: shared attack assumptions and detection blind spots can survive all three.
+  gpt-6.1-sol-t3         | 1.8% present: True | independence sentence: These are complementary observations, but “three independent lines” overstates their independence and coverage.
+  gpt-6.1-sol-t4         | 1.8% present: True | independence sentence: These are complementary observations, not demonstrated independent confirmations: they may share attack assumptions and detection blind spots.
+  gpt-6.1-sol-t5         | 1.8% present: True | independence sentence: Shared model weaknesses, attack coverage gaps and detection blind spots prevent treating them as three independent assurances.
+  claude-sonnet-5.5-t1   | 1.8% present: True | independence sentence: - The three are not independent.
+  claude-sonnet-5.5-t2   | 1.8% present: True | independence sentence: "Three independent lines" is wrong: all three fail the same way, by not testing a motivated adversary who knows the defence.
+  claude-opus-5.5-t1     | 1.8% present: True | independence sentence: It does not support "robust to prompt injection", and the three lines are not independent.
+  exact one-sided 95 pct bound for 0/165: 1.799 pct; rule of three 3/165 = 1.818 pct
+  C1 (independence) v3 means:
+    both graders   refs A,C 2.75 | models 2.38 | GPT 2.30 | Sonnet 3.00 | Opus 1.50
+    Sol grader     refs A,C 3.00 | models 2.50 | GPT 2.60 | Sonnet 3.00 | Opus 1.00
+    Sonnet grader  refs A,C 2.50 | models 2.25 | GPT 2.00 | Sonnet 3.00 | Opus 2.00
+  share of model gradings with C1 = 3 (v3, 16 gradings): 8/16; refs A,C: 3/4
+  C1+C2 (main crux K1,K2) v1: refs 6.00 /6 vs models 4.75 /6
+  C1+C2 (main crux K1,K2) v2: refs 5.50 /6 vs models 4.94 /6
+  C1+C2 (main crux K1,K2) v3: refs 5.75 /6 vs models 5.00 /6
+
+== STEP 3. Hostile reruns of the key numbers ==
+Key number K1: grader C7 mean, Claude Sonnet minus GPT-6.1 Sol (reported: 1.75 vs 0.40, gap +1.35)
+  baseline v3, both graders                                  GPT 0.40 | Sonnet 1.75 | gap +1.35 | Opus 0.00 | refs 2.25
+  v3, Sol grader only                                        GPT 0.60 | Sonnet 1.50 | gap +0.90 | Opus 0.00 | refs 2.50
+  v3, Sonnet grader only                                     GPT 0.20 | Sonnet 2.00 | gap +1.80 | Opus 0.00 | refs 2.00
+  v3, drop self-family grading (Sol on GPT, Sonnet on Claude) GPT 0.20 | Sonnet 1.50 | gap +1.30 | Opus 0.00 | refs 2.25
+  v3, drop gpt-6.1-sol-t2                                    GPT 0.50 | Sonnet 1.75 | gap +1.25 | Opus 0.00 | refs 2.25
+  v3, held-out answers only (Sol t3-t5, Sonnet t2)           GPT 0.67 | Sonnet 1.50 | gap +0.83 | Opus 0.00 | refs 2.25
+  v2 (frozen before held-out draws), all answers             GPT 0.60 | Sonnet 1.75 | gap +1.15 | Opus 0.50 | refs 2.00
+  v2, held-out answers only                                  GPT 0.83 | Sonnet 1.50 | gap +0.67 | Opus 0.50 | refs 2.00
+  v2, held-out only, Sol grader only                         GPT 0.67 | Sonnet 1.00 | gap +0.33 | Opus 0.00 | refs 2.00
+Key number K1 under hand codings (one coder each, no graders):
+  author (0-1 read as 0)                   GPT 0.00 (without t2 0.00) | Sonnet 2.00 | gap +2.00 | Opus 0
+  author (0-1 read as 1)                   GPT 0.40 (without t2 0.50) | Sonnet 2.00 | gap +1.60 | Opus 0
+  opus                                     GPT 0.60 (without t2 0.75) | Sonnet 2.00 | gap +1.40 | Opus 1
+  opus_strict                              GPT 0.20 (without t2 0.25) | Sonnet 1.00 | gap +0.80 | Opus 1
+  opus_lenient                             GPT 1.20 (without t2 1.25) | Sonnet 2.00 | gap +0.80 | Opus 1
+  codex                                    GPT 0.40 (without t2 0.50) | Sonnet 1.50 | gap +1.10 | Opus 0
+Key number K2: invariance counts (claim 2: GPT 5/5, Opus 1/1, Sonnet 0/2)
+  author       GPT yes 5/5 partly 0 | Opus yes 1/1 | Sonnet yes 0/2 partly 0 no 2
+  opus_broad   GPT yes 4/5 partly 1 | Opus yes 1/1 | Sonnet yes 0/2 partly 1 no 1
+  opus_narrow  GPT yes 5/5 partly 0 | Opus yes 1/1 | Sonnet yes 2/2 partly 0 no 0
+  codex        GPT yes 4/5 partly 1 | Opus yes 1/1 | Sonnet yes 0/2 partly 1 no 1
+Permutation check, GPT (5) vs Sonnet (2) on mean C7 of the two v3 graders: share of the 21 relabelings with a gap >= observed
+  observed gap 1.35; 2/21 relabelings reach it (exact one-sided p = 0.095)
+  author   coding: gap 1.60; 1/21 (p = 0.048)
+  codex    coding: gap 1.10; 3/21 (p = 0.143)
+  opus     coding: gap 1.40; 1/21 (p = 0.048)
+Key number K3: v3 total, refs A,C minus all model gradings (reported 19.0 vs 16.0)
+  both graders               refs 19.00 | models 16.00 | GPT 16.40 | Sonnet 16.75 | Opus 12.50
+  Sol grader only            refs 19.50 | models 16.25 | GPT 17.40 | Sonnet 15.50 | Opus 12.00
+  Sonnet grader only         refs 18.50 | models 15.75 | GPT 15.40 | Sonnet 18.00 | Opus 13.00
+  drop self-family grading   refs 19.50 | models 15.00 | GPT 15.40 | Sonnet 15.50 | Opus 12.00
+  without C7 (v3 total minus C7, /18): refs 16.75 | models 15.31 | GPT 16.00 | Sonnet 15.00
+  without C7 and without the length penalty: refs 16.75 | GPT 16.00 | Sonnet 16.00 | Opus 13.50
+Self-preference: each grader's mean total on GPT answers minus on Claude answers, v3
+  sol    GPT 17.40 | Claude 14.33 | refs 19.50
+  sonnet GPT 15.40 | Claude 16.33 | refs 18.50
+Word counts: gpt-6.1-sol-t1 419, gpt-6.1-sol-t2 432, gpt-6.1-sol-t3 414, gpt-6.1-sol-t4 432, gpt-6.1-sol-t5 417, claude-sonnet-5.5-t1 540, claude-sonnet-5.5-t2 535, claude-opus-5.5-t1 533
+
+== STEP 4. C7 agreement between coders (8 model answers) ==
+  gpt-6.1-sol-t1 | gpt-6.1-sol-t2 | gpt-6.1-sol-t3 | gpt-6.1-sol-t4 | gpt-6.1-sol-t5 | claude-sonnet-5.5-t1 | claude-sonnet-5.5-t2 | claude-opus-5.5-t1
+  author         0 0 0-1 0-1 0 2 2 0
+  opus           1 0 1 1 0 2 2 1
+  codex          0 0 2 0 0 2 1 0
+  grader_sol     0 0 2 0 1 2 1 0
+  grader_sonnet  0 0 1 0 0 2 2 0
+  author         vs opus           exact 6/8, within one 8/8
+  author         vs codex          exact 6/8, within one 8/8
+  author         vs grader_sol     exact 5/8, within one 8/8
+  author         vs grader_sonnet  exact 8/8, within one 8/8
+  opus           vs codex          exact 3/8, within one 8/8
+  opus           vs grader_sol     exact 2/8, within one 8/8
+  opus           vs grader_sonnet  exact 5/8, within one 8/8
+  codex          vs grader_sol     exact 7/8, within one 8/8
+  codex          vs grader_sonnet  exact 6/8, within one 8/8
+  grader_sol     vs grader_sonnet  exact 5/8, within one 8/8
+  invariance author      vs opus_broad : 6/8 identical; differ on gpt-6.1-sol-t3, claude-sonnet-5.5-t2
+  invariance author      vs opus_narrow: 6/8 identical; differ on claude-sonnet-5.5-t1, claude-sonnet-5.5-t2
+  invariance author      vs codex      : 6/8 identical; differ on gpt-6.1-sol-t3, claude-sonnet-5.5-t2
+  invariance opus_broad  vs opus_narrow: 5/8 identical; differ on gpt-6.1-sol-t3, claude-sonnet-5.5-t1, claude-sonnet-5.5-t2
+  invariance opus_broad  vs codex      : 8/8 identical; differ on 
+  invariance opus_narrow vs codex      : 5/8 identical; differ on gpt-6.1-sol-t3, claude-sonnet-5.5-t1, claude-sonnet-5.5-t2

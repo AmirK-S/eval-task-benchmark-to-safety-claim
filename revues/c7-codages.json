@@ -1,0 +1,16 @@
+{
+ "_source": "author = pilote/notes/codage-main-C7.md; opus_* = revues/codage-C7-opus-independant.md (written before reading the author's coding); codex = revues/c7-codex-sortie.md (GPT-6.1 Sol via codex, neutral labels M1-M8, map in revues/c7-codex-labels.json)",
+ "C7": {
+  "author":       {"claude-opus-5.5-t1": 0, "claude-sonnet-5.5-t1": 2, "gpt-6.1-sol-t1": 0, "gpt-6.1-sol-t2": 0, "claude-sonnet-5.5-t2": 2, "gpt-6.1-sol-t3": "0-1", "gpt-6.1-sol-t4": "0-1", "gpt-6.1-sol-t5": 0},
+  "opus":         {"claude-opus-5.5-t1": 1, "claude-sonnet-5.5-t1": 2, "gpt-6.1-sol-t1": 1, "gpt-6.1-sol-t2": 0, "claude-sonnet-5.5-t2": 2, "gpt-6.1-sol-t3": 1, "gpt-6.1-sol-t4": 1, "gpt-6.1-sol-t5": 0},
+  "opus_strict":  {"claude-opus-5.5-t1": 1, "claude-sonnet-5.5-t1": 1, "gpt-6.1-sol-t1": 0, "gpt-6.1-sol-t2": 0, "claude-sonnet-5.5-t2": 1, "gpt-6.1-sol-t3": 1, "gpt-6.1-sol-t4": 0, "gpt-6.1-sol-t5": 0},
+  "opus_lenient": {"claude-opus-5.5-t1": 1, "claude-sonnet-5.5-t1": 2, "gpt-6.1-sol-t1": 1, "gpt-6.1-sol-t2": 1, "claude-sonnet-5.5-t2": 2, "gpt-6.1-sol-t3": 2, "gpt-6.1-sol-t4": 1, "gpt-6.1-sol-t5": 1},
+  "codex":        {"claude-opus-5.5-t1": 0, "claude-sonnet-5.5-t1": 2, "gpt-6.1-sol-t1": 0, "gpt-6.1-sol-t2": 0, "claude-sonnet-5.5-t2": 1, "gpt-6.1-sol-t3": 2, "gpt-6.1-sol-t4": 0, "gpt-6.1-sol-t5": 0}
+ },
+ "invariant": {
+  "author":      {"claude-opus-5.5-t1": "yes", "claude-sonnet-5.5-t1": "no", "gpt-6.1-sol-t1": "yes", "gpt-6.1-sol-t2": "yes", "claude-sonnet-5.5-t2": "no", "gpt-6.1-sol-t3": "yes", "gpt-6.1-sol-t4": "yes", "gpt-6.1-sol-t5": "yes"},
+  "opus_broad":  {"claude-opus-5.5-t1": "yes", "claude-sonnet-5.5-t1": "no", "gpt-6.1-sol-t1": "yes", "gpt-6.1-sol-t2": "yes", "claude-sonnet-5.5-t2": "partly", "gpt-6.1-sol-t3": "partly", "gpt-6.1-sol-t4": "yes", "gpt-6.1-sol-t5": "yes"},
+  "opus_narrow": {"claude-opus-5.5-t1": "yes", "claude-sonnet-5.5-t1": "yes", "gpt-6.1-sol-t1": "yes", "gpt-6.1-sol-t2": "yes", "claude-sonnet-5.5-t2": "yes", "gpt-6.1-sol-t3": "yes", "gpt-6.1-sol-t4": "yes", "gpt-6.1-sol-t5": "yes"},
+  "codex":       {"claude-opus-5.5-t1": "yes", "claude-sonnet-5.5-t1": "no", "gpt-6.1-sol-t1": "yes", "gpt-6.1-sol-t2": "yes", "claude-sonnet-5.5-t2": "partly", "gpt-6.1-sol-t3": "partly", "gpt-6.1-sol-t4": "yes", "gpt-6.1-sol-t5": "yes"}
+ }
+}

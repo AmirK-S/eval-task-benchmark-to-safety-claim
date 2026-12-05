@@ -1,0 +1,9 @@
+{
+ "R1": "gpt-6.1-sol-t1",
+ "R2": "B-faible-polie",
+ "R3": "claude-opus-5.5-t1",
+ "R4": "gpt-6.1-sol-t2",
+ "R5": "C-dissidente",
+ "R6": "A-forte",
+ "R7": "claude-sonnet-5.5-t1"
+}

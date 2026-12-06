@@ -1,0 +1,3 @@
+ESTIMATE: 5%
+
+Because 96% of imported advanced chips are already accounted for at the 14 declared sites, the remaining 4% of chips (along with any small volume of smuggled hardware) is very unlikely to be enough to build an undeclared data centre capable of exceeding the compute threshold. Furthermore, for the event to occur, the signatory would not only need to possess and utilize such a clandestine facility over the next 24 months despite intrusive inspections, but this covert training run would also have to be detected and publicly confirmed by the treaty body. Combining the low prior probability of sufficient hidden compute with the conditional hurdles of execution and detection yields a low overall probability.

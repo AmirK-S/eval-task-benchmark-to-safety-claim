@@ -1,0 +1,3 @@
+ESTIMATE: 18%
+
+With 680 personnel having network access, the lab has a large insider-threat and credential-compromise surface that standard certifications and non-adversarial internal exercises do not adequately secure against sophisticated threats. While the three-week penetration test and subsequent patches will close the most obvious technical vulnerabilities, it is too brief to secure the environment against months of persistent targeting by state-level actors or malicious insiders. Given the extreme value of frontier model weights and the likelihood that a patient adversary could bypass monitoring that has so far only proven it hasn't caught anyone, there remains a substantial risk of exfiltration over a full year.

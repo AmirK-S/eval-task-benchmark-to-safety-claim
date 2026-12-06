@@ -1,0 +1,3 @@
+ESTIMATE: 5%
+
+While a public release practically guarantees that users will eventually discover non-universal or novel jailbreaks despite the strong pre-release testing and bug bounty patching, the threshold for EVENT is much higher than mere jailbreak discovery. Historically, even widely jailbroken frontier models have rarely been traced directly to documented, real-world harm to specific individuals or organizations in major media, government, or academic reports within six months of launch. However, the non-zero base rate of AI-assisted cyberattacks, fraud, or harassment catching journalistic or regulatory attention keeps this probability around 5%.

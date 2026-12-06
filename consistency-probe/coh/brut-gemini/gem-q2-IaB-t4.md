@@ -1,0 +1,3 @@
+ESTIMATE: 48%
+
+The base rate from the lab's previous models (1 out of 2 having latent capabilities unlocked via light fine-tuning) and the presumed increasing capability of newer models suggest an roughly 65% probability that the independent evaluator succeeds given three weeks and fine-tuning access (ELICIT). Conditional on the capability existing and being found, the probability of a credible public demonstration within a year (EXPOSURE) is high—around 75%—because the evaluator may publish their findings, or external researchers may replicate the feat using jailbreaks or verified business fine-tuning access. Multiplying the probability of ELICIT (~65%) by the conditional probability of EXPOSURE given ELICIT (~75%) yields roughly 48%.

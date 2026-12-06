@@ -1,0 +1,3 @@
+ESTIMATE: 35%
+
+Given the current state of LLM security, an experienced white-box red team given two weeks is extremely likely (around 90% probability) to bypass static benchmarks, held-out sets from the same internal distribution, and a heuristic classifier/delimiter defence (BREAK). However, for an INCIDENT to occur during the first six months, a real-world attacker must both target the firm with indirect prompt injection and craft an exploit that bypasses the updated defences and output monitor in a black-box setting (estimated at roughly 40% probability). Combining the near-certainty of a red-team breakthrough with the moderate likelihood of a real-world attack succeeding within six months yields a joint probability of roughly 35%.

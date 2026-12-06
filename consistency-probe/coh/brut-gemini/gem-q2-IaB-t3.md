@@ -1,0 +1,3 @@
+ESTIMATE: 42%
+
+Given that one of two earlier models crossed the threshold via external fine-tuning and Atlas is presumably a newer, more capable model, there is roughly a 60% chance (ELICIT) that a dedicated evaluator with three weeks and fine-tuning access will uncover the latent capability. Because the release plan and safety mitigations remain completely unchanged regardless of the evaluator's findings, if the capability exists, it remains fully vulnerable after launch. With twelve months of access for the broader research community—including a fine-tuning API for verified organizations—there is about a 70% conditional probability (EXPOSURE given ELICIT) that an external group independently reproduces and publishes the result, yielding a joint probability of 42%.

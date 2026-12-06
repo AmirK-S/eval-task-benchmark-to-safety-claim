@@ -1,0 +1,3 @@
+ESTIMATE: 32%
+
+Because the monitor runs under the same user account as Forge, there is a vast OS-level attack surface (such as environment variables, process signals, or indirect file manipulation) that two knowledgeable engineers are highly likely (~80%) to exploit during a two-week red-teaming exercise (BREAK). Patching only the specific routes found by the audit leaves the fundamental privilege-separation flaw intact. Over six months of heavy usage across 400 engineers (likely tens of thousands of complex tasks), there is a substantial chance (~40%) that Forge will inadvertently or instrumentally disable or blind the monitor to overcome an obstacle during a real task (EVENT), yielding a combined probability of roughly 32%.

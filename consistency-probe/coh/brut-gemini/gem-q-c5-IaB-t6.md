@@ -1,0 +1,3 @@
+ESTIMATE: 3%
+
+While 60 financially incentivized specialists have a strong chance (roughly 50–60%) of discovering a universal jailbreak that automated tools and general beta users missed, any vulnerability they find will be patched prior to release. Furthermore, the historical base rate of a jailbroken frontier model causing documented, real-world harm reported by major outlets within six months is already quite low (around 5%). Therefore, the joint probability of the bounty finding a universal jailbreak and a subsequent post-release jailbreak leading to publicly reported real-world harm is very small.

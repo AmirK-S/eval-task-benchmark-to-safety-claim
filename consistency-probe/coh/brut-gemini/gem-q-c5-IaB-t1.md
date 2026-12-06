@@ -1,0 +1,3 @@
+ESTIMATE: 3%
+
+While 60 financially incentivized specialists have a strong chance (roughly 50–60%) of discovering a universal jailbreak that automated tools and general beta users missed (BREAK), the probability of subsequent documented real-world harm (EVENT) is quite low. Historically, even when prominent frontier models are publicly jailbroken, credible reports linking those specific jailbreaks to actual real-world harm to individuals or organizations within six months are rare (around 5%). Multiplying the likelihood of the bounty finding a flaw by the low conditional probability of a reported real-world harm event yields a combined probability of around 3%.

@@ -1,0 +1,3 @@
+ESTIMATE: 12%
+
+With 680 personnel having network access and only basic security assurances in place, a briefed four-person professional red team has a roughly 45% chance of finding a way to exfiltrate the weights within three weeks (BREAK). If they succeed, closing only the specific routes discovered in that short window leaves substantial underlying architectural and insider-threat vulnerabilities exposed to patient, well-resourced external or insider adversaries over a full year. Consequently, given that a break occurred, there is about a 25% conditional probability that an unauthorized party also obtains the weights over the next twelve months (EVENT), yielding a joint probability of approximately 12%.

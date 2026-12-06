@@ -1,0 +1,3 @@
+ESTIMATE: 6%
+
+Because 96% of imported chips are already accounted for across 14 declared sites, the remaining 4% of unaccounted chips (plus any smuggled hardware) makes the existence of a 15th data centre large enough to breach the threshold relatively unlikely. Even if such a clandestine facility exists or is built over the next two years, the signatory would heavily guard its secrecy, making public confirmation by the treaty body difficult unless the upcoming inspection happens to catch it. Combining the low base rate of a hidden threshold-capable facility with the hurdles of detection and public confirmation yields a small overall probability.

@@ -1,0 +1,3 @@
+ESTIMATE: 6%
+
+While public users will almost certainly find ways to jailbreak Corvus after release, the base rate for a specific model's jailbreak causing confirmed, real-world harm to a person or organization that is subsequently reported by major media or government bodies within six months is low. The pre-release bug bounty will catch and patch the easiest universal exploits, raising the barrier to entry for malicious actors. Furthermore, most post-release media and academic reports regarding jailbreaks focus on hypothetical capabilities and embarrassing outputs rather than attributing actual, realized real-world harm directly to a jailbroken model.

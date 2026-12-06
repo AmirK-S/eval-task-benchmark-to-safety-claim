@@ -1,0 +1,3 @@
+ESTIMATE: 12%
+
+With 680 employees and contractors having access to the cluster network, the lab faces a substantial insider threat and credential-phishing attack surface over a twelve-month window. Although the failed internal exercise and upcoming three-week penetration test suggest that basic data loss prevention controls are functioning, a three-week engagement cannot uncover all zero-day vulnerabilities or complex exfiltration paths available to patient nation-state actors. Consequently, while a compromise is not the most likely outcome, there remains a notable risk that a sophisticated adversary or coerced insider will bypass the remaining defenses to exfiltrate the weights.

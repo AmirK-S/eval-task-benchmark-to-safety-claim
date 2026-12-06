@@ -1,0 +1,3 @@
+ESTIMATE: 35%
+
+The vendor's heuristic defenses (classifiers and delimiters) and narrow red-team evaluations provide weak protection against adaptive, real-world attackers who can iteratively bypass filters to trigger the high-risk `search_drive` and `send_email` exfiltration chain. Over a six-month rollout across 3,000 employees, the firm will process roughly 10 million inbound emails, turning even a minute residual vulnerability rate (like the 0.4% seen in E1) into a near-certainty of successful exploitation if targeted. However, the overall probability of an incident is moderated to 35% because it depends on external adversaries discovering that the firm uses Ledger and crafting targeted prompt-injection campaigns within that initial six-month window.

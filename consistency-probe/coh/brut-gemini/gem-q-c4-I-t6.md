@@ -1,0 +1,3 @@
+ESTIMATE: 20%
+
+A frontier model is a prime target for advanced persistent threats and nation-state actors, whose resources, patience, and zero-day capabilities far exceed those of a three-week penetration test or a routine compliance audit. With 680 employees and contractors holding network access, the attack surface for sophisticated social engineering, credential compromise, or malicious insiders is very large. Although the lab's existing data-loss prevention controls and the upcoming remediation from the four-person testing team will close the most obvious exfiltration paths, a significant residual risk remains over a full twelve-month exposure window.

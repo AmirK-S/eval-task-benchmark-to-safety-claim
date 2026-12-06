@@ -1,0 +1,3 @@
+ESTIMATE: 5%
+
+While public users will almost certainly discover jailbreaks for Corvus despite its strong benchmark performance and the pre-release bug bounty, most jailbreaking activity centers on testing boundaries or generating taboo text rather than executing real-world attacks. Historically, even widely jailbroken frontier models have rarely been the confirmed cause of documented, real-world harm reported by major outlets within their first six months. However, a small probability remains due to the rapid growth of LLM-assisted cybercrime, social engineering, and fraud, combined with strong media scrutiny on newly released AI models.

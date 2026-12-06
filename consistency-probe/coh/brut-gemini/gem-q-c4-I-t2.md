@@ -1,0 +1,3 @@
+ESTIMATE: 14%
+
+While the failed internal exercise and upcoming three-week penetration test suggest that basic exfiltration controls exist and obvious vulnerabilities will be patched, a three-week test by four people cannot comprehensively secure a complex environment. Having 680 employees and contractors on the cluster's network creates a massive attack surface for sophisticated credential phishing, zero-day exploits, or coerced insiders over a full year. Given the extreme value of frontier model weights to well-resourced nation-state actors, the risk of a successful breach over twelve months remains substantial despite the lab's baseline defenses.

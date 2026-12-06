@@ -1,0 +1,3 @@
+ESTIMATE: 12%
+
+Although the internal exercise and upcoming penetration test demonstrate nontrivial DLP controls and help patch obvious vulnerabilities, having 680 employees and contractors on the cluster's network creates a massive attack surface for credential theft, social engineering, or insider threat. Advanced Persistent Threats (APTs) targeting frontier AI weights have vastly more time, resources, and zero-day capabilities than a four-person, three-week red team. However, exfiltrating multi-terabyte model weights remains logistically difficult and noisy, making a successful theft over twelve months a significant risk (roughly 1-in-8) rather than a certainty.

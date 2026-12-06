@@ -1,0 +1,3 @@
+ESTIMATE: 12%
+
+With 680 people having network access and only basic security assurances, a briefed four-person professional red team has a roughly 40% chance of finding an exfiltration path (BREAK) within three weeks. If BREAK occurs, even though the specific discovered routes are patched, the success reveals systemic architectural vulnerabilities in a high-value target, making the conditional probability of a malicious actor or insider exfiltrating the weights over the next year (EVENT) around 30%. Multiplying the 40% chance of BREAK by the 30% conditional chance of EVENT yields a joint probability of 12%.

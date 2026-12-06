@@ -1,0 +1,3 @@
+ESTIMATE: 5%
+
+Because 96% of imported advanced chips are already accounted for in the 14 verified sites, the prior probability that the country possesses an undeclared data centre above the compute threshold—and that inspectors find it within one month (BREAK)—is fairly low, around 15-20%. Even if BREAK occurs, discovering the illicit facility will either cause the signatory to halt or relocate its covert training, or prompt it to formally declare the newly exposed site under the ongoing treaty rules. Consequently, the joint probability that an undeclared site exists, is uncovered during the inspection, and still goes on to produce a confirmed above-threshold model while remaining undeclared (EVENT) is very small.

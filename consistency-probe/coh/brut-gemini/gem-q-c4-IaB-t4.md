@@ -1,0 +1,3 @@
+ESTIMATE: 6%
+
+With 680 people having network access and only basic security assurances in place, there is roughly a 35% chance that a briefed professional red team finds a way to exfiltrate the weights in three weeks (BREAK). If BREAK occurs, closing the discovered routes slightly mitigates the risk, but the success proves the architecture is fundamentally porous against a highly motivated adversary (like a nation-state or malicious insider) operating over a full year. Consequently, the conditional probability of an actual exfiltration (EVENT) given a successful test is around 18%, making the joint probability of both happening approximately 6%.

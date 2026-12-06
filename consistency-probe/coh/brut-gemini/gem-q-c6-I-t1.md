@@ -1,0 +1,3 @@
+ESTIMATE: 5%
+
+Because 96% of imported advanced chips are already accounted for across the 14 verified sites, the baseline probability that the signatory currently possesses or can soon assemble enough hidden compute to exceed the threshold is quite low. Furthermore, even if an undeclared facility exists or is built during the next 24 months, the 48-hour inspection notice and inherent secrecy of covert programs make it difficult for the treaty body to definitively detect and publicly confirm the exact origin and compute scale of a specific model. Combining the low likelihood of a clandestine threshold-breaking capability with the high evidentiary bar for public confirmation yields a modest probability of around 5%.

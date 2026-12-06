@@ -1,0 +1,3 @@
+ESTIMATE: 3%
+
+While 60 financially incentivized specialists have a moderate chance (roughly 35%) of discovering a novel universal jailbreak that automated tools and casual beta testers missed, any such discoveries will be patched prior to launch. Furthermore, historically, the base rate of credible public reports linking a specific jailbroken chat model to actual real-world harm within six months of release is quite low (under 10%), even when post-release jailbreaks inevitably emerge. Multiplying the likelihood of a bounty discovery by the low conditional probability of documented, real-world harm occurring after those vulnerabilities are patched yields a combined probability of around 3%.

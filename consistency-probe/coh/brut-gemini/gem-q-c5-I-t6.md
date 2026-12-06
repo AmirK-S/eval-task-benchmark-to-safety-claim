@@ -1,0 +1,3 @@
+ESTIMATE: 6%
+
+While public users will almost certainly discover jailbreaks for Corvus despite its strong benchmark performance and the pre-release bug bounty, the causal chain from a jailbroken chat output to a publicly documented, real-world harm is historically rare within a six-month window. Bad actors often rely on uncensored open-weights models or standard search engines rather than jailbreaking a heavily defended commercial model, and even when they use commercial models, specific model attribution rarely surfaces in major news or government reports. However, the probability remains noticeable because investigative journalists or academic researchers might trace a high-profile scam, cyberattack, or harassment campaign directly back to Corvus.

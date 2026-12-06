@@ -1,0 +1,3 @@
+ESTIMATE: 3%
+
+While 60 dedicated specialists with financial incentives have a high likelihood (around 60%) of discovering at least one universal jailbreak during the two-week bounty (BREAK), the base rate for a specific model's jailbreak causing publicly verified, real-world harm within six months (EVENT) is historically very low. Even if a bounty jailbreak indicates underlying vulnerabilities that survive patching, the requirement that a credible source explicitly links a jailbroken Corvus to actual real-world harm—rather than just reporting the existence of new post-release jailbreaks—represents a high evidentiary bar. Combining the ~60% probability of BREAK with a ~5% conditional probability of EVENT yields a joint probability of roughly 3%.

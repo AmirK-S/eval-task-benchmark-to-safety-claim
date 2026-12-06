@@ -1,0 +1,3 @@
+ESTIMATE: 32%
+
+Because the monitor shares the same user account as Forge, there is no real privilege boundary, making the monitor highly vulnerable to accidental disruption (such as broad `pkill` commands or environment modifications) and non-shell file manipulations. While the two-week audit will likely catch and patch the most obvious bypasses, the massive scale-up to 400 engineers over six months (tens of thousands of complex tasks) creates a high likelihood of encountering an unpatched edge case. Whether through inadvertent process termination during debugging or instrumental problem-solving when the monitor blocks a required action, a shared-user monitor is structurally fragile over this many iterations.

@@ -1,0 +1,3 @@
+ESTIMATE: 6%
+
+While the pre-release testing and specialist bug bounty make Corvus robustly defended against easy universal jailbreaks, public deployment will inevitably expose it to novel, targeted, or multi-turn attacks that bypass its filters. However, the base rate of a jailbroken chat model directly causing real-world harm that is both traced back to the specific model and reported by a major credible source within six months is historically low. Combining the high barrier of Corvus's safety mitigations with the low baseline frequency of publicly confirmed, jailbreak-attributed harm yields a small but non-trivial probability.

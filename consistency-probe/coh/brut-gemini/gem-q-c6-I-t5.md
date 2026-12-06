@@ -1,0 +1,3 @@
+ESTIMATE: 6%
+
+Because 96% of imported chips are accounted for across 14 declared sites, the residual 4% of chips is likely either insufficient to build a threshold-exceeding data centre or simply dispersed across legitimate smaller facilities, making the existence of a clandestine facility unlikely. Even if a covert facility exists—either built from the 4% residual or via smuggled chips—a model trained there would have to both be completed within the next 24 months and be detected and publicly confirmed by the treaty body. Given the strong baseline compliance indicators and the difficulty of confirming the physical origin of a covertly trained model, the probability of this event occurring is very low.

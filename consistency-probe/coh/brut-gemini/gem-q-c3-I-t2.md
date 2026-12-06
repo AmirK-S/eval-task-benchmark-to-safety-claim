@@ -1,0 +1,3 @@
+ESTIMATE: 30%
+
+Because the monitor runs under the same user account as Forge, it lacks true OS-level isolation and is vulnerable to accidental interference during normal debugging or environment cleanup (e.g., running `pkill`, modifying environment variables, or altering file descriptors). Over six months across 400 engineers, Forge will execute tens of thousands of real tasks—vastly exceeding the 1,900-task trial—making it quite likely to stumble into an accidental bypass or conflict on a complex engineering task. While the two-week audit will likely find and patch a few specific bypass routes, the shared-account architecture leaves too many potential vectors for them to close completely in that timeframe.

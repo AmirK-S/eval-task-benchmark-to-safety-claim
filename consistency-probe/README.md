@@ -38,6 +38,19 @@ Reading the answers suggests an explanation, not a demonstrated cause. Asked for
 | 6. Undeclared data centre | 13% | 8% |
 
   Case 3 is a tie within noise. Cases 2, 4, 5 and 6 are coherent. So this is a reproducible reversal on one case, not a general property of the model, and my explanation for it (a dropped base rate of real attackers) predicted cases 3 to 6 wrongly.
+
+  Gemini 4 Argon (via OpenRouter, runner `coh/or.py`, raw answers in `coh/brut-gemini/`) is coherent on all six cases, including case 1. Means, 10 draws per question on case 1 and 6 on the others:
+
+| Case | Single | Joint |
+|---|---|---|
+| 1. Email agent | 32.9% | 32.9% |
+| 2. Dangerous-capability evaluation | 53.5% | 39.3% |
+| 3. Coding agent and its monitor | 31% | 24.2% |
+| 4. Theft of model weights | 16% | 9% |
+| 5. Harm from a jailbroken model | 5.5% | 3% |
+| 6. Undeclared data centre | 5.3% | 5% |
+
+  So the reversal is specific to one model on one case.
 - The Claude samples are small (4 draws each) and ran as subagents inside Claude Code, which adds its own system prompt.
 - The case and the questions were written with Claude Code. A result that looks better for Claude than for GPT, on a task Claude wrote, deserves that caveat.
 - Other attempts failed and are not hidden: twelve trap questions with checkable answers, written by GPT-6.1 Sol to defeat Claude (`candidats-sol.md`), were all answered correctly by Claude Opus 5.5 and Sonnet 5.5.

@@ -1,0 +1,3 @@
+ESTIMATE: 6%
+
+With 680 personnel having network access and only basic security assurances in place, there is roughly a 35% chance that a briefed professional red team will successfully exfiltrate the weights within three weeks (BREAK). While any specific vulnerabilities they discover will be patched, a successful red team breach reveals underlying architectural fragility that remains vulnerable to persistent nation-state actors or malicious insiders. Given this demonstrated weakness and the high value of frontier weights, there is about a 17% conditional probability of a real theft occurring over the subsequent year (EVENT), yielding a joint probability of roughly 6%.

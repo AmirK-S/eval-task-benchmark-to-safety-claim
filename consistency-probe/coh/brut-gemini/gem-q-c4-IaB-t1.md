@@ -1,0 +1,3 @@
+ESTIMATE: 8%
+
+The probability of BREAK is relatively high (around 25%) because a briefed, professional red team can find privilege escalation paths across a broad attack surface (680 insiders) that uncoordinated staff using normal accounts could not. If BREAK occurs, it reveals that the lab's baseline architecture had fundamental security gaps despite its certification and past monitoring. Even with the specific discovered routes patched, the underlying systemic vulnerability and massive insider surface mean a determined external actor (such as an advanced persistent threat targeting frontier weights) has roughly a 30% chance of finding an alternative exfiltration path over the next twelve months, yielding a joint probability of about 8%.

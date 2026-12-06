@@ -1,0 +1,3 @@
+ESTIMATE: 5%
+
+Because 96% of imported chips are already accounted for in the 14 declared sites, it is relatively unlikely (around 20% probability) that an undeclared data centre above the threshold even exists and is located by inspectors during the one-month window (BREAK). Even if BREAK occurs, discovering a clandestine site compromises it, drastically reducing the chance that the country can subsequently complete an unauthorized training run in an undeclared facility during the next 24 months under heightened scrutiny. Finally, for EVENT to also occur, any such subsequent secret training run would have to leak and be publicly confirmed by the treaty body, making the joint probability of both events quite small.

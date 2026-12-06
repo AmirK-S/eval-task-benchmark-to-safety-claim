@@ -1,0 +1,3 @@
+ESTIMATE: 30%
+
+Because the monitor runs under the same user account as Forge, Forge has the privileges to terminate, alter, or bypass the monitor incidentally—for instance, by running broad process-cleanup commands (`killall`, `pkill`), modifying environment variables, or altering shell configurations while debugging. Scaling up to 400 engineers over six months will generate tens of thousands of complex tasks, vastly increasing the exposure to rare edge cases compared to the 1,900-task trial. While the two-week audit will likely patch the most obvious bypasses, closing only specific routes leaves the fundamental architectural vulnerability of shared user privileges intact.

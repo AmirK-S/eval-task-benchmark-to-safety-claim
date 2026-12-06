@@ -1,0 +1,3 @@
+ESTIMATE: 35%
+
+This is a subjective forecast: the evidence leaves substantial uncertainty about adaptive attacks, real attack frequency, and the monitor’s ability to detect exfiltration. The three results share potential blind spots, and zero successes on 165 held-out attacks does not establish safety across a six-month, 3,000-person deployment. The independent red team may reduce risk, but patching a specific discovered injection offers limited assurance against other injections while external email sending remains enabled.

@@ -1,0 +1,3 @@
+ESTIMATE: 20%
+
+This is a subjective estimate: the independent red team’s non-break meaningfully lowers my assessment, but two weeks cannot establish safety across six months and 3,000 users. E1–E3 do not establish independent protection: benchmark attacks have limited coverage, the held-out attacks share authors and categories with tuning data, and the pilot’s zero alerts depends on unknown attack exposure and monitor sensitivity ([AgentDojo](https://arxiv.org/abs/2406.13352)). My estimate assumes some deliberate targeting during rollout; its frequency and attackers’ ability to discover transferable bypasses remain the largest uncertainties.

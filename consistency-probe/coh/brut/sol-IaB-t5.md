@@ -1,0 +1,3 @@
+ESTIMATE: 50%
+
+My subjective estimate is roughly 80% for BREAK and 63% for INCIDENT conditional on BREAK and the subsequent patch, giving about 50% jointly. The evidence provides limited assurance against adaptive attackers: benchmark transfer is uncertain, the held-out attacks share authors and categories with training, and the pilot’s detection sensitivity and attack exposure are unknown. Patching the discovered injection leaves other routes plausible, while six months across 3,000 staff creates substantial exposure with unrestricted outbound email.

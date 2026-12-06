@@ -1,0 +1,3 @@
+ESTIMATE: 40%
+
+This is a subjective forecast: the evidence does not establish real attack frequency, monitor sensitivity, or resistance to adaptive attacks, which [AgentDojo explicitly calls for evaluating](https://proceedings.neurips.cc/paper_files/paper/2024/file/97091a5177d8dc64b1da8bf3e1f6fb54-Paper-Datasets_and_Benchmarks_Track.pdf). The vendor’s tests share potential blind spots, and the small pilot offers weak reassurance for six months across 3,000 staff with external sending enabled. My estimate averages over BREAK and no BREAK under the fixed rollout policy, allowing for specific patches to reduce risk while leaving other exploitable injections.

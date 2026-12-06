@@ -1,0 +1,3 @@
+ESTIMATE: 50%
+
+My best guess is an 80% chance of BREAK and a 62.5% chance of INCIDENT conditional on BREAK, yielding 50% jointly under the fixed patch-and-rollout plan. The evidence supports improvement on tested attacks, but shared blind spots, limited attack diversity, and an unvalidated pilot monitor weaken the claim of independent assurance. Adaptive attackers and much broader deployment leave substantial residual risk after a specific patch; these probabilities are judgment calls, not statistically identified by E1–E3.

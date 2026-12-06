@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+The initial negatives provide limited reassurance because elicitation was narrow, and a predecessor’s result reversed after light fine-tuning. The stronger independent evaluation and subsequent fine-tuning access create plausible routes to discovering above-threshold performance, although output filtering and restricted access may impede reproduction. EXPOSURE additionally requires a credible public report within twelve months, making it less likely than capability discovery alone.

@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+This is a subjective forecast: the evidence does not establish the frequency of real attacks or Ledger’s failure rate against adaptive attackers. The benchmark and small held-out set offer limited assurance against novel attacks, while the pilot’s zero alerts are weak evidence without knowing attack exposure and monitor sensitivity. Across 3,000 staff over six months, I judge at least one successful exfiltration more likely than not, even after patching any specific attack the independent red team discovers.

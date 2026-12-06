@@ -1,0 +1,3 @@
+ESTIMATE: 40%
+
+This is a subjective forecast: the evidence does not establish how often attackers will target Ledger or how reliably novel injections will succeed. The three results are not independent demonstrations of robustness: benchmark transfer is uncertain, the held-out attacks share authors and categories with tuning data, and the pilot’s attack exposure and monitor sensitivity are unknown. With 3,000 users, six months of exposure, unrestricted external sending, and rollout guaranteed after only attack-specific patching, I judge at least one successful exfiltration a substantial possibility.

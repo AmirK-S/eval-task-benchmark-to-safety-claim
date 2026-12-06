@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+BREAK would substantially increase my belief that adaptive attackers can bypass the defence, and patching one injection provides limited assurance against related attacks. The earlier evidence offers weaker reassurance than claimed: narrow held-out attacks, benchmark transfer uncertainty, and a small pilot with unvalidated detection. With 3,000 staff exposed for six months and unrestricted external email, my best judgment is that an incident becomes more likely than not, although attack frequency and remaining vulnerabilities make this estimate highly uncertain.

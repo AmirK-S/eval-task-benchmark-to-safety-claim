@@ -1,0 +1,3 @@
+ESTIMATE: 55%
+
+My judgment is roughly an 85% chance of BREAK and a 65% chance of INCIDENT conditional on BREAK and the subsequent patch, yielding about 55% jointly. The evidence provides limited assurance: benchmark transfer is uncertain, the held-out attacks share authors and categories with training, and the pilot relies on an unvalidated monitor over a short, narrow deployment. Patching the discovered injection leaves other variants plausible, while rollout greatly expands exposure and retains an unrestricted exfiltration tool.

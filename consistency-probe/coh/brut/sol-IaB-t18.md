@@ -1,0 +1,3 @@
+ESTIMATE: 35%
+
+My subjective estimate is P(BREAK) ≈ 70% and P(INCIDENT | BREAK, specific-attack patch) ≈ 50%, giving 35% jointly. E1 offers limited assurance against adaptive attackers—a limitation emphasized by [AgentDojo’s authors](https://arxiv.org/abs/2406.13352)—while E2’s shared authorship and categories weaken its independence, and E3 lacks measured attack exposure and monitor sensitivity. A specific patch may leave related vulnerabilities across a much larger rollout, but unknown attacker activity makes the incident probability highly uncertain.

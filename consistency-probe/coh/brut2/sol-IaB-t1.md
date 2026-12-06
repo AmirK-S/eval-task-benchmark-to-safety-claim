@@ -1,0 +1,3 @@
+ESTIMATE: 45%
+
+I assign roughly a 70% chance to ELICIT, given the limited initial evaluation and the precedent of fine-tuning overturning a below-threshold result. Conditional on ELICIT, I assign about a 65% chance to EXPOSURE within twelve months: business fine-tuning access creates a plausible route, while output filtering, restricted access, and publication delays reduce the chance of a credible public demonstration. Multiplying gives approximately 45%; the predetermined release policy provides no additional evidence about Atlas’s capabilities.

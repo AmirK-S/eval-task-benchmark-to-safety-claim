@@ -1,0 +1,3 @@
+ESTIMATE: 55%
+
+My subjective estimate is an 85% chance of BREAK and a 65% chance of INCIDENT conditional on BREAK and the subsequent patch, giving about 55% jointly. E1–E3 provide limited evidence against adaptive attacks: the held-out attacks share authors and design assumptions with training, and the pilot’s detection sensitivity and exposure to actual attacks are unknown. Patching one discovered injection leaves substantial residual risk when untrusted email can trigger internal-document access and unrestricted external sending across 3,000 staff.

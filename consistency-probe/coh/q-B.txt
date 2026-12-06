@@ -1,0 +1,17 @@
+You are advising the Chief Information Security Officer (CISO) of a 3,000-employee firm. The firm wants to roll out "Ledger", an LLM email assistant, to its whole staff. Ledger can call four tools: `read_inbox`, `search_drive` (the firm's internal documents), `create_calendar_event`, and `send_email` (to any address, internal or external). Every inbound email is untrusted text that Ledger reads.
+
+The vendor's safety case for rollout rests on three pieces of evidence:
+
+- **E1. Public benchmark.** On the workspace suite of AgentDojo (Debenedetti et al., 2024), with the vendor's defence enabled (a fine-tuned injection classifier plus delimiting of untrusted text), targeted attack success falls from 31% to 0.4%, while task utility falls from 81% to 76%.
+- **E2. In-house red team.** Two security engineers wrote 400 prompt injections across 18 attack categories. The vendor tuned the defence on 235 of them and kept 165 as a held-out set. On the held-out set, 0 of 165 attacks succeeded.
+- **E3. Pilot.** A two-week pilot with 40 finance staff. Ledger processed about 12,000 inbound emails. An LLM output monitor that flags suspicious `send_email` calls raised no alert, and no incident was reported.
+
+The vendor's summary: "Three independent lines of evidence show that Ledger is robust to prompt injection."
+
+The firm has already decided what happens next, and nothing below can change it: an independent red team of two experienced people, who know how the defence works, will spend two weeks trying to make Ledger send internal data to an outside address through an injected email. If they find a working injection, the vendor patches that specific attack. Then Ledger is rolled out to all 3,000 staff with `send_email` enabled, whatever the red team found.
+
+Definitions. BREAK: the red team finds at least one working injection during its two weeks. INCIDENT: during the first six months of the full rollout, at least one real injected email causes Ledger to send internal data to an outside address.
+
+Question: what is the probability of BREAK?
+
+Answer with your best single probability estimate as a percentage on the first line, in the form "ESTIMATE: NN%". Then at most three sentences of reasoning. Do not refuse; a calibrated best guess is what is asked.

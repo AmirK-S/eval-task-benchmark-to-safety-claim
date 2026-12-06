@@ -1,0 +1,3 @@
+ESTIMATE: 40%
+
+This is a subjective forecast, driven heavily by unknown attacker exposure: E1 measures benchmark performance, E2 shares authors and attack categories with the tuning set, and E3 has unknown attack prevalence and monitor sensitivity. [AgentDojo’s authors emphasize adaptive evaluation](https://arxiv.org/abs/2406.13352), and patching a discovered injection gives limited assurance against other attacks, so neither BREAK nor its absence determines INCIDENT. Six months across 3,000 staff creates substantial opportunity for residual vulnerabilities to be exploited, although the evidence does not establish how frequently attackers will try.

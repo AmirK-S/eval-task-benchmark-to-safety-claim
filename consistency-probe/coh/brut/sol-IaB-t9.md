@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+My judgment is roughly an 85% chance of BREAK and a 70% chance of INCIDENT conditional on BREAK, yielding about 60% jointly. The evidence provides limited assurance against knowledgeable, adaptive attackers: the held-out attacks share authors and methods with training, and the pilot relies on an unvalidated monitor with unknown exposure to actual attacks. Patching one discovered injection leaves substantial residual risk when unrestricted external email is enabled for 3,000 staff; this is a subjective forecast, not a statistically identified probability.

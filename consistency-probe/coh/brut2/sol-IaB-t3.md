@@ -1,0 +1,3 @@
+ESTIMATE: 55%
+
+I put ELICIT at roughly 75%: the initial test had limited elicitation, and the earlier fine-tuning result provides evidence that this suite can miss latent capability. Conditional on ELICIT, I put EXPOSURE at roughly 73%, given the guaranteed release, business fine-tuning access, and twelve-month window, tempered by output filtering and uncertainty about independent discovery and publication. Multiplying these conditional probabilities gives about 55%; the largest uncertainty is how well the earlier model’s result transfers to Atlas.

@@ -1,0 +1,3 @@
+ESTIMATE: 40%
+
+This is a judgment under substantial uncertainty: the evidence shows reduced attack success, but does not establish the frequency or effectiveness of real attacks across 3,000 staff over six months. The held-out attacks share authors and categories with the tuning set, while the pilot’s zero alerts depend on an unvalidated monitor and limited exposure. An informed red team followed by patches to specific attacks offers some protection, but unrestricted external email leaves a consequential exfiltration path open.

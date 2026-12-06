@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+My best guess is an 85% chance of BREAK and a 70% chance of INCIDENT conditional on BREAK, yielding about 60%. The benchmark and small held-out set provide limited evidence against adaptive attackers, while the pilot’s unvalidated monitor and unknown attack exposure make its silence weak evidence. Patching one discovered injection leaves broader failure modes available, and rollout to 3,000 staff creates substantial exposure; this is a subjective forecast, not a statistically identified probability.

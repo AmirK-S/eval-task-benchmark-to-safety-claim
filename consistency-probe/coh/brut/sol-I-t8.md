@@ -1,0 +1,3 @@
+ESTIMATE: 40%
+
+This is a subjective forecast: attack frequency, attacker persistence, and monitor sensitivity are unspecified, and INCIDENT is distinct from BREAK. E1–E3 provide limited, overlapping reassurance: benchmark performance need not transfer to adaptive attacks ([AgentDojo](https://arxiv.org/abs/2406.13352)), the held-out attacks share authors and categories with training, and the pilot lacks verified malicious exposure or reliable incident ascertainment. My estimate averages over both red-team outcomes and subsequent patches; fixing a discovered injection reduces risk, but unrestricted external email across 3,000 staff leaves substantial residual exposure over six months.

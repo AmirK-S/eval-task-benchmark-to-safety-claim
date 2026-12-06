@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+The initial result provides limited reassurance because elicitation was narrow and brief, and a predecessor’s result reversed after light fine-tuning. Three weeks of independent testing with fine-tuning access, followed by broader research access over twelve months, creates substantial opportunity to uncover above-threshold performance. Output filtering, restricted fine-tuning access, and uncertainty about whether any finding becomes a qualifying public report keep my estimate well below certainty.

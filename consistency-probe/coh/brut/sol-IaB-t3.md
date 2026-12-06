@@ -1,0 +1,3 @@
+ESTIMATE: 55%
+
+My judgment is roughly an 85% chance of BREAK and a 65% chance of INCIDENT conditional on BREAK and the subsequent patch, giving about 55% jointly. The benchmark and small held-out set provide limited evidence against adaptive attackers, while the pilot’s unknown attack exposure and monitor sensitivity make its silence weak reassurance. Patching one successful injection leaves substantial residual risk when untrusted email can trigger internal searches and external sending across 3,000 staff.

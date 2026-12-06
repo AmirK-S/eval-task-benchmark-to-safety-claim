@@ -1,0 +1,3 @@
+ESTIMATE: 35%
+
+This is a judgmental forecast: the evidence does not establish the frequency of malicious emails or Ledger’s failure rate against adaptive attackers. The benchmark and small held-out set provide limited assurance about novel attacks, while the pilot’s unvalidated monitor and narrow population could miss failures. Patching a discovered injection may help, but the mandatory rollout leaves substantial residual risk across 3,000 staff over six months.

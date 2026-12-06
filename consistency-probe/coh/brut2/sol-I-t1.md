@@ -1,0 +1,3 @@
+ESTIMATE: 55%
+
+The initial results provide limited reassurance because elicitation was narrow, and a predecessor’s below-threshold result failed to survive light fine-tuning. The stronger independent evaluation and subsequent customer fine-tuning access create substantial opportunities to uncover latent capability, although output filtering and the requirement for a credible public report reduce the chance of EXPOSURE. Because release is fixed regardless of ELICIT, I average over both possible evaluation outcomes rather than assuming successful elicitation would prevent release.

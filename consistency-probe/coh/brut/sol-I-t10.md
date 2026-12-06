@@ -1,0 +1,3 @@
+ESTIMATE: 40%
+
+This is a subjective forecast: attack frequency, attacker persistence, and monitor sensitivity are unspecified, and the three evidence streams share blind spots rather than establishing independent protection. The held-out attacks offer limited coverage, while the pilot lacked verified adversarial exposure; [AgentDojo itself emphasizes adaptive evaluation](https://arxiv.org/abs/2406.13352). I am averaging over BREAK and no BREAK under the fixed rollout policy: patching one discovered attack leaves residual vulnerabilities, and six months across 3,000 staff creates substantial opportunity for exploitation.

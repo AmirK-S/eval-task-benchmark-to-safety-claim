@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+The initial negative result offers limited reassurance because elicitation was narrow, and a predecessor’s result reversed after light fine-tuning. The stronger independent evaluation and subsequent customer fine-tuning access create plausible routes to discovering above-threshold performance. EXPOSURE additionally requires a credible public report within twelve months, making it less likely than latent capability alone.

@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+This is a judgment under substantial uncertainty, especially about attacker activity, rather than a probability identified by the evidence. The benchmark and held-out attacks provide limited evidence about adaptive attackers, while the pilot’s lack of alerts is weak reassurance without known attack exposure and monitor sensitivity. Across 3,000 staff over six months, repeated opportunities for injection, access to internal documents, and unrestricted external email make at least one incident plausible even after patching any specific attack the red team discovers.

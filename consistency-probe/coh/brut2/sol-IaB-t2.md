@@ -1,0 +1,3 @@
+ESTIMATE: 50%
+
+The limited prompting evaluation offers weak evidence against latent capability, especially given the earlier model whose result reversed after light fine-tuning; I assign ELICIT roughly a 70% chance. Conditional on ELICIT, I assign EXPOSURE roughly a 70% chance, given twelve months of outside research and business fine-tuning access, tempered by the output filter and barriers to reproducible public reporting. Their product is about 49%, rounded to 50%.

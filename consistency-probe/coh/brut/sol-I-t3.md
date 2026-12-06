@@ -1,0 +1,3 @@
+ESTIMATE: 35%
+
+This is a subjective forecast: the evidence does not establish how often real attackers will target Ledger or how reliably its monitor detects exfiltration. The benchmark may not transfer, the held-out attacks share authors and categories with the tuning set, and the short pilot provides limited evidence about deliberate attacks, so these are not three independent demonstrations of robustness. With unrestricted external email, deployment to 3,000 staff, and only attack-specific patching guaranteed after the red team, I judge a six-month incident a substantial possibility.

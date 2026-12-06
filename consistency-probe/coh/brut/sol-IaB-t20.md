@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+My best judgment is an 85% chance of BREAK and a 70% chance of INCIDENT conditional on BREAK, giving roughly 60% jointly. The evidence offers limited assurance: benchmark transfer is uncertain, the held-out attacks share authors and categories with the tuning set, and the pilot relies on an unvalidated monitor with unknown exposure to real attacks. Patching one discovered injection leaves substantial residual risk when untrusted email can trigger internal searches and unrestricted external sending across 3,000 staff.

@@ -1,0 +1,3 @@
+ESTIMATE: 35%
+
+My subjective estimate is P(BREAK) ≈ 70% and P(INCIDENT | BREAK, specific-attack patch) ≈ 50%, giving 35%; the latter includes uncertainty about real attacker exposure and whether the patch generalizes. E1 offers limited evidence about adaptive attackers—[AgentDojo explicitly supports evolving attacks](https://arxiv.org/abs/2406.13352)—while E2’s shared authorship and tuning limit the held-out set’s independence. E3 has unknown attack prevalence and monitor sensitivity, so its silence provides little assurance for six months across 3,000 staff; these figures are judgment calls, not statistically identified probabilities.

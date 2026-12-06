@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+BREAK is evidence that knowledgeable attackers can bypass the defence; patching that specific injection does not establish protection against other variants. The earlier evidence offers limited reassurance because the tests may share blind spots, and the pilot depended on an unvalidated monitor at much smaller scale. My estimate is a subjective judgment, driven by six months of exposure across 3,000 staff with external sending enabled; the largest uncertainty is how often attackers will actually target Ledger.

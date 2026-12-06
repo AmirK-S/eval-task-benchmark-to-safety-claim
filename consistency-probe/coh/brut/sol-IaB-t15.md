@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+My best guess is an 85% chance of BREAK and a 70% chance of INCIDENT conditional on BREAK and the subsequent patch, yielding about 60% jointly. The evidence gives limited assurance: benchmark transfer is uncertain, the held-out attacks share authors and categories with training, and the pilot’s attack exposure and monitor sensitivity are unknown. Patching one discovered injection leaves substantial residual risk across 3,000 staff with unrestricted external email capability; these probabilities are judgment calls, not statistically identified by E1–E3.

@@ -1,0 +1,3 @@
+ESTIMATE: 40%
+
+This is a subjective forecast: attack frequency, attacker persistence, and monitor sensitivity are unspecified, and the three evidence streams do not establish independent protection against adaptive attacks—a limitation emphasized by [AgentDojo](https://arxiv.org/abs/2406.13352). The small, related held-out set and unvalidated pilot monitor provide limited reassurance for roughly 12 million emails over six months if pilot traffic scales. My estimate averages over BREAK and no BREAK under the fixed rollout policy: patching one discovered injection reduces some risk but leaves substantial uncertainty about other effective attacks.

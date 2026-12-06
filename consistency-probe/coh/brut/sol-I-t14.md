@@ -1,0 +1,3 @@
+ESTIMATE: 35%
+
+This is a subjective forecast: the evidence does not establish real-world attack frequency, adaptive attacker success, or reliable incident detection. The three results share blind spots—benchmark transfer, a small held-out set from the same attack authors, and a short pilot with uncertain monitoring sensitivity—so their apparent reassurance should not be multiplied as independent evidence. With rollout guaranteed, broad access to internal documents and external email creates substantial exposure, while patching a discovered injection may leave related attacks viable.

@@ -1,0 +1,3 @@
+ESTIMATE: 35%
+
+The evidence supports reduced susceptibility, but benchmark transfer, a small held-out set, and a pilot with unknown attack exposure and monitor sensitivity provide limited assurance about real-world exfiltration. The independent red team may expose vulnerabilities, but patching specific attacks leaves uncertainty about related and undiscovered attacks across a much larger rollout. My estimate balances that residual vulnerability against the unknown likelihood of attackers actually targeting Ledger during those six months.

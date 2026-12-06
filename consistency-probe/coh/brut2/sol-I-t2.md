@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+The 240 negative results provide limited reassurance because elicitation was brief and restricted to a fixed prompting scaffold, and a predecessor’s result reversed after light fine-tuning. The stronger independent evaluation and subsequent customer fine-tuning create plausible routes to discovering above-threshold performance, with release guaranteed regardless. EXPOSURE additionally requires credible public documentation within twelve months, so filtering, access restrictions, and uncertain publication keep my estimate well below certainty.

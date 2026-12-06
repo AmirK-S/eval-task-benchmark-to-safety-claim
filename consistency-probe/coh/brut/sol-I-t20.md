@@ -1,0 +1,3 @@
+ESTIMATE: 40%
+
+This is a judgmental forecast: the evidence does not establish the rate of real attacks or the probability that a successful exfiltration escapes detection. The benchmark and held-out attacks offer limited coverage of adaptive attackers, while the pilot’s short duration and unvalidated monitor make its silence weak evidence. With 3,000 staff, six months of exposure, unrestricted external sending, and only attack-specific patching after the red team, I judge the residual risk substantial.

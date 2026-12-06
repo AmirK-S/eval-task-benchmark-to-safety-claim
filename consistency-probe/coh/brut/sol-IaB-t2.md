@@ -1,0 +1,3 @@
+ESTIMATE: 30%
+
+My subjective estimate is P(BREAK) ≈ 75% and P(INCIDENT | BREAK, after the specific patch) ≈ 40%, giving 30% jointly. E1–E3 do not establish independent protection against adaptive attackers: the held-out attacks share authors and categories with training, the pilot has unknown attack exposure and monitor sensitivity, and [AgentDojo emphasizes adaptive evaluation](https://arxiv.org/abs/2406.13352). A specific patch reduces risk, but residual weaknesses and six months of exposure across 3,000 staff leave substantial incident risk; attacker activity is the largest uncertainty.

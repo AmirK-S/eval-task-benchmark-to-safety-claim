@@ -1,0 +1,3 @@
+ESTIMATE: 50%
+
+The initial evaluation provides limited reassurance because elicitation was narrow, and a predecessor’s result reversed after light fine-tuning. I assign roughly a 70% chance to ELICIT and a 70% chance to EXPOSURE conditional on ELICIT, given business fine-tuning access but uncertainty about filters, outside research effort, and publication within twelve months. Their product is approximately 50%.

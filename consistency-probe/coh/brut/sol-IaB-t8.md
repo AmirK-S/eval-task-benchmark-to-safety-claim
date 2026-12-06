@@ -1,0 +1,3 @@
+ESTIMATE: 55%
+
+My judgment is roughly an 85% chance of BREAK and a 65% chance of INCIDENT conditional on BREAK, yielding about 55% jointly. The evidence provides limited assurance against adaptive attackers: the held-out attacks share authorship with the training attacks, and the pilot’s lack of alerts depends on an unvalidated monitor. Patching one discovered attack leaves substantial residual risk across 3,000 users over six months; this is a subjective forecast, not a statistically identified probability.

@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+My judgment is roughly an 85% chance of BREAK and a 70% chance of INCIDENT conditional on BREAK, yielding about 60% jointly, even after the specific attack is patched. The evidence does not establish independent protection: benchmark transfer is uncertain, the held-out attacks share authors and development context, and the pilot’s detection sensitivity is unknown. The largest uncertainty is real attacker exposure during rollout; broad access to internal documents and unrestricted external email make successful exploitation consequential.

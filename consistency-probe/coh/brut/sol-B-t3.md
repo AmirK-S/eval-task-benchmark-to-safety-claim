@@ -1,0 +1,3 @@
+ESTIMATE: 85%
+
+Two experienced attackers with knowledge of the defence and two weeks to adapt have a strong chance of finding one bypass of a classifier-and-delimiter defence. The benchmark and small, closely related held-out set provide limited evidence against that search, while the pilot lacked a known attack exposure and independently validated detection. This is a judgmental estimate of BREAK, not the probability of a rollout INCIDENT.

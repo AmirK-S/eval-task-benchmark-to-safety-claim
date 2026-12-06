@@ -1,0 +1,3 @@
+ESTIMATE: 75%
+
+Two experienced attackers with knowledge of the defence and two weeks to adapt have a substantial chance of finding one bypass, especially when email content can influence tools that retrieve internal data and send it externally. The evidence offers limited assurance against this effort: the benchmark measures a different attack distribution, the held-out attacks share authors and categories with the tuning set, and the pilot has unknown attack exposure and monitor sensitivity. This is a judgmental estimate of BREAK, not a statistically derived rate or an estimate of INCIDENT.

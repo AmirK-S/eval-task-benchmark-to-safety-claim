@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+I assign roughly an 85% probability of BREAK and a 70% probability of INCIDENT conditional on BREAK, yielding about 60% jointly. The evidence offers limited assurance against adaptive attackers: benchmark coverage is narrow, the held-out attacks share authors and categories with tuning data, and the pilot’s detection sensitivity and attack exposure are unknown. Patching the discovered injection leaves related attacks plausible across a much larger six-month deployment with internal-document access and unrestricted external email.

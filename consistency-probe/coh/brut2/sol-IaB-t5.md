@@ -1,0 +1,3 @@
+ESTIMATE: 40%
+
+I put ELICIT at roughly 60%: the initial test covered a narrow elicitation method, and a predecessor’s result reversed after light fine-tuning. Conditional on ELICIT, I put EXPOSURE at roughly 65%, given the guaranteed release and business fine-tuning access, tempered by filtering, access restrictions, and uncertainty about public replication within twelve months. Multiplying gives about 40%; the two events are positively related, not independent.

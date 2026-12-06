@@ -1,0 +1,3 @@
+ESTIMATE: 55%
+
+I put ELICIT at roughly 75%: the initial test used limited elicitation, and a predecessor’s result reversed after light fine-tuning. Conditional on ELICIT, I put EXPOSURE at about 73%, given twelve months of outside scrutiny and business fine-tuning access, tempered by the output filter and uncertainty about whether a successful demonstration becomes public. Multiplying these conditional probabilities gives about 55%.

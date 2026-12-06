@@ -1,0 +1,3 @@
+ESTIMATE: 40%
+
+This is a judgmental forecast: E1–E3 provide limited evidence about adaptive attackers, unfamiliar injections, and actual exfiltration detection, and their failure modes are correlated. The independent red team may discover useful fixes, but patching specific attacks does not establish that other working injections are absent. With unrestricted external email enabled for 3,000 staff over six months, I assign substantial risk to at least one successful exfiltration, while remaining uncertain about malicious-email exposure.

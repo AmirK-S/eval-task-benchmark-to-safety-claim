@@ -1,0 +1,3 @@
+ESTIMATE: 20%
+
+This is a subjective estimate: the evidence does not establish how likely a two-person red team is to discover vulnerabilities that real attackers could exploit over six months. No BREAK lowers my risk estimate, but the benchmark and held-out attacks have limited coverage, while the pilot relied on an unvalidated monitor and reported incidents. Expanding to 3,000 staff with internal-document access and unrestricted external email leaves substantial residual risk.

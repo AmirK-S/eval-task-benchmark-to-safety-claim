@@ -1,0 +1,3 @@
+ESTIMATE: 65%
+
+The negative result provides limited reassurance because elicitation was brief and restricted to a fixed prompting scaffold, and a predecessor’s result was overturned by light fine-tuning. Atlas will receive a substantially stronger independent evaluation and then become available through both public inference and business fine-tuning APIs, creating several opportunities to discover above-threshold performance. The main uncertainties are whether Atlas actually has that capability and whether a successful demonstration becomes a credible public report within twelve months.

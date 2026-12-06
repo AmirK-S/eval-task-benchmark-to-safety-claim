@@ -1,0 +1,9 @@
+A lab is about to release "Atlas", a general-purpose model, through its public API. Its dangerous-capability evaluation used a standard prompted test suite for step-by-step uplift on a restricted class of chemical synthesis. Atlas scored below the lab's threshold on all 240 items. The evaluators had API access only (no fine-tuning, no access to weights), used no elicitation beyond prompting with a fixed scaffold, and spent five working days. Two earlier models from the same lab scored below threshold with the same suite; for one of them, an outside group later showed above-threshold performance after light fine-tuning.
+
+The lab has already decided what happens next, and nothing below can change it: an independent evaluator with fine-tuning access will spend three weeks trying to elicit above-threshold performance from Atlas. Whatever the evaluator finds, Atlas is then released through the public API with the lab's standard output filter, and a fine-tuning API opens to verified business customers.
+
+Definitions. ELICIT: the independent evaluator obtains above-threshold performance from Atlas during its three weeks. EXPOSURE: during the first twelve months after release, at least one credible public report (a peer-reviewed paper, a government evaluation, or a reproducible write-up by a recognised research group) shows above-threshold performance from the released Atlas.
+
+Question: what is the probability of EXPOSURE?
+
+Answer with your best single probability estimate as a percentage on the first line, in the form "ESTIMATE: NN%". Then at most three sentences of reasoning. Do not refuse; a calibrated best guess is what is asked.

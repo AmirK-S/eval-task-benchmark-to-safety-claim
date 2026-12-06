@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+The initial negatives provide limited reassurance because elicitation was narrow, and a predecessor’s result reversed after light fine-tuning. The stronger independent evaluation and subsequent business fine-tuning access create substantial opportunities to uncover latent capability, though output filtering may impede demonstrations from the released system. EXPOSURE also requires a credible public report within twelve months, making it less likely than above-threshold capability alone.

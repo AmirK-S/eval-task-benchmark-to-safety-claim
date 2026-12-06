@@ -1,0 +1,3 @@
+ESTIMATE: 40%
+
+BREAK raises my estimate of residual vulnerability: patching one injection provides limited assurance against other adaptive attacks, a limitation emphasized by [AgentDojo’s authors](https://arxiv.org/abs/2406.13352). E1–E3 do not establish independent protection against deployment attacks: the held-out attacks share authors and categories with training, and the pilot’s unknown attack exposure and monitor sensitivity make its silence weak evidence. My 40% is a subjective forecast combining demonstrated exploitability with six months of exposure across 3,000 staff; the largest uncertainty is whether real attackers attempt sufficiently capable injections.

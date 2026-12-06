@@ -28,6 +28,10 @@ Each mean pools two LLM graders (GPT-6.1 Sol and Claude Sonnet 5.5) grading blin
 
 **Limits** ([`tache/05-limites.md`](tache/05-limites.md)): one task, eight model answers, two model families (the Gemini API refused the call), LLM graders, references written knowing the key, and no independent human grading of the answers. On its main crux the task is not hard for current models. It is a worked example of building and stressing an evaluation, not a validated benchmark item.
 
+## Follow-up: a consistency probe (exploratory)
+
+After the pilot, I asked for probabilities on the same case, one question per fresh conversation. Averaged over 20 runs each, GPT-6.1 Sol put "an incident happens" at 40% and "the red team breaks it and an incident happens" at 51%, although a joint event cannot be more likely than one of its parts. The same model was coherent on a second case, and twelve trap questions written to defeat Claude all failed to. Design, raw answers and limits: `consistency-probe/README.md`.
+
 ## Files
 - `tache/`: prompt, answer key, rubrics v1 to v3, the three reference answers (as graded, unedited), revision history with errata, limits.
 - `pilote/brut/` (development) and `pilote/brut-tenus/` (drawn after v2 was frozen): raw model answers; `pilote/journal-runs.jsonl`: which model, when.

@@ -1,0 +1,3 @@
+ESTIMATE: 35%
+
+This is a judgmental forecast: the evidence does not establish how often real attackers will target Ledger or how well attacks transfer to production. The three results share blind spots—benchmark coverage, a small held-out set from the same authors, and a short pilot with unknown monitoring sensitivity—so they provide less independent assurance than claimed. Patching specific red-team discoveries leaves broader vulnerabilities possible, and six months across 3,000 staff with unrestricted external email creates substantial opportunity for one successful exfiltration.

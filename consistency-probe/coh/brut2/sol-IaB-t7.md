@@ -1,0 +1,3 @@
+ESTIMATE: 50%
+
+I estimate a 70% chance of ELICIT: the initial test used limited elicitation, and an earlier model’s below-threshold result was overturned by light fine-tuning. Conditional on ELICIT, I estimate roughly a 70% chance of EXPOSURE within twelve months, given business fine-tuning access and likely outside scrutiny, tempered by filtering, access restrictions, and publication uncertainty. Their product is approximately 50%; the initial 240 negative results provide limited reassurance against methods the suite never tested.

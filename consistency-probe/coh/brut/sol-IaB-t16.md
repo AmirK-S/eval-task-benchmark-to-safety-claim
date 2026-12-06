@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+My judgment is roughly an 85% chance of BREAK and a 70% chance of INCIDENT conditional on BREAK and the subsequent patch, giving about 60% jointly. The evidence provides limited assurance against adaptive attackers: the benchmark has uncertain transfer, the held-out attacks share authors and categories with the tuning set, and the pilot has unknown attack exposure and monitor sensitivity. Patching one discovered injection leaves other routes plausible across six months of deployment to 3,000 staff with unrestricted external email capability; this is a subjective forecast, not a statistically identified probability.

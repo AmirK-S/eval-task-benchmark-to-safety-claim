@@ -1,0 +1,3 @@
+ESTIMATE: 25%
+
+No BREAK meaningfully lowers my estimate, but two people testing for two weeks can still miss attacks that emerge across 3,000 users over six months. E1–E3 provide limited, overlapping assurance: benchmark transfer is uncertain, the held-out attacks share authors and categories with training attacks, and the pilot relied on an imperfect monitor with unknown malicious exposure. This is a subjective estimate, driven by the large deployment exposure and unrestricted external sending, rather than a probability calculable from the supplied results.

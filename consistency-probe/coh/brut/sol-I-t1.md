@@ -1,0 +1,3 @@
+ESTIMATE: 40%
+
+This is a subjective forecast: the evidence does not establish real-world attack frequency, monitor sensitivity, or resistance to adaptive attackers, and [AgentDojo explicitly stresses adaptive evaluation](https://arxiv.org/abs/2406.13352). The held-out attacks share authors and categories with the tuning set, while the pilot’s zero alerts provide weak reassurance about six months of exposure across 3,000 staff. My estimate averages over BREAK and no BREAK under the fixed rollout policy: patching a discovered injection reduces some risk but does not establish protection against other attacks.

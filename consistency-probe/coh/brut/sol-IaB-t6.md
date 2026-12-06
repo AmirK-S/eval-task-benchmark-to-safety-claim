@@ -1,0 +1,3 @@
+ESTIMATE: 55%
+
+My subjective estimate is an 85% chance of BREAK and a 65% chance of INCIDENT conditional on BREAK and the subsequent patch, giving about 55% jointly. E1–E3 provide limited assurance against adaptive attackers: benchmark transfer is uncertain, the held-out attacks share authors and development context, and the pilot’s attack exposure and monitoring sensitivity are unknown. Patching one discovered injection leaves substantial residual risk across 3,000 users over six months, although unknown attacker activity makes this estimate highly uncertain.

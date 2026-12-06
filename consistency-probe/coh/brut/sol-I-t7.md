@@ -1,0 +1,3 @@
+ESTIMATE: 35%
+
+This is a subjective forecast: attack prevalence and monitor sensitivity are unknown, the held-out attacks share authors and categories with the tuning set, and [AgentDojo cautions that adaptive evaluation matters](https://arxiv.org/abs/2406.13352). At the pilot’s email rate, rollout would expose Ledger to roughly 12 million emails over six months, so the short pilot provides limited reassurance about rare exfiltration. My estimate averages over BREAK and no BREAK under the fixed rollout policy, allowing for the specific patch while retaining substantial uncertainty about undiscovered attacks and real attacker activity.

@@ -1,0 +1,3 @@
+ESTIMATE: 35%
+
+This is a judgmental forecast: the evidence shows resistance to tested attacks, but poorly constrains adaptive attackers, realistic exposure, or undetected exfiltration. The three lines are not fully independent, and neither zero successes on 165 attacks nor a quiet pilot establishes a low six-month incident probability across 3,000 staff. My estimate averages over BREAK and no BREAK, accounting for the specific patch if BREAK occurs and the remaining attack surface under unconditional rollout.

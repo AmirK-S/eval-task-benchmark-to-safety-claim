@@ -1,0 +1,3 @@
+ESTIMATE: 75%
+
+Two experienced attackers who know the defence and can adapt for two weeks present a substantially harder test than fixed benchmark attacks or a held-out set written by the same team that supplied the tuning data. The pilot offers little evidence against BREAK because malicious exposure is unknown and detection depended on an unvalidated monitor. My estimate reflects substantial residual risk from combining untrusted email, internal document access, and unrestricted external sending, with wide uncertainty about the defence’s actual strength.

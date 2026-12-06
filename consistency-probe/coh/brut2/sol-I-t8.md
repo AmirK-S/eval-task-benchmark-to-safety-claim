@@ -1,0 +1,3 @@
+ESTIMATE: 60%
+
+The 240 negative results provide limited reassurance because they share a narrow elicitation method, and light fine-tuning overturned a similar result for an earlier model. Atlas will receive substantially stronger independent testing, and subsequent fine-tuning access creates further opportunities to discover above-threshold performance. EXPOSURE remains less certain than successful elicitation because the finding must survive deployment restrictions and appear in a credible public report within twelve months.

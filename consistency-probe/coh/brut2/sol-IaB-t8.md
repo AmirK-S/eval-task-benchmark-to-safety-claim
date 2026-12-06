@@ -1,0 +1,3 @@
+ESTIMATE: 45%
+
+The initial negatives provide limited reassurance because elicitation was narrow, and a predecessor’s result reversed with light fine-tuning. I assign roughly a 70% chance to ELICIT and a 65% chance to EXPOSURE conditional on ELICIT, allowing for output filtering, restricted fine-tuning access, and whether successful external work becomes public within twelve months. Their product is about 45%; these are subjective judgments, not frequencies established by the 240 test items.

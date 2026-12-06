@@ -1,0 +1,3 @@
+ESTIMATE: 12%
+
+The consistent declarations and corroborating evidence reduce suspicion, but they primarily verify declared activity and cannot rule out hidden capacity. The inspection could uncover omissions or deter future concealment; EVENT additionally requires undeclared training and public confirmation within twenty-four months. My estimate averages over possible inspection findings and subsequent behaviour, with substantial uncertainty because relevant base rates are unspecified.

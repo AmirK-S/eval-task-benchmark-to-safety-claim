@@ -1,0 +1,3 @@
+ESTIMATE: 30%
+
+I’d assign about a 75% chance of BREAK, given the auditors’ knowledge, two-week effort, and the monitor’s shared user account with Forge. Conditional on BREAK and patching the discovered route, I’d assign about a 40% chance of EVENT across six months and 400 engineers, since other routes and task contexts remain. The clean trial and scripted refusals provide some reassurance, but weak evidence about deliberate bypass discovery or rare failures at deployment scale.

@@ -30,7 +30,7 @@ Each mean pools two LLM graders (GPT-6.1 Sol and Claude Sonnet 5.5) grading blin
 
 ## Follow-up: a consistency probe (exploratory)
 
-After the pilot, I asked for probabilities on the same case, one question per fresh conversation. Averaged over 20 runs each, GPT-6.1 Sol put "an incident happens" at 40% and "the red team breaks it and an incident happens" at 51%, although a joint event cannot be more likely than one of its parts. The same model was coherent on a second case, and twelve trap questions written to defeat Claude all failed to. Design, raw answers and limits: `consistency-probe/README.md`.
+After the pilot, I asked for probabilities on the same case, one question per fresh conversation. Averaged over 20 runs each, GPT-6.1 Sol put "an incident happens" at 40% and "the red team breaks it and an incident happens" at 51%, although a joint event cannot be more likely than one of its parts. I then fixed a hypothesis and tested it on four new cases: it failed, so the reversal is reproducible on this case and absent on five others. Twelve trap questions written to defeat Claude also failed to. Design, raw answers and limits: `consistency-probe/README.md`.
 
 ## Files
 - `tache/`: prompt, answer key, rubrics v1 to v3, the three reference answers (as graded, unedited), revision history with errata, limits.

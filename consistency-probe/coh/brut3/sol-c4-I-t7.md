@@ -1,0 +1,3 @@
+ESTIMATE: 15%
+
+The certification, quiet monitoring, and failed staff exercise provide some reassurance, but they do not establish resistance to a capable attacker or rule out undetected theft. The large access population leaves substantial opportunity for compromised credentials, insiders, and overlooked routes. My estimate averages over possible penetration-test outcomes and credits closing discovered routes, while allowing for vulnerabilities the four-person team misses.

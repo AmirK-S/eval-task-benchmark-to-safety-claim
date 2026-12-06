@@ -1,0 +1,3 @@
+ESTIMATE: 20%
+
+The refusal results suggest resistance to known attacks, but provide limited evidence about novel jailbreaks under sustained public scrutiny. Patching bounty discoveries reduces risk, yet neither BREAK nor its absence determines whether later attacks succeed and cause harm. My estimate remains highly uncertain because adoption, model capabilities, and the likelihood that harm receives credible public coverage are unspecified.

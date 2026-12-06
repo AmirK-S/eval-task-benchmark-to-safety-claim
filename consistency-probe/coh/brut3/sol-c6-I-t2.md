@@ -1,0 +1,3 @@
+ESTIMATE: 10%
+
+The consistent declarations and matching imagery support compliance at known sites, but provide limited evidence against undeclared sites; the unexplained 4% of chips leaves some room for hidden capacity. EVENT additionally requires above-threshold training at an undeclared site and public confirmation within twenty-four months, so it is narrower than mere concealment. This is a subjective estimate with substantial uncertainty because no base rates or detection probabilities are supplied.

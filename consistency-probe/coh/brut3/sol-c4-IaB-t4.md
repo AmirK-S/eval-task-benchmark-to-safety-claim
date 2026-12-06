@@ -1,0 +1,3 @@
+ESTIMATE: 6%
+
+My best guess is a 40% chance of BREAK and a 15% chance of EVENT conditional on BREAK, giving 6% jointly. Certification, quiet monitoring, and failed attempts through normal accounts provide limited evidence against skilled attackers using other routes. Closing the testers’ discoveries reduces subsequent risk, but a successful test would also suggest weaknesses that three weeks may not fully uncover.

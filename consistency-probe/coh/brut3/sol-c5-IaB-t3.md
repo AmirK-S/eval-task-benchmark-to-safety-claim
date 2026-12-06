@@ -1,0 +1,3 @@
+ESTIMATE: 18%
+
+I estimate a 60% chance of BREAK and a 30% chance of EVENT conditional on BREAK, giving 18% jointly. The existing tests provide limited evidence against specialist-discovered universal jailbreaks, while patching bounty findings reduces—but does not eliminate—the chance of subsequent misuse. EVENT’s requirement for real-world harm documented by a credible public source within six months substantially narrows the outcome.

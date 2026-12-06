@@ -1,0 +1,3 @@
+ESTIMATE: 30%
+
+I estimate roughly an 80% chance of BREAK and a 38% chance of EVENT conditional on BREAK and closing the discovered route, giving about 30% jointly. Running under the same user account makes bypasses plausible, while six months across 400 engineers provides substantial exposure to alternative routes. The clean trial and scripted refusals offer some reassurance, but provide limited evidence about adaptive attacks or incidental bypasses during ordinary work.

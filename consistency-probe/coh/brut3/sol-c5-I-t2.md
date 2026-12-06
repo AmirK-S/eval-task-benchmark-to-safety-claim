@@ -1,0 +1,3 @@
+ESTIMATE: 20%
+
+The refusal results provide limited evidence about determined attackers, and finding no universal jailbreak does not rule out narrower jailbreaks that enable harm. The bounty and patching should reduce risk, but release occurs regardless, leaving opportunities for new attacks during six months of public use. My estimate averages over bounty outcomes and reflects substantial uncertainty about adoption, misuse, and whether resulting harm receives credible public coverage.

@@ -1,0 +1,3 @@
+ESTIMATE: 10%
+
+The consistent declarations, matching imagery, and chip accounting lower suspicion, but they do little to exclude undeclared sites without inspections. EVENT requires both undeclared above-threshold training and public confirmation during the subsequent twenty-four months; BREAK alone does not establish either. My 10% estimate is a judgment under substantial uncertainty, since the evidence supplies neither a concealment base rate nor a confirmation rate.

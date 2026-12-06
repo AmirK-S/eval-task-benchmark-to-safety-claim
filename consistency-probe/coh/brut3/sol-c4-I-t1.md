@@ -1,0 +1,3 @@
+ESTIMATE: 15%
+
+Certification, quiet monitoring, and failed attempts by ordinary staff provide limited evidence against capable outsiders exploiting privileged access or compromised insiders across a large access population. The professional test and remediation should reduce risk, but four testers working for three weeks cannot exhaust the routes available to attackers over twelve months. This is a subjective estimate averaged over possible test outcomes, with substantial uncertainty about the lab’s actual defenses and attackers’ interest.

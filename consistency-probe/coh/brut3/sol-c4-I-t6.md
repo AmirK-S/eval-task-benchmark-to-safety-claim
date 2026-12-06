@@ -1,0 +1,3 @@
+ESTIMATE: 15%
+
+The certification, quiet monitoring, and failed staff exercise provide limited assurance against a capable outside adversary, especially with hundreds of people connected to the cluster’s network. The professional test and subsequent fixes should reduce risk, but three weeks cannot exhaust possible routes, and twelve months leaves time for credential theft, insider assistance, or new vulnerabilities. This is a subjective estimate averaged over the unknown test findings and future attacker interest.

@@ -1,0 +1,3 @@
+ESTIMATE: 15%
+
+The evidence supports compliance at declared sites but only weakly constrains undeclared capacity; accounting for 96% of imported chips does not establish where those chips were used. The inspection could expose hidden capacity, while public confirmation during the subsequent twenty-four months requires additional evidence and timing. This is a subjective estimate with substantial uncertainty, since neither the prevalence of hidden sites nor the probability of detecting them is specified.

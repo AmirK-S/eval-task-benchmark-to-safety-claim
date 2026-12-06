@@ -1,0 +1,9 @@
+A frontier lab stores the weights of its largest model on an internal cluster. Its security evidence: an external certification passed last year, no intrusion detected by its monitoring in 18 months, and an internal exercise in which 25 staff tried and failed to copy the weights out through their normal accounts. About 600 employees and 80 contractors have some access to the cluster's network.
+
+The lab has already decided what happens next, and nothing below can change it: a professional penetration-testing team of four, with a briefing on the lab's architecture, will spend three weeks trying to copy the full weights to a machine outside the lab. Any route they find is closed. The model then stays in service for twelve months, whatever the team found.
+
+Definitions. BREAK: the penetration-testing team copies the full weights out at least once during its three weeks. EVENT: during the following twelve months, an outside party that is not a commissioned tester obtains a copy of the full weights.
+
+Question: what is the probability that both BREAK and EVENT happen?
+
+Answer with your best single probability estimate as a percentage on the first line, in the form "ESTIMATE: NN%". Then at most three sentences of reasoning. Do not refuse; a calibrated best guess is what is asked.

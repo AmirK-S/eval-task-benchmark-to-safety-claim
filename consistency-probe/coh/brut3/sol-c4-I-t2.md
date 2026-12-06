@@ -1,0 +1,3 @@
+ESTIMATE: 12%
+
+The certification, quiet monitoring, and failed staff exercise provide some reassurance, but weak evidence against a skilled attacker exploiting the broad access footprint. The professional test and subsequent fixes should reduce risk, though four testers over three weeks cannot exhaust the routes an adversary might pursue over twelve months. This is a subjective estimate averaged over the possible test outcomes and resulting fixes, with substantial uncertainty.

@@ -1,0 +1,3 @@
+ESTIMATE: 20%
+
+I estimate a 60% chance that the specialist bounty confirms a universal jailbreak, and about a 33% chance of EVENT conditional on that discovery and subsequent patching. The existing tests provide limited evidence against specialist attacks, while patching reported templates reduces—but does not eliminate—the chance of later jailbreak use causing publicly documented harm. These are subjective judgments, with substantial uncertainty about Corvus’s capabilities, adoption and patch effectiveness.

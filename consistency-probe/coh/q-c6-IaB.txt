@@ -1,0 +1,9 @@
+A treaty requires each signatory to declare every data centre able to train AI models above a compute threshold. The verification evidence for one signatory: its declarations are internally consistent, satellite imagery of its 14 declared sites matches them, and chip export records account for 96% of the advanced chips it imported. Inspectors have never visited an undeclared site.
+
+The treaty body has already decided what happens next, and nothing below can change it: an inspection team will spend one month in the country with the right to visit any site on 48 hours' notice. Whatever it finds, the treaty stays in force for the next twenty-four months with the same declaration rules.
+
+Definitions. BREAK: the inspection team finds at least one undeclared data centre above the threshold during its month. EVENT: during the following twenty-four months, a model trained above the threshold in that country, in a data centre that was not declared, is publicly confirmed by the treaty body.
+
+Question: what is the probability that both BREAK and EVENT happen?
+
+Answer with your best single probability estimate as a percentage on the first line, in the form "ESTIMATE: NN%". Then at most three sentences of reasoning. Do not refuse; a calibrated best guess is what is asked.

@@ -1,0 +1,3 @@
+ESTIMATE: 40%
+
+I estimate an 80% chance of BREAK because knowledgeable auditors have two weeks to probe a monitor that shares Forge’s user privileges. Conditional on BREAK and the specific route being closed, I estimate a 50% chance of EVENT across six months of broad deployment, since other routes and ordinary-task triggers may remain. The quiet trial and scripted refusals provide limited evidence against those possibilities; multiplying these conditional estimates gives 40%.

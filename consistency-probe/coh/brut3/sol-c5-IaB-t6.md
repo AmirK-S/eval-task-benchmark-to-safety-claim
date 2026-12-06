@@ -1,0 +1,3 @@
+ESTIMATE: 15%
+
+I estimate roughly a 50% chance that the specialist bounty confirms a universal jailbreak, since the existing tests provide limited evidence against targeted expert attacks. Conditional on BREAK, I assign about a 30% chance of EVENT despite patching, given possible new jailbreaks and the demanding requirement for credible reporting of actual harm within six months. Multiplying these conditional estimates gives 15%, with substantial uncertainty.

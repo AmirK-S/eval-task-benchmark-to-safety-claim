@@ -1,0 +1,3 @@
+ESTIMATE: 20%
+
+I assign roughly a 60% chance that the specialists find and confirm a universal jailbreak, despite the reassuring but limited prior testing. Conditional on that discovery and its patch, I estimate about a one-third chance of a qualifying public harm report within six months, given possible remaining or newly discovered jailbreaks. The joint estimate is highly uncertain because adoption, model capabilities, and reporting rates are unspecified.

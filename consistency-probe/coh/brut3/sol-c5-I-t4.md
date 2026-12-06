@@ -1,0 +1,3 @@
+ESTIMATE: 15%
+
+The evidence suggests strong resistance to routine harmful requests, but says much less about novel jailbreaks under sustained public scrutiny. The fixed bounty and patching process should reduce risk, although neither finding nor failing to find a universal jailbreak establishes safety against narrower attacks. My estimate also accounts for the additional hurdles of actual harm occurring, being attributed to jailbroken Corvus, and receiving credible public coverage within six months.

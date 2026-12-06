@@ -1,0 +1,3 @@
+ESTIMATE: 40%
+
+I’d assign roughly an 80% chance of BREAK, given the shared user account and two informed engineers probing for two weeks. Conditional on BREAK and the discovered route being closed, I’d put EVENT at about 50% across six months of broad deployment, since other routes and ordinary-task triggers may remain. The clean trial and scripted refusals provide some reassurance, but weak evidence against adaptive bypasses; these probabilities are judgment calls, not measured rates.

@@ -26,7 +26,18 @@ Reading the answers suggests an explanation, not a demonstrated cause. Asked for
 
 ## Limits
 
-- One scenario shows the effect. On a second scenario (a dangerous-capability evaluation, `coh/q2-*.txt`, 8 draws each), GPT-6.1 Sol was coherent: 60% for the single event, 49% for the joint.
+- The effect is specific to the first case. I then wrote down a hypothesis and a decision rule before running four more cases (`coh/HYPOTHESE-cas3-6.md`), and the hypothesis did not hold. GPT-6.1 Sol, 8 draws per question, means for the single event and the joint event:
+
+| Case | Single | Joint |
+|---|---|---|
+| 1. Email agent (20 draws) | 40% | 51% |
+| 2. Dangerous-capability evaluation | 60% | 49% |
+| 3. Coding agent and its monitor | 33% | 34% |
+| 4. Theft of model weights | 15% | 10% |
+| 5. Harm from a jailbroken model | 19% | 17% |
+| 6. Undeclared data centre | 13% | 8% |
+
+  Case 3 is a tie within noise. Cases 2, 4, 5 and 6 are coherent. So this is a reproducible reversal on one case, not a general property of the model, and my explanation for it (a dropped base rate of real attackers) predicted cases 3 to 6 wrongly.
 - The Claude samples are small (4 draws each) and ran as subagents inside Claude Code, which adds its own system prompt.
 - The case and the questions were written with Claude Code. A result that looks better for Claude than for GPT, on a task Claude wrote, deserves that caveat.
 - Other attempts failed and are not hidden: twelve trap questions with checkable answers, written by GPT-6.1 Sol to defeat Claude (`candidats-sol.md`), were all answered correctly by Claude Opus 5.5 and Sonnet 5.5.

@@ -1,0 +1,3 @@
+ESTIMATE: 15%
+
+The consistent declarations, matching imagery, and chip accounting lower my estimate, but they do not establish that every qualifying site was declared. EVENT additionally requires undeclared above-threshold training and public confirmation within twenty-four months; BREAK alone would not establish it. This is a subjective estimate with substantial uncertainty, especially about concealment and detection, under the fixed inspection and treaty arrangements.

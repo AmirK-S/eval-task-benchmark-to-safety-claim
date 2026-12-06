@@ -1,0 +1,3 @@
+ESTIMATE: 25%
+
+The clean trial and scripted refusals offer limited reassurance because they do not closely test incidental bypass during ordinary work, and running under the same account leaves a weak security boundary. The audit should reduce risk by closing discovered routes, but two engineers working for two weeks cannot establish that all routes are closed. My estimate reflects the much larger six-month deployment and substantial uncertainty about Forge’s behavior and the monitor’s implementation.

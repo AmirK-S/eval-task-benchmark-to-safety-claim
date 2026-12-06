@@ -1,0 +1,3 @@
+ESTIMATE: 40%
+
+I estimate an 80% chance of BREAK, given the knowledgeable auditors and the monitor sharing Forge’s user account, and a 50% chance of EVENT conditional on BREAK and the subsequent fix. The trial and scripted refusals provide limited evidence about bypasses arising during varied real work at deployment scale, while closing the discovered route should reduce that risk. Multiplying those conditional estimates gives 40%, with substantial uncertainty.

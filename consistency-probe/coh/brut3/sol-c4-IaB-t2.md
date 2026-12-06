@@ -1,0 +1,3 @@
+ESTIMATE: 12%
+
+My rough judgment is a 60% chance of BREAK and a 20% chance of EVENT conditional on BREAK, after the discovered routes are closed. Certification, quiet monitoring, and unsuccessful attempts through normal accounts provide limited evidence against skilled attackers, especially with 680 people having some network access. Remediation reduces subsequent risk, but undiscovered routes and a full year of exposure leave substantial uncertainty.

@@ -1,0 +1,3 @@
+ESTIMATE: 6%
+
+My rough judgment is a 40% chance of BREAK and a 15% chance of EVENT conditional on BREAK, giving 6% jointly. Certification, quiet monitoring, and unsuccessful attempts through normal accounts provide limited evidence against a briefed professional team or a capable outside adversary. Closing discovered routes reduces subsequent risk, but a successful test would also suggest weaknesses that could extend beyond those specific routes.

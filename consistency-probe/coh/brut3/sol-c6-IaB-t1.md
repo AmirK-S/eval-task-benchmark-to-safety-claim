@@ -1,0 +1,3 @@
+ESTIMATE: 8%
+
+My rough judgment is a 20% chance of BREAK and a 40% chance of EVENT conditional on BREAK, yielding 8% jointly. The evidence supports the declared inventory but weakly constrains hidden sites; finding one would suggest broader concealment, while inspections could disrupt its use and public confirmation remains uncertain. This is a subjective estimate, holding the stipulated inspection and treaty continuation fixed.

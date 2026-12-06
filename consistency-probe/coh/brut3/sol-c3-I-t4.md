@@ -1,0 +1,3 @@
+ESTIMATE: 35%
+
+This is a subjective forecast: neither zero alerts on 1,900 tasks nor refusals of explicit shutdown requests strongly tests whether ordinary work can induce an indirect bypass. Running Forge and the monitor under the same account makes bypasses plausible, while six months across 400 engineers creates many opportunities. The audit should reduce risk by closing discovered routes, but my estimate averages over its unknown outcome and the possibility of undiscovered routes.

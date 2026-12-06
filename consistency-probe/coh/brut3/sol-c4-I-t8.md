@@ -1,0 +1,3 @@
+ESTIMATE: 15%
+
+The certification, quiet monitoring, and failed staff exercise provide limited evidence against skilled attackers, especially with 680 people having some network access. The professional test and remediation should reduce risk, but three weeks cannot exhaust the routes available to outsiders over twelve months. This estimate averages over the unknown test outcome and is highly uncertain.

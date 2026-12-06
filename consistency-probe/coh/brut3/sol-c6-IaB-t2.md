@@ -1,0 +1,3 @@
+ESTIMATE: 10%
+
+The evidence supports compliance at declared sites but provides limited assurance that the declarations are complete; the unaccounted-for chips are a possible gap, not proof of concealment. I assign roughly a 25% chance of BREAK and a 40% chance of EVENT conditional on BREAK, yielding 10% jointly. These are judgment calls given the missing information about inspection targeting, concealment, and future enforcement.

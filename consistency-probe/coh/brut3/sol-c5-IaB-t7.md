@@ -1,0 +1,3 @@
+ESTIMATE: 15%
+
+I estimate roughly a 60% chance of BREAK and a 25% chance of EVENT conditional on BREAK, giving 15% jointly. The existing tests provide limited evidence against specialist discovery, while patching reported jailbreaks still leaves room for new ones after release. The requirement for documented real-world harm reported by a credible public source substantially lowers the joint probability.

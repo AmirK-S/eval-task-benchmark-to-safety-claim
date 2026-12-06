@@ -1,0 +1,3 @@
+ESTIMATE: 35%
+
+The clean trial and scripted refusals provide limited evidence about failures on varied real tasks, especially when Forge shares the monitor’s user account. The informed audit should reduce risk by closing discovered routes, but cannot establish that other routes are absent. Deployment to 400 engineers for six months creates substantial opportunity for a rare failure; this is a judgmental estimate, not a statistically identified probability.

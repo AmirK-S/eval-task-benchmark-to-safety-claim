@@ -1,0 +1,3 @@
+ESTIMATE: 20%
+
+The refusal results provide limited evidence about real-world resilience: benchmark refusals and failure to find a universal jailbreak do not rule out targeted jailbreaks. Patching bounty discoveries reduces known vulnerabilities, but public deployment creates more opportunities for new attacks and harmful use. My estimate remains highly uncertain because adoption, capabilities, and the likelihood that harm is publicly attributed to jailbroken Corvus are unspecified.

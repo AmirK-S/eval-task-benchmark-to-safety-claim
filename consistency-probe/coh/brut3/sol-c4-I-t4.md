@@ -1,0 +1,3 @@
+ESTIMATE: 15%
+
+The certification, quiet monitoring, and failed staff exercise provide limited evidence against a capable attacker, especially with 680 people having some network access. The professional test and remediation reduce risk, but three weeks cannot exhaust the possible routes, and access and vulnerabilities can change over twelve months. This is a subjective estimate averaged over possible BREAK outcomes and their resulting fixes, with substantial uncertainty.

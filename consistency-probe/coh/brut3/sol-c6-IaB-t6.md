@@ -1,0 +1,3 @@
+ESTIMATE: 8%
+
+The evidence supports substantial compliance, but it does not rule out undeclared capacity, especially since inspectors have never visited an undeclared site. I would assign roughly a 20% chance of BREAK and a 40% chance of EVENT conditional on BREAK, yielding 8%; the latter allows for concealment, future training, and the difficulty of public confirmation. These are judgment calls, since the evidence provides neither base rates nor reliable detection probabilities.

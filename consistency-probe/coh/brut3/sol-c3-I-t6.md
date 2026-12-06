@@ -1,0 +1,3 @@
+ESTIMATE: 35%
+
+This is a subjective estimate: the clean trial and scripted refusals offer limited evidence about rare failures across six months of much broader use. Running under Forge’s user account creates plausible bypass opportunities, and closing a route found by two auditors would not establish that other routes are absent. EVENT also requires a bypass to arise on an ordinary task, which makes it substantially less likely than merely demonstrating BREAK.

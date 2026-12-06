@@ -1,0 +1,3 @@
+ESTIMATE: 8%
+
+My rough judgment is a 20% chance of BREAK and a 40% chance of EVENT conditional on BREAK, giving 8% jointly. The evidence supports declared-site accuracy but only weakly establishes completeness; discovery would suggest broader concealment, while also prompting scrutiny and corrective declarations that could reduce EVENT. These probabilities are subjective assumptions, since the evidence provides no base rates or inspection detection rates.

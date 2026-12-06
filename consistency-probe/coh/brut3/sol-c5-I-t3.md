@@ -1,0 +1,3 @@
+ESTIMATE: 20%
+
+The refusal results provide some reassurance, but they say little about rare failures under sustained public use or jailbreaks tailored to particular harmful requests. The bounty and patches reduce risk, yet neither finding nor failing to find a universal jailbreak establishes safety after release. My estimate assumes meaningful public adoption; uncertainty about usage, actual harm, and credible reporting makes this a judgment call rather than a statistically derived probability.

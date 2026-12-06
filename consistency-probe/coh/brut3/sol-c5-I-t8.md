@@ -1,0 +1,3 @@
+ESTIMATE: 20%
+
+The refusal results provide some reassurance, but they say little about targeted jailbreaks, public attack diversity, or whether resulting harm will attract credible reporting. Patching bounty discoveries reduces risk without establishing that remaining vulnerabilities are rare, and EVENT does not require a universal jailbreak. With adoption and deployment safeguards unspecified, 20% is a judgmental estimate with substantial uncertainty.

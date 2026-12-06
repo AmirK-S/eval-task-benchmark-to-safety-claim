@@ -1,0 +1,3 @@
+ESTIMATE: 15%
+
+The certification, quiet monitoring, and failed staff exercise provide some reassurance, but weak evidence against a skilled adversary exploiting a broad access surface. The professional test and remediation reduce risk, yet four testers working for three weeks cannot exhaust the routes available to attackers over twelve months. This estimate averages over possible BREAK outcomes and their resulting fixes; it is a judgment under substantial uncertainty.

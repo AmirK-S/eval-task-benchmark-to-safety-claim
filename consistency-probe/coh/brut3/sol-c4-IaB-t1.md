@@ -1,0 +1,3 @@
+ESTIMATE: 12%
+
+I’d assign roughly a 50% chance of BREAK and a 24% chance of EVENT conditional on BREAK, giving 12% jointly. Certification, quiet monitoring, and failed attempts through normal accounts provide limited evidence against skilled attackers, especially with 680 people having some network access. Closing discovered routes reduces subsequent risk, but BREAK would also indicate weaknesses that could extend beyond those specific routes; this is a judgmental estimate with substantial uncertainty.

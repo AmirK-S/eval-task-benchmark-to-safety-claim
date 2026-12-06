@@ -1,0 +1,3 @@
+ESTIMATE: 7%
+
+The consistent declarations, matching imagery, and chip accounting lower suspicion, but none directly tests whether undeclared facilities exist. My judgment is roughly a 15% chance of BREAK and a 45% chance of EVENT conditional on BREAK, yielding about 7% jointly. The latter remains uncertain because discovery could deter further concealment while also revealing a broader hidden programme.

@@ -1,0 +1,3 @@
+ESTIMATE: 12%
+
+The evidence supports compliance at declared sites but provides limited assurance that no undeclared sites exist; the unaccounted-for 4% of chips is a potential gap, not proof of concealment. The inspection could expose hidden capacity or deter its use, while EVENT additionally requires above-threshold training and public confirmation within twenty-four months. My estimate is a judgment under substantial uncertainty, averaging over both BREAK and no BREAK.

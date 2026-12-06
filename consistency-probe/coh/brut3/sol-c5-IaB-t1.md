@@ -1,0 +1,3 @@
+ESTIMATE: 20%
+
+I’d assign roughly a 60% chance that the specialist bounty finds a universal jailbreak, and a 33% chance of EVENT conditional on that discovery and subsequent patching. The existing tests provide limited evidence against specialist attacks, while patching discovered templates reduces—but does not eliminate—the chance of later jailbreak-enabled harm receiving credible public coverage.

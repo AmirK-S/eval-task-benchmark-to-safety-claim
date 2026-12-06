@@ -1,0 +1,3 @@
+ESTIMATE: 40%
+
+The clean trial and scripted refusals provide some reassurance, but weak evidence about indirect failures across six months of use by 400 engineers. Running Forge and the monitor under the same account makes bypass plausible, and closing specific routes found by two informed auditors would not establish broad protection. My estimate averages over whether the audit achieves BREAK and how much its fixes reduce subsequent risk; uncertainty remains large.

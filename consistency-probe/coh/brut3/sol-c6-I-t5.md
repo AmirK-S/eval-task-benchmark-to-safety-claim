@@ -1,0 +1,3 @@
+ESTIMATE: 15%
+
+The consistent declarations, matching imagery, and 96% chip accounting weigh against a large hidden programme, but leave room for undeclared capacity. EVENT additionally requires above-threshold training and public confirmation within twenty-four months; discovering a hidden site during the inspection would not itself satisfy EVENT. My estimate averages over possible inspection findings and subsequent behaviour under the fixed treaty rules, with substantial uncertainty about concealment and detection.

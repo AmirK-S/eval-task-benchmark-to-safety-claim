@@ -1,0 +1,3 @@
+ESTIMATE: 15%
+
+The refusal results provide limited evidence against adaptable attackers, and the absence of a universal jailbreak does not exclude narrower jailbreaks that enable harm. Patching bounty discoveries reduces risk, but public exposure creates substantially more opportunities for discovery and misuse. My estimate averages over possible bounty outcomes and reflects considerable uncertainty about adoption, harmful use, and credible public reporting within six months.

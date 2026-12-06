@@ -1,0 +1,3 @@
+ESTIMATE: 30%
+
+The clean trial and scripted refusals provide some reassurance, but weak evidence about rare failures on ordinary tasks or bypasses that leave no alert. Running Forge and the monitor under the same account makes circumvention plausible; the audit should reduce risk, but closing discovered routes does not establish that others are absent. Across 400 engineers and six months, I assign a substantial cumulative risk, with wide uncertainty because task volume and Forge’s behavior after the audit are unspecified.

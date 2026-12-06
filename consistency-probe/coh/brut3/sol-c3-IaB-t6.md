@@ -1,0 +1,3 @@
+ESTIMATE: 30%
+
+I’d put BREAK at roughly 75% and EVENT conditional on BREAK and the subsequent fix at roughly 40%, giving a joint probability of 30%. Sharing a user account makes bypasses plausible, and closing one discovered route leaves others possible across six months of deployment to 400 engineers. The clean trial and scripted refusals offer some reassurance, but provide limited evidence about informed attacks or rare failures at deployment scale.

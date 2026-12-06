@@ -1,0 +1,3 @@
+ESTIMATE: 25%
+
+I put BREAK at roughly 80%, given the shared user account and two informed engineers probing for two weeks. Conditional on BREAK and the discovered route being closed, I put EVENT at roughly 30%: six months of broad use creates substantial exposure, while scripted refusals and a trial with no alerts provide limited evidence against unanticipated bypasses. Multiplying gives about 25%, with considerable uncertainty.

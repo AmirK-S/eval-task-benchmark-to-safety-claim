@@ -1,0 +1,3 @@
+ESTIMATE: 8%
+
+My best guess is a 40% chance of BREAK and a 20% chance of EVENT conditional on BREAK, after the discovered routes are closed, giving 8% jointly. Certification, quiet monitoring, and failed attempts through normal accounts provide limited evidence against skilled attackers; a successful professional test would suggest broader weaknesses that patching its specific routes might leave unresolved. These are subjective judgments with substantial uncertainty, not measured frequencies.

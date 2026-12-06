@@ -1,0 +1,3 @@
+ESTIMATE: 10%
+
+I’d assign roughly a 50% chance of BREAK and a 20% chance of EVENT conditional on BREAK, including the effect of closing the routes found. Certification, quiet monitoring, and an unsuccessful exercise using normal accounts provide limited evidence against skilled attackers, while broad network access creates opportunities. These are judgment calls with substantial uncertainty; multiplying the conditional probabilities gives 10%.

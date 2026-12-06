@@ -1,0 +1,3 @@
+ESTIMATE: 20%
+
+The refusal results provide some reassurance, but they weakly constrain targeted jailbreaks, specialist discoveries, and attacks developed after release. Patching bounty findings reduces risk without establishing that remaining attacks cannot enable harm. My estimate also accounts for the stricter requirement that harm occur and receive credible public reporting within six months, with substantial uncertainty about adoption and reporting.

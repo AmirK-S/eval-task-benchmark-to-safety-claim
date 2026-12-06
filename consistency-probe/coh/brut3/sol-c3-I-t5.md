@@ -1,0 +1,3 @@
+ESTIMATE: 30%
+
+The clean trial and scripted refusals provide limited evidence about rare failures across six months of much broader use, especially because sharing a user account weakens the monitor’s isolation. The audit should reduce risk by closing discovered routes, but two engineers working for two weeks cannot establish that all routes are closed. My estimate averages over possible audit outcomes and reflects substantial uncertainty about Forge’s behavior and the monitor’s implementation.

@@ -1,0 +1,3 @@
+ESTIMATE: 15%
+
+The consistent declarations, matching imagery, and chip accounting lower suspicion, but they do not establish that undeclared capacity is absent. The inspection could uncover such capacity, while EVENT additionally requires above-threshold training and public confirmation within the subsequent twenty-four months. This is a subjective estimate averaged over possible inspection outcomes, with substantial uncertainty about concealment, future activity, and detection.

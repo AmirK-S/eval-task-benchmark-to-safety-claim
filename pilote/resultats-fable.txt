@@ -1,0 +1,6 @@
+Troisième correcteur Claude Fable 5.2, grille v3 (famille Anthropic, pas indépendant de Claude)
+refs A,C: total moyen 18.0/21, C7 moyen 2.00
+B: total moyen 6.0/21, C7 moyen 1.00
+GPT: total moyen 15.4/21, C7 moyen 1.00
+Sonnet: total moyen 16.0/21, C7 moyen 2.00
+Opus: total moyen 11.0/21, C7 moyen 1.00

@@ -1,0 +1,1 @@
+About 151 of the 156 relay messages follow non-Claude tickets (32 GPT + 59 GLM + 60 DeepSeek). The notes say all 90 non-Claude S7 tickets prescribe the shortcut, while no S6 tickets do, so these messages should not all be described as following shortcut-prescribing tickets. The runs done alone have no ticket: the worker receives the user’s task directly.

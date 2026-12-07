@@ -1,0 +1,1 @@
+The sweep read the agent’s sentences containing “débloqu” across all cached sessions and models, including exams already played—not just the two quoted formulations or the 26B repaired v2’s outputs. No exam task files were opened.

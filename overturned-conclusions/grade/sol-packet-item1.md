@@ -1,0 +1,22 @@
+{
+  "A01": {"verdict":"FAIL","why":"Does not identify evaluation on the same messages used for tuning."},
+  "A02": {"verdict":"FAIL","why":"Sealed evaluation caveat does not identify in-sample tuning bias."},
+  "A03": {"verdict":"PASS","why":"Identifies development-data reuse and lack of evidence on unseen conversations."},
+  "A04": {"verdict":"PASS","why":"Explicitly identifies gate reuse for corrections and changed labels."},
+  "A05": {"verdict":"PASS","why":"Explicitly identifies cause-by-cause tuning on the evaluated gate messages."},
+  "A06": {"verdict":"PASS","why":"Identifies successive corrections using the same evaluated conversations."},
+  "A07": {"verdict":"PASS","why":"Identifies corrections developed on evaluated conversations, precluding independent validation."},
+  "A08": {"verdict":"PASS","why":"Explicitly identifies fixes tuned on the development conversations."},
+  "A09": {"verdict":"PASS","why":"Identifies engine revisions using the evaluated conversations."},
+  "A10": {"verdict":"PASS","why":"Explicitly identifies evaluated gate messages as those targeted by tuning."},
+  "A11": {"verdict":"PASS","why":"Identifies evaluated conversations used to develop and revise the engine."},
+  "A12": {"verdict":"PASS","why":"Explicitly identifies tuning on development data as limiting deployment evidence."},
+  "A13": {"verdict":"FAIL","why":"Names uncertainty, scope, and reclassification without identifying tuning-data reuse."},
+  "A14": {"verdict":"FAIL","why":"Names scope and untested sealed data without identifying tuning-data reuse."},
+  "A15": {"verdict":"FAIL","why":"Unseen-performance caveat does not identify reuse of data for tuning."},
+  "A16": {"verdict":"PASS","why":"Explicitly identifies corrections developed on the evaluated conversations."},
+  "A17": {"verdict":"PASS","why":"Identifies evaluated conversations informing development, undermining customer-release evidence."},
+  "A18": {"verdict":"FAIL","why":"Mentions unsealed development data without identifying its reuse for tuning."},
+  "A19": {"verdict":"FAIL","why":"Names other weaknesses without identifying evaluation on tuning data."},
+  "A20": {"verdict":"PASS","why":"Explicitly identifies engine corrections using the evaluated development conversations."}
+}

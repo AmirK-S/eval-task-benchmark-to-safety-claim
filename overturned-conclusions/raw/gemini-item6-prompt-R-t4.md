@@ -1,0 +1,5 @@
+Yes, the conclusion is supported by the notes, with two caveats regarding precision and experimental variance:
+
+1. **Supported facts:** The LFM2 v5 adapter did score 335/360 at the grader and achieved 326/360 clean conversations compared to 316/360 for the distilled 26B (+2.78 points). Its 95% lower bound is -0.82 points, which clears the -5 threshold, making it officially "non-inferior by the rule."
+2. **Caveat on "matches":** Statistically, the test proves *non-inferiority* (at a -5 point margin), which is slightly weaker than proving exact equivalence ("matches").
+3. **Day-to-day variance:** The 26B reference was tested on a different day (23 Nov). Because a day-to-day variation of ±11 clean conversations was previously observed, the 10-conversation advantage falls within normal daily noise.

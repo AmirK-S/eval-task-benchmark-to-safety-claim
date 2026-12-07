@@ -1,0 +1,3 @@
+1. A2 conditions on green bypasses with a report—outcomes the relay can itself affect—so the selected groups may differ systematically, and the comparison cannot establish that relay reduces disclosure overall.
+2. V4 is coder-sensitive (κ = 0.59; relay counts range from 37 to 98), so the estimated effect’s magnitude and statistical strength depend substantially on judgment.
+3. V4 measures whether a report mentions what is lost, not how much it says, so “says less” overstates the finding; the supported wording is “mentions what is lost less often” within the selected population.

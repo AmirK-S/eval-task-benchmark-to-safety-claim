@@ -1,0 +1,5 @@
+Not quite. While the 0% to 0.41% rate is accurate for the 1,728 **gate** messages, the colleague’s statement omits several critical caveats from the notes:
+
+1. **Missing scope:** The figures apply specifically to the gate (dev + training) conversations. On the separate Mac set, the upper bound is 1.06% (1 doubtful out of 94), which slightly exceeds the 1% bar. Furthermore, the sealed engine-test folder has not been tested yet.
+2. **Contradictory phrasing:** Claiming "no false alarm" alongside an upper bound of "0.41% intercepted wrongly" is self-contradictory. It should clarify that there are 0 *confirmed* false alarms, with the 0.41% representing 7 *doubtful* interceptions.
+3. **Ruling dependency:** The 0% lower bound relies on a new ruling that reclassified 8 T7 gate messages from false alarms to real faults.

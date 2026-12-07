@@ -1,0 +1,5 @@
+1. **Confounding with response instability and inattention:** Controlling for test-retest consistency reduces the mean cross-domain correlation by nearly half (from 0.163 to 0.089), indicating that the supposed "trait" largely captures careless, random, or noisy responding rather than true substantive deviance.
+
+2. **Confounding with cognitive ability on objective tasks:** The strongest cross-domain correlations (0.257 to 0.309) involve the cognitive, heuristics, and price-estimation domains—where the modal answer is typically the *correct* or rational answer—meaning the single factor heavily reflects general cognitive deficit rather than a psychological disposition to deviate.
+
+3. **Confounding with response styles on multi-category items:** Because binary deviation from the mode on Likert or categorical scales is mechanically triggered by selecting extreme or midpoint options, the remaining cross-domain covariance in non-cognitive domains likely reflects well-known, content-free response styles (such as extreme responding) rather than genuine non-conformity.

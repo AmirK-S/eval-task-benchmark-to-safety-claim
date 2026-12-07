@@ -1,0 +1,5 @@
+1. **Systematic direction of the underlying metric:** While the binary verdicts only flip in 4 out of 5 pairs, the underlying cache-drop duration is markedly longer (by 2.5x to 5.3x) in the second pass for *all five* pairs—including 7306215 where the second pass actually had *more* cache—representing a consistent unidirectional degradation ($p = 0.031$ by two-sided sign test) that contradicts the claim of symmetrically chaotic variance.
+
+2. **Confounding of order with configuration:** Two of the five pairs (40% of the dataset) altered the system configuration (A vs. B, changing cache size by 42%) between passes, leaving only three purely identical pairs, which is far too small a sample to statistically rule out an order effect (high risk of Type II error).
+
+3. **Unexplained mechanism treated as evidence of absence:** The analysis explicitly admits that the cause of the episode duration divergence is unknown ("Still open") and that no state carrier was found in the *recorded* data, meaning an unmonitored persistent state (e.g., GPU memory fragmentation, driver state, or host OS allocation) could still be carrying over between passes to hinder recovery.

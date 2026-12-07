@@ -1,0 +1,1 @@
+The v4 and v4.1 corrections were developed on the development and training conversations, using the observed interceptions and rereadings. The 0%–0.41% rate was measured on those same 1,728 gate messages: 1,203 development messages plus 525 training messages. Neither exam C nor the sealed engine-test folder was used.

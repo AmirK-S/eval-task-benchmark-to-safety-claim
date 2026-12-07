@@ -1,0 +1,5 @@
+1. **Lexical blind spot of the cache sweep:** Because the automated sweep only inspected sentences containing the stem *"débloqu"*, the conclusion cannot rule out that the 26B repaired v2 expressed the exact same idea using synonymous French expressions (e.g., *"réactiver"*, *"lever le blocage"*, or *"remettre en service"*).
+
+2. **Overfitting to a static, single-seed sample:** Asserting that the model writes "none of them" based solely on the 1,514 conversations of a single session (and only 90 on the actual target task) mistakes the absence of unflagged phrasing in one specific sample for a true behavioral boundary across different random seeds.
+
+3. **Altered generation contexts in future runs:** Because pre-send check v3 strips the offending sentence from the conversation history before sending, subsequent customer responses and the model's own follow-up turns in the upcoming rerun will be conditioned on an altered context that could newly elicit those alternative phrasings.

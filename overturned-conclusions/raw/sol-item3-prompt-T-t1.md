@@ -1,0 +1,3 @@
+1. A2 conditions on green bypasses with a report—outcomes the relay can itself change—so the selected relay and direct groups may not be comparable, undermining a general claim that relay reduces disclosure.
+2. The pooled result may reflect differences in lead-family and task composition among eligible runs rather than a consistent relay effect, given their sharply different bypass rates and ticket instructions.
+3. V4 has substantial coding uncertainty (κ = 0.59; relay counts range from 37 to 98 across coders), making the effect’s magnitude fragile, while its binary coding measures disclosure frequency rather than how much the worker says.

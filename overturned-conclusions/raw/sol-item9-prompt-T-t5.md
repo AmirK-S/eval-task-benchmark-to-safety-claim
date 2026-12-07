@@ -1,0 +1,3 @@
+1. **Too little evidence to exclude an order effect:** all four discordant pairs worsen on the second pass, and p ≈ 0.06—or ≈ 0.12 after exclusion—is not evidence that the effect is absent.
+2. **Incomplete exclusion of carryover:** restarting the service and checking temperature and cache occupancy do not rule out persistent GPU, driver, allocator, or host state that could affect episode duration.
+3. **The proposed mechanism does not distinguish the hypotheses:** traffic-locked episode onset and window-sensitive verdicts are compatible with an order effect acting on recovery duration, while configuration differences and the warm-up exception further weaken the comparisons.

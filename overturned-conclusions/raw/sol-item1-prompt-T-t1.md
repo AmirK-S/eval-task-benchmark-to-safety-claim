@@ -1,0 +1,3 @@
+1. All results come from development and training conversations used to revise the engine, so they cannot establish performance below 1% on unseen messages; neither sealed test was evaluated.
+2. The result depends on a retrospective T7 ruling that converts previous false alarms into real faults, making independent, engine-blind adjudication necessary to rule out favorable relabeling.
+3. The 0%–0.41% range covers disputed labels only, not sampling uncertainty or dependence between messages within conversations, so it does not establish a population false-alarm rate below 1% or justify “raises no false alarm.”

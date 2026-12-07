@@ -1,0 +1,3 @@
+1. The 26B comparison uses a historical control, and the observed day-to-day variation of roughly ±11 clean conversations is larger than LFM2’s 10-conversation advantage.
+2. Reusing the development set across successive LFM2 runs and selecting this adapter risks selection bias, so the nominal 95% bound needs confirmation on an untouched evaluation set.
+3. Passing a −5-point non-inferiority rule does not establish that quality “matches,” especially beyond these fixed-seed development passages with agent checks off and an AI customer.

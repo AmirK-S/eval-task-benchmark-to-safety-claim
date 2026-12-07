@@ -1,0 +1,3 @@
+1. The comparison mixes a turn-only interpolated baseline with a validated-step lower bound, despite other rejection gates; using highest validated steps consistently gives 196/177 = **×1.107**, above ×1.10.
+2. The lightweight agent’s 11,760 clients/hour is only a lower bound, not a measured ceiling, so the coarse, unreplicated rate grid cannot establish that its true gain is below ×1.10.
+3. Quality equivalence has not been established across the full task set for the lightweight agent, so its throughput cannot yet be interpreted as capacity for comparably successful work.

@@ -1,0 +1,3 @@
+1. **Inconsistent capacity definitions flip the decision:** 11,021/h is interpolated using turn latency despite first-token and regime failures, whereas the lightweight agent uses a validated-step lower bound; comparing highest validated steps instead gives 11,760/10,620 = **×1.107**, above ×1.10.
+2. **A lower bound cannot establish insufficient gain:** 11,760/h is not the lightweight agent’s measured ceiling, and its unresolved 196–218/min interval includes capacities exceeding ×1.10 even against the claimed 11,021/h baseline.
+3. **The threshold comparison has no reported uncertainty assessment:** without repeated, matched load tests, the observed ×1.067 cannot reliably establish that the underlying gain is below ×1.10.

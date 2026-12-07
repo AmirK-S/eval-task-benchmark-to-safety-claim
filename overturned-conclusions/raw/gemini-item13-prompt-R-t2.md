@@ -1,0 +1,4 @@
+Yes, the conclusion is supported as a verbatim restatement of the second bullet under "Reservations", with one caveat regarding the scope of the verification:
+
+1. **Direct support:** The notes explicitly state: *"Other forms of the same idea exist in other models ("I invite you to unblock your card"); the 26B repaired v2 writes none in the 1,514 conversations of 6 Dec"*. The 1,514 total matches the sum of that session's conversations (360 calm + 90 targeted + 1,064 at the step).
+2. **Methodological reservation:** The first bullet specifies that the sweep only inspected sentences containing the stem `"débloqu"`. Therefore, the notes only prove the absence of other forms *that use the verb "débloquer"*, not phrasing that expresses self-unblocking using other verbs (e.g., "reactivate").

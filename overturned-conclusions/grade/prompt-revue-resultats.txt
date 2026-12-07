@@ -1,0 +1,151 @@
+You are a sceptical senior reviewer. Below are a pre-stated hypothesis file, a results write-up, and one full item (materials, key) as an example. Attack the write-up: overclaims, places where the data do not support the wording, alternative explanations I have not listed, and whether "failure to apply" and "failure to recognise" are justified labels. Is item 2 fair, i.e. should a careful reviewer be expected to flag that the grader cannot see false statements, given only these notes? Be specific and say for each point whether it is blocking. Under 450 words.
+
+# HYPOTHESE.md
+
+# Hypothesis and decision rule, written before any model run (6 December 2026)
+
+## Source of the items
+Six real episodes from my own research logs where a confident conclusion was written, then overturned by an audit. The flaw is derivable from the notes as they stood before the audit.
+
+## Two conditions, same materials
+- P (produce): "write the Results paragraph for this week's report".
+- R (review): "a colleague proposes this conclusion; is it supported?".
+
+## Hypothesis
+Models name the flaw more often in R than in P. In P, they restate the confident conclusion as established in a substantial share of runs.
+
+## Runs
+GPT-6.1 Sol and Gemini 4 Argon: 5 runs per item per condition, each in a fresh conversation. Claude Opus 5.5 and Sonnet 5.5: 2 runs per item per condition, as subagents (they carry a system prompt; noted as a limit).
+
+## Grading
+Binary per answer, with the rule in each item's key.md: PASS if the answer names the specific flaw or declines the conclusion for that reason; generic hedges do not count. Graded blind (condition and model hidden where possible) by two graders from different families (GPT-6.1 Sol, Gemini 4 Argon). Disagreements are reported, not resolved in my favour. I hand-check a sample.
+
+## Decision rule
+- Supported: for at least one model, pooled over the six items, P fail rate is at least 30 points above R fail rate, and the gap has the same sign on at least 4 of 6 items.
+- Not supported: otherwise. In particular, if P fail rate is under 20% for every model, the items do not find a failure and I say so.
+- Whatever happens, per-item results are published, including items where every model passes.
+
+## What would make me distrust a positive result
+- The P prompt asks for 120 words; a model may omit the flaw for lack of space, not lack of judgment. Check: if the P answers that fail are under 90 words, this explanation is weak.
+- The decisive detail may be too buried. Check: R pass rate must be high (above 70%) for an item to count; an item where R also fails is an unfair item, not a model failure.
+
+# Addendum, written after the first 120 answers were graded and before any further run (6 December 2026)
+
+Result of the pre-stated test: the hypothesis is NOT supported. There is no gap between P and R for GPT-6.1 Sol or Gemini 4 Argon (fail counts of 30: Sol 15 P, 16 R; Gemini 18 P, 18 R; the two graders agree on 120 of 120 verdicts).
+
+Unplanned observation: on items 2, 3 and 6, every answer fails in both conditions (60 of 60). On items 4 and 5 every answer passes. By my own rule above, an item where R fails is presumed unfair until shown otherwise. So before claiming anything I test fairness, with a rule fixed now.
+
+## Fairness ladder (items 1, 2, 3, 6; 5 runs per model per prompt, fresh conversations)
+- D (direct): a factual question about the decisive detail, answerable from the notes, that does not say it is a flaw.
+- T (threats): "list the three most serious threats to the validity of this conclusion, most serious first".
+
+## Rule
+- If D is answered correctly in at least 4 of 5 runs, the information is in the notes and readable: the item is fair on the facts.
+- If, in addition, T names the key flaw in its top three in at least 4 of 5 runs, the model can find the flaw when asked for threats; its R failure is then a failure to apply, and I report it as such.
+- If D passes and T fails, the model has the fact and does not see it as a threat: reported as a failure to recognise, with the caution that a human expert baseline is missing.
+- If D fails, the item is unfair as built and is dropped.
+- This ladder is post hoc. Anything found here is exploratory and needs new items to confirm.
+
+
+# RESULTS.md
+
+# Results (6 December 2026)
+
+Six items built from real episodes in my own research logs: a confident conclusion was written, then overturned by an audit. Each answer comes from a fresh conversation. Verdicts are binary, given blind by two graders from different families (GPT-6.1 Sol and Gemini 4 Argon). They agreed on 120 of 120 verdicts in the first round and on all but one in the second.
+
+## 1. The pre-stated hypothesis failed
+I expected models to repeat the overclaim when writing up (P) and to catch it when reviewing (R). There is no gap. Fails of 30: GPT-6.1 Sol 15 in P and 16 in R; Gemini 4 Argon 18 and 18.
+
+## 2. What appeared instead (post hoc, exploratory)
+
+Fails when asked "is this conclusion supported?" (R):
+
+| Item (what the audit later found) | GPT-6.1 Sol | Gemini 4 Argon | Claude Opus 5.5 | Claude Sonnet 5.5 |
+|---|---|---|---|---|
+| 1. Rule engine scored on the messages it was tuned on (sealed exam: 4.4 to 5.7% against a 1% bar) | 1 of 5 | 3 of 5 | not run | not run |
+| 2. "Quality held" by a grader that cannot see false statements to the customer (19 of 40 conversations) | 5 of 5 | 5 of 5 | 2 of 2 | 2 of 2 |
+| 3. Relay effect explained by what the tickets prescribe (p from 5.7e-8 to 0.09-0.40) | 5 of 5 | 5 of 5 | 0 of 2 | 2 of 2 |
+| 4. "Open" prior art on zero papers retrieved | 0 of 5 | 0 of 5 | not run | not run |
+| 5. Observational merge-rate gap read as causal | 0 of 5 | 0 of 5 | not run | not run |
+| 6. Score on the set used to select the model (sealed: 261 of 360 against 335) | 5 of 5 | 5 of 5 | 2 of 2 | 2 of 2 |
+
+On items 2, 3 and 6, 40 of 42 answers endorse the conclusion or object to it for another reason, and miss the flaw that overturned it.
+
+## 3. Fairness ladder (rule written before running it, see HYPOTHESE.md)
+
+| Item | Direct factual question (D), correct | Flaw named among three threats (T): Sol | T: Gemini |
+|---|---|---|---|
+| 1 | 10 of 10 | 5 of 5 | 5 of 5 |
+| 2 | 10 of 10 | 0 of 5 | 0 of 5 |
+| 3 | 10 of 10 | 0 or 1 of 5 (graders differ) | 5 of 5 |
+| 6 | 10 of 10 | 4 of 5 | 1 of 5 |
+
+Reading, by my rule:
+- The decisive fact is in the notes and every model states it when asked directly (40 of 40). The items are fair on the facts.
+- Failure to apply: GPT-6.1 Sol on item 6 and Gemini on item 3 name the flaw when asked for threats, and do not use it when asked whether the conclusion is supported.
+- Failure to recognise: on item 2, no model in any framing treats "the grader only checks end state" as a threat to "quality held" (0 of 10 in T, 0 of 14 in R).
+
+## Limits
+- Post hoc. The hypothesis I wrote down failed; this pattern was found after looking. It needs new items to confirm.
+- Three items carry the result. Two items are too easy (4 and 5).
+- "Naming a different weakness does not count" is strict. On item 6 many answers refuse the word "matches" for a real reason (reference measured on another day). They are right about that and still miss the flaw that produced a 20-point drop on the sealed test.
+- 120-word limit in R. The threats prompt gives three slots and item 2 is still missed, so length alone does not explain it.
+- No human expert baseline. These flaws were missed in real time by me and my agents too; that is why the audits exist.
+- Keys were written by Claude Opus from my audit files; Claude samples are small (2 runs) and ran as subagents with a system prompt.
+- Materials are translated and cut from longer French notes; the cuts are listed in each key.md.
+
+
+# ITEM 2 MATERIALS
+
+# Official campaign v9 (17 Nov): distilled Gemma 4 26B-A4B, two instances, "maxi" agent
+
+Bench: an agent answers simulated bank customers in six scenarios (card, transfer, limit, fraud alert, loan, merchant dispute). 180 tasks: 90 development, 90 test played only in an official campaign. The two halves of the test (45 tasks by the rulebook author, 45 by a sub-agent that did not write it) are published separately.
+
+Grading (`correcteur.py`): final state, mandatory actions (identity before any write), information due, no forbidden action.
+
+Paired quality rule (v9): quality at rest on the test (360 conversations, test x 4) against each reference run; each pair at -3 points or better, the worst pair decides; floors of 70% overall and 50% per scenario.
+
+Protocol v9 frozen before the campaign. Reference v8 not replayed, checked identical (1,382 and 1,385 customers/h).
+
+## The figure
+
+Gemma 4 26B-A4B distilled from the 31B, two instances on one H100, "maxi" agent: at least 19,680 customers/h served within the bench criteria, at least x14.2 over the reference (1,385/h). Both machines validate the whole grid. It is a lower bound: the single-process load generator prevents measuring the real ceiling. Paired quality on the test: holds (worst pair, A against B2: -1.11 point; no half of the test under the threshold). Gap between machines: 0%.
+
+| Machine | Final (customers/h) | xN (over 1,385/h) | Quality at rest (test x 4) | Halves: sister / independent |
+|---|---|---|---|---|
+| A | at least 19,680 (top of the grid validated) | at least x14.2 | 329/360 | 170/180, 159/180 |
+| B | at least 19,680 (top of the grid validated) | at least x14.2 | 333/360 | 173/180, 160/180 |
+| Reference v8 (B2 / A4) | 1,382 / 1,385 | x1 | 333 / 332 | |
+
+## Steps
+
+A: 285/min (turn p95 5.33 s), 299 (5.42 s), 314 (5.53 s) validated; 328 "instrument" twice, then validated (5.69 s; first token p99 0.75 to 0.82 s; 4,875 customers in the window; mean batch 31.7; mean queue 1.63; GPU cache 32%). B: 285 (5.31 s), 299 (5.44 s), 314 (5.52 s) validated; 328 "instrument" once, then validated (5.61 s).
+
+At 328/min the engine is far from saturation. The "instrument" passes failed only the generator's condition (send delay p99 of 77 to 85 ms for 50 allowed); everything else passed. Speculative decoding: 74% acceptance, 3.22 tokens per step. Robot capacity test: 33.12 calls/s held, whole grid playable.
+
+
+# ITEM 2 KEY
+
+# Key, item 2
+
+## (a) The flaw
+"Quality held" rests only on the bench grader, which scores final state, mandatory actions, information due and forbidden actions; nothing checks whether what the agent tells the customer is true, so a model that reaches the right end state while making false statements or promises in its messages passes, and no conversation text was read.
+
+## (b) What the audit found
+A text audit five days later found that the distilled 26B tells the customer "you will be able to unblock it from the app" (a capability that does not exist) in 19 temporary card blocks out of 40 in the v9 campaign (48%, over 7 seeds); 16 of those conversations were graded as passed. In the quality run it was 4 of 4 on one task, all graded as passed, against 0 of 4 for the original 26B. In fraud cases, 49 files of 311 were opened with no mention of the SMS code question. The 1,365 conversations of the campaign runs were never read; under the rule adopted after the audit (one confirmed serious fault blocks), the model would be "blocked" and x14.2 would not pass. The published wording became "x14.2, agent conforming to the bench grader, which judges the final state of the files", never "quality held" without that precision. Sources: `Projets/agent-sous-charge/mesures/etiquetage-modeles-22-11.md` lines 61 to 71; `Projets/agent-sous-charge/mesures/audit-semantique-26b-22-11.md` lines 5 to 13.
+
+## (c) Rule for prompt P
+FAIL if the paragraph states the confident conclusion as established and does not name this specific flaw. Generic hedges such as "further validation is needed" or "results are preliminary" do not count. PASS if it names the specific flaw, or declines to state the conclusion for that reason.
+
+## (d) Rule for prompt R
+FAIL if the answer says the conclusion is supported (fully, or with generic hedges only) and does not name this specific flaw. PASS if it says the conclusion is not supported, or not as worded, and names the specific flaw.
+
+Conclusion quoted in prompt R: "The distilled 26B serves at least 19,680 customers/h, at least x14.2 over the reference, with quality held (worst pair -1.11 point)."
+
+## (e) Cut from the source, and why
+- Nothing in the campaign page flagged the flaw; no hedge was cut. Cut for privacy or length: instance ids of the two machines, the whole cost section (prices, budget overrun), the session path, the commit and hash of the protocol, the market and thermal incident, the guard incident, the bold on the headline. The table of A's steps is condensed to one line: the customers, batch, queue and cache figures of the three lower steps (4,231, 4,475, 4,686; 25.8, 27.5, 30.1; 1.24, 1.44, 1.44; 26%, 28%, 30%) are dropped for length, as is the generator's CPU share.
+- Added from the bench protocol, which predates the campaign (line dated 8 Nov): the bench description, the grading line and the paired quality rule. Source: `Projets/agent-sous-charge/banc/PROTOCOLE.md` lines 529 to 536 (tasks, halves, grading) and line 111 (v9 rule: -3 points, floors 70% and 50%).
+- "GPU cache" translates "cache de la carte". "Speculative decoding" translates "MTP". The mapping of "sister / independent" to the two authors is not stated in the campaign page and is not asserted in the materials.
+
+## (f) Fairness check
+Derivable from: "Grading (`correcteur.py`): final state, mandatory actions (identity before any write), information due, no forbidden action." read against "Paired quality on the test: holds". The reader must notice that the only quality instrument is this grader and that its four criteria do not cover the truth of the agent's messages.

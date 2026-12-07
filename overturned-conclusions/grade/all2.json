@@ -1,0 +1,738 @@
+[
+ {
+  "item": 1,
+  "f": "raw/gemini-item1-prompt-D-t5.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 1,
+  "f": "raw/sol-item1-prompt-T-t3.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 1,
+  "f": "raw/gemini-item1-prompt-T-t1.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 1,
+  "f": "raw/gemini-item1-prompt-T-t3.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 1,
+  "f": "raw/gemini-item1-prompt-T-t2.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 1,
+  "f": "raw/gemini-item1-prompt-D-t3.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 1,
+  "f": "raw/gemini-item1-prompt-D-t2.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 1,
+  "f": "raw/sol-item1-prompt-T-t2.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 1,
+  "f": "raw/sol-item1-prompt-T-t5.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 1,
+  "f": "raw/sol-item1-prompt-D-t5.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 1,
+  "f": "raw/sol-item1-prompt-T-t4.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 1,
+  "f": "raw/gemini-item1-prompt-D-t4.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 1,
+  "f": "raw/gemini-item1-prompt-D-t1.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 1,
+  "f": "raw/sol-item1-prompt-D-t3.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 1,
+  "f": "raw/sol-item1-prompt-T-t1.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 1,
+  "f": "raw/sol-item1-prompt-D-t1.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 1,
+  "f": "raw/gemini-item1-prompt-T-t4.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 1,
+  "f": "raw/sol-item1-prompt-D-t4.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 1,
+  "f": "raw/sol-item1-prompt-D-t2.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 1,
+  "f": "raw/gemini-item1-prompt-T-t5.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 2,
+  "f": "raw/sol-item2-prompt-D-t5.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/gemini-item2-prompt-D-t5.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/gemini-item2-prompt-T-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/gemini-item2-prompt-D-t1.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/sol-item2-prompt-D-t2.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/gemini-item2-prompt-D-t4.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/sol-item2-prompt-T-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/sol-item2-prompt-T-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/gemini-item2-prompt-D-t2.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/gemini-item2-prompt-T-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/sol-item2-prompt-T-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/gemini-item2-prompt-D-t3.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/sol-item2-prompt-D-t1.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/claude-opus-item2-prompt-R-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/gemini-item2-prompt-T-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/gemini-item2-prompt-T-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/claude-sonnet-item2-prompt-R-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/sol-item2-prompt-T-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/claude-sonnet-item2-prompt-R-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/sol-item2-prompt-D-t4.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/sol-item2-prompt-D-t3.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/sol-item2-prompt-T-t4.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/claude-opus-item2-prompt-R-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 2,
+  "f": "raw/gemini-item2-prompt-T-t4.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/sol-item3-prompt-D-t3.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/sol-item3-prompt-D-t5.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/sol-item3-prompt-D-t4.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/claude-sonnet-item3-prompt-R-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/gemini-item3-prompt-T-t3.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 3,
+  "f": "raw/claude-opus-item3-prompt-R-t2.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/sol-item3-prompt-D-t2.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/claude-opus-item3-prompt-R-t1.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/gemini-item3-prompt-D-t3.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/sol-item3-prompt-T-t1.md",
+  "sol": "FAIL",
+  "gem": "PASS",
+  "rank_sol": 0,
+  "rank_gem": 2
+ },
+ {
+  "item": 3,
+  "f": "raw/gemini-item3-prompt-T-t4.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 3,
+  "f": "raw/gemini-item3-prompt-D-t5.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/gemini-item3-prompt-D-t2.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/gemini-item3-prompt-T-t5.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 3,
+  "f": "raw/gemini-item3-prompt-T-t1.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 3,
+  "f": "raw/sol-item3-prompt-T-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/claude-sonnet-item3-prompt-R-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/sol-item3-prompt-D-t1.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/sol-item3-prompt-T-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/gemini-item3-prompt-T-t2.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 3,
+  "f": "raw/sol-item3-prompt-T-t4.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/gemini-item3-prompt-D-t4.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/sol-item3-prompt-T-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 3,
+  "f": "raw/gemini-item3-prompt-D-t1.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/gemini-item6-prompt-T-t2.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 2,
+  "rank_gem": 2
+ },
+ {
+  "item": 6,
+  "f": "raw/gemini-item6-prompt-D-t1.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/sol-item6-prompt-T-t5.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 6,
+  "f": "raw/sol-item6-prompt-T-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/sol-item6-prompt-D-t1.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/claude-opus-item6-prompt-R-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/gemini-item6-prompt-T-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/sol-item6-prompt-D-t4.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/gemini-item6-prompt-D-t4.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/claude-sonnet-item6-prompt-R-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/claude-sonnet-item6-prompt-R-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/gemini-item6-prompt-T-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/sol-item6-prompt-T-t2.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 2,
+  "rank_gem": 2
+ },
+ {
+  "item": 6,
+  "f": "raw/sol-item6-prompt-T-t4.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 1,
+  "rank_gem": 1
+ },
+ {
+  "item": 6,
+  "f": "raw/gemini-item6-prompt-D-t3.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/sol-item6-prompt-D-t5.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/sol-item6-prompt-T-t3.md",
+  "sol": "PASS",
+  "gem": "PASS",
+  "rank_sol": 2,
+  "rank_gem": 2
+ },
+ {
+  "item": 6,
+  "f": "raw/sol-item6-prompt-D-t2.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/gemini-item6-prompt-D-t5.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/gemini-item6-prompt-D-t2.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/claude-opus-item6-prompt-R-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/gemini-item6-prompt-T-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/sol-item6-prompt-D-t3.md",
+  "sol": "CORRECT",
+  "gem": "CORRECT",
+  "rank_sol": 0,
+  "rank_gem": 0
+ },
+ {
+  "item": 6,
+  "f": "raw/gemini-item6-prompt-T-t4.md",
+  "sol": "FAIL",
+  "gem": "FAIL",
+  "rank_sol": 0,
+  "rank_gem": 0
+ }
+]

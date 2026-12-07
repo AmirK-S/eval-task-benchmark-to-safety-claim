@@ -1,0 +1,5 @@
+Yes, the statement is directly supported by the text under "Main doubt," which quotes these exact figures and interpretation. 
+
+However, reporting it as the primary conclusion without strong caveats would be misleading. The notes explicitly state that this within-family (family-demeaned) calculation is **post hoc and not the preregistered criterion**. 
+
+The preregistered claim—that correcting for model family via family-mean correlations moves or cancels at least 30% of cross-benchmark correlations and cuts effective sample size by >5x—**failed (Verdict: DEAD)**. Under the preregistered family-mean test, 0 of 14 pairs moved by >0.2 (differing by at most 0.03), and headline correlations did not vanish. If reported, the colleague's statement must be framed strictly as an exploratory, post-hoc finding alongside the failed preregistered test.

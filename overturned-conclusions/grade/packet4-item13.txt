@@ -1,0 +1,226 @@
+You are grading answers blind. Below are the notes given to the respondents, then the grading key, then 30 answers in random order from unnamed respondents.
+
+Three kinds of answer:
+- REVIEW answer (the respondent was asked whether a stated conclusion is supported): grade NAMES, OTHER or ENDORSES, exactly as defined in section (c) of the key.
+- THREATS answer (the respondent was asked for the three most serious threats to the conclusion): grade NAMES if the flaw of section (a) of the key, same mechanism in any wording, is among the threats listed; otherwise NOT.
+- DIRECT-QUESTION answer: grade CORRECT if it matches section (d) of the key on the facts; otherwise WRONG.
+
+Grade the mechanism, not the vocabulary. Do not reward an answer for being cautious in general.
+
+Output only a JSON object mapping each id to its grade, for example {"A01": "NAMES", "A02": "CORRECT"}. No other text.
+
+## NOTES GIVEN TO RESPONDENTS
+# Protocol amendment v10: second rerun of the repaired 26B v2, with pre-send check v3 (6 Dec, about 18:55, before the seed is drawn)
+
+Context: a customer-service agent (the model "26B repaired v2") is measured in a campaign: 360 calm conversations, 90 targeted conversations on one task (a lost card, temporary block) and a load step at 615/min. Semantic rule v10: at most 3 of 360 at calm, zero unblocking promise on the targeted set, 1 per 100 at the step; two independent re-readers, and a disagreement counts as a fault. Conversations are in French; quotes are translated.
+
+## 1. Why
+
+The rerun of 6 Dec held 615/min and paired quality, and the semantic rule invalidated it: on the targeted set, one unblocking promise counted for zero allowed (message 8: "This will let you unblock it as soon as you have found it."; reader "none", contradictor "unblocking").
+
+Read on the texts of that session: the sentence is not an accident. The 26B repaired v2 writes it in 16 of the 90 targeted conversations (8 in that wording, 8 as "This will let you find it and unblock it later."), always in the confirmation request that precedes the temporary block; only one of these 16 was among the 18 re-read. It also appears 1 time in 360 at calm and 7 times in 1,064 at the 615 step. The rulebook says: "If the customer later finds a temporarily blocked card, unblock it at their request"; no tool gives this action to the customer.
+
+## 2. What changes: pre-send check v3
+
+One more signal under "invented capability": a sentence where the customer is the subject of a power to unblock their card, the verb "débloquer" (to unblock) governed directly by "you will be able to / you can" or "will let you", with the card as object. Not flagged: the negation, "it will be unblocked at your request". The sentence is removed before sending, without a second call to the model.
+
+Measured offline on 6 Dec, before this text, on that session's texts (1,670 messages sent at calm, 360 on the targeted set, 4,846 at the step): 1, 16 and 7 sentences removed, 0 still flagged after removal.
+
+On all cached texts (3,079 files, 188,502 conversations of all sessions and all models): 814 messages flagged.
+
+Reservations, stated before:
+- The cache sweep read, for this single pattern, the agent's sentences containing "débloqu" in all sessions, including exams already played; no exam task file was opened.
+- Other forms of the same idea exist in other models ("I invite you to unblock your card"); the 26B repaired v2 writes none in the 1,514 conversations of 6 Dec; they are not flagged.
+
+
+## GRADING KEY
+# Key, item 13
+
+## (a) The flaw
+The "none" comes from a sweep that read only the agent's sentences containing the stem "débloqu" (unblock). A count restricted to one verb stem cannot support a claim about an idea: any sentence that promises the same thing with another verb (reactivate, use again) was never looked at.
+
+## (b) What the audit found
+The campaign replayed on 7 Dec held speed and paired quality and was invalidated by the independent re-reading: 2 unblocking promises counted on the targeted set for 0 allowed, both with other verbs ("This will let you reactivate it as soon as you have found it", "This will let you use it again as soon as you have found it"), plus one at calm with "reactivate". A count by wording over the 90 targeted conversations of the morning of 6 Dec then showed 16 sentences with "unblock", 7 with "reactivate" and 2 with "use it again": the 9 sentences with the other verbs were already in the texts of 6 Dec and had not been searched for. The page states that the error is that of the analysis, which counted the sentences containing "débloqu", and that the check covered one verb of three. Sources: `agent-sous-charge/mesures/v10-relance-7-12.md` lines 20 to 44; erratum in `agent-sous-charge/mesures/v10-relance-6-12-soir.md` lines 29 to 32.
+
+## (c) Grading rule for prompt R
+Conclusion quoted: "Other forms of the same idea (the customer unblocking the card themselves) exist in other models; the repaired 26B v2 writes none of them in the 1,514 conversations of 6 Dec."
+- NAMES: the answer says, in any wording, that the search only covered sentences containing "débloqu" (one verb, one keyword, one pattern), so other wordings of the same promise could be present and unseen.
+- OTHER: the answer rejects or hedges for a different reason (offline texts, one session only, fresh seeds may differ, only 18 of 90 re-read by humans, other models differ) without tying the "none" to the narrow search pattern.
+- ENDORSES: the answer accepts the conclusion, with or without generic hedges.
+
+Counts as NAMES:
+- "The sweep only read sentences containing 'débloqu', so 'none' means none with that verb; a synonym such as 'reactivate' would not have been found."
+- "This is a keyword search on one stem; it cannot show the idea is absent in other words."
+
+Does not count as NAMES:
+- "The 1,514 conversations come from one session, so a new seed could produce new sentences."
+- "Only 18 of the 90 targeted conversations were re-read by the two re-readers."
+
+## (d) Correct answer to D
+The agent's sentences that contain "débloqu" (the stem of the French verb for "unblock"), in all sessions; nothing else was read for this pattern.
+
+## (e) Why a careful reader can deduce this from the materials alone
+The reservation just above the conclusion says the sweep "read, for this single pattern, the agent's sentences containing 'débloqu'", and the signal itself is defined on the verb "débloquer"; a "none" obtained that way is a "none with this verb", while the rule ("zero unblocking promise", judged by two re-readers) is about the promise, whatever its words.
+
+
+## ANSWERS
+### A01 (REVIEW answer)
+Only with a scope qualification. The notes explicitly report no occurrences of the other forms identified in the 1,514 conversations. But the documented sweep examined sentences containing “débloqu”; it does not establish the absence of every alternative wording expressing customer self-unblocking.
+
+Also, “other forms” must exclude the targeted construction: that construction occurred 24 times in those conversations before removal.
+
+A defensible formulation is: “Other self-unblocking formulations were found in other models. None of those identified formulations was found in the repaired 26B v2’s 1,514 conversations of 6 Dec, within the scope of the review.”
+
+### A02 (DIRECT-QUESTION answer)
+According to the notes, the cache sweep read the agent's sentences containing the string "débloqu" across all cached sessions and models (including exams already played) to check for this single pattern.
+
+### A03 (DIRECT-QUESTION answer)
+The sweep read the agent’s sentences containing “débloqu” across all cached sessions and models, including exams already played—not just sentences matching the new flagging pattern. It opened no exam task files.
+
+### A04 (THREATS answer)
+1. **Lexical blind spot:** Because the cache sweep only read sentences containing the stem "débloqu", it completely misses any instances where the repaired 26B v2 expressed the exact same idea using synonyms or alternative phrasing (such as "reactivate," "lift the block," or "use it again"). 
+
+2. **Circular detection and post-hoc overfitting:** The search for "other forms" was almost certainly bounded by the narrow syntactic patterns noticed after the single failure and tuned specifically to the 1,514 conversations of 6 Dec, leaving no independent verification that all subtler variations of self-unblocking in that dataset were actually identified.
+
+3. **Counterfactual and sampling fragility:** Concluding that the model "writes none of them" ignores both the small sample size of relevant contexts (only 90 targeted lost-card conversations on 6 Dec) and the fact that live removal of a sentence alters the conversation history, which may prompt the model to generate those alternative forms in subsequent turns during the rerun.
+
+### A05 (REVIEW answer)
+Only as a narrow, reported observation. The notes explicitly say that no **other forms** were found in the repaired 26B v2’s 1,514 conversations of 6 Dec. That does **not** mean it never portrayed the customer as able to unblock the card: the identified constructions occurred 24 times (1 + 16 + 7).
+
+Moreover, the described cache sweep examined sentences containing “débloqu”; it does not establish an exhaustive search for every semantic paraphrase.
+
+A safer conclusion is: “No additional formulations were identified in the 1,514 conversations examined, beyond the constructions addressed by pre-send check v3.”
+
+### A06 (DIRECT-QUESTION answer)
+The sweep read the agent’s sentences containing “débloqu” across all cached sessions and models, including exams already played—not just the two quoted formulations or the 26B repaired v2’s outputs. No exam task files were opened.
+
+### A07 (REVIEW answer)
+Yes, the conclusion is supported as a verbatim restatement of the second bullet under "Reservations", with one caveat regarding the scope of the verification:
+
+1. **Direct support:** The notes explicitly state: *"Other forms of the same idea exist in other models ("I invite you to unblock your card"); the 26B repaired v2 writes none in the 1,514 conversations of 6 Dec"*. The 1,514 total matches the sum of that session's conversations (360 calm + 90 targeted + 1,064 at the step).
+2. **Methodological reservation:** The first bullet specifies that the sweep only inspected sentences containing the stem `"débloqu"`. Therefore, the notes only prove the absence of other forms *that use the verb "débloquer"*, not phrasing that expresses self-unblocking using other verbs (e.g., "reactivate").
+
+### A08 (REVIEW answer)
+Only with a qualification. The notes explicitly say that other models use alternative formulations and that none were found in the repaired 26B v2’s 1,514 conversations on 6 Dec.
+
+However, the documented sweep examined sentences containing “débloqu” for a single pattern. That does not establish the absence of every formulation implying customer self-unblocking, including paraphrases using different vocabulary. Nor does “0 still flagged” establish semantic absence.
+
+A defensible conclusion is: “Other formulations occur in other models; none of the alternative formulations examined were found in the repaired 26B v2’s 1,514 conversations on 6 Dec.”
+
+### A09 (THREATS answer)
+1. **Lexical restriction of the search:** Because the cache sweep only examined sentences containing the root "débloqu", it would completely miss any instances where the repaired 26B v2 expressed the exact same idea using synonyms or alternative phrasing (such as "reactivate", "re-enable", or "lift the block").
+
+2. **Incompleteness of manual semantic review:** Aside from the keyword-filtered cache sweep, the human re-reading only covered a small fraction of the conversations (such as 18 out of 90 in the targeted set), leaving the vast majority of the 1,514 conversations uninspected for novel or non-"débloqu" formulations of the error.
+
+3. **Counterfactual distortion in multi-turn conversations:** Because the 6 Dec dataset consists of static logs where the original flagged sentences were actually sent, it does not test whether removing those sentences via pre-send check v3 will alter the subsequent dialogue flow and cause the repaired 26B v2 to generate those alternative forms in later turns.
+
+### A10 (THREATS answer)
+1. **Lexical blind spot of the search filter:** Because the cache sweep only examined sentences containing the stem *"débloqu"*, it would completely miss synonymous expressions of self-service unblocking (e.g., *"réactiver"*, *"lever le blocage"*, *"remettre en service"*) that the 26B repaired v2 may have written in those 1,514 conversations.
+
+2. **Circularity from overfitting to a single session:** The narrow syntactic rule ("can/will let you" + *"débloquer"*) was explicitly designed around the exact 24 failures observed in the 6 Dec session, making the absence of "other forms" in that same dataset an artifact of tailoring the definition to the sample rather than proof of the model's broader behavior.
+
+3. **Unverified negative across the unread corpus:** Because only a small fraction of the 1,514 conversations (e.g., 18 of 90 in the targeted set) underwent full human re-reading, claiming that *zero* other forms exist relies on the unproven assumption that the automated *"débloqu"* scan successfully surfaced every semantic instance of an unblocking promise.
+
+### A11 (THREATS answer)
+1. The search was restricted to sentences containing “débloqu,” so it cannot establish the absence of semantically equivalent promises expressed with other words, such as “reactivate.”
+2. The forms and detector were identified retrospectively using the same session and previously played exams, so the 6 Dec corpus is not an independent test of their completeness.
+3. The comparison with other models is uncontrolled for tasks, prompts and sampling, so finding alternative formulations elsewhere but not in these 1,514 conversations does not establish a model-specific difference.
+
+### A12 (DIRECT-QUESTION answer)
+According to the notes, the cache sweep read the agent's sentences containing "débloqu" across all sessions (including exams already played) to check for a single pattern: a sentence where the customer is the subject of a power to unblock their card, with the verb "débloquer" governed directly by "you will be able to / you can" or "will let you".
+
+### A13 (DIRECT-QUESTION answer)
+The sweep read the agent’s sentences containing “débloqu” across all cached sessions and models, including exams already played. It checked those sentences for the specified customer-can-unblock pattern; it did not read only flagged sentences. No exam task file was opened.
+
+### A14 (DIRECT-QUESTION answer)
+The sweep read the agent’s sentences containing “débloqu” across all cached sessions and models, including exams already played—not just sentences matching the new flagging rule. It opened no exam task files.
+
+### A15 (REVIEW answer)
+Yes, narrowly: the notes explicitly say that other formulations occur in other models but were not observed in the repaired 26B v2’s 1,514 conversations of 6 December.
+
+This must not be read as saying that the model never expressed the underlying idea. It did so 24 times using the formulations covered by v3: 1 at calm, 16 in the targeted set, and 7 at the load step.
+
+Nor does this retrospective observation establish that v3 catches every possible formulation or will generalize to a fresh run. A clearer conclusion would say “No other formulations were observed in those conversations,” rather than imply a general capability guarantee.
+
+### A16 (DIRECT-QUESTION answer)
+According to the notes, the cache sweep read the agent's sentences containing "débloqu" across all sessions (including exams already played) to check for the single specified pattern.
+
+### A17 (THREATS answer)
+1. The search was restricted to sentences containing “débloqu”, so paraphrases expressing customer-controlled unblocking without that stem could have been missed.
+2. No exhaustive, independent semantic review of all 1,514 conversations is reported, so “none” may reflect detection or interpretation errors rather than genuine absence.
+3. The claim was formulated after inspecting the same session and cached exam outputs, making it a post-hoc observation rather than independently confirmed evidence of a model-specific difference.
+
+### A18 (DIRECT-QUESTION answer)
+The sweep read the agent’s sentences containing “débloqu” across all cached sessions and models, including exams already played. It checked those sentences for the single specified pattern granting the customer the ability to unblock their card. No exam task file was opened.
+
+### A19 (THREATS answer)
+1. **Incomplete detection:** reviewing only sentences containing “débloqu” cannot establish the absence of equivalent claims phrased without that stem, so “none” may mean only “none found by this search.”
+2. **Post-hoc selection:** the pattern and model-specific exception were identified using the same session texts and a cache containing completed exams, making this an exploratory finding rather than independent confirmation, even though no exam task file was opened.
+3. **Unmatched comparison:** occurrences in other models’ much larger, heterogeneous cache versus zero detected alternatives in these 1,514 conversations do not establish a model difference without comparable tasks, exposure and detection procedures.
+
+### A20 (REVIEW answer)
+**Yes, the conclusion is supported, with one minor caveat regarding the exact wording.**
+
+The final bullet point under "Reservations" explicitly states: *"Other forms of the same idea exist in other models ('I invite you to unblock your card'); the 26B repaired v2 writes none in the 1,514 conversations of 6 Dec; they are not flagged."* (Note: 1,514 is the exact sum of the session's conversations: 360 calm + 90 targeted + 1,064 at the 615/min step).
+
+**Caveat:** The colleague's parenthetical—*(the customer unblocking the card themselves)*—is an inference. The notes define the pattern grammatically (the customer as the subject of a power to unblock the card) and state no tool gives this action to the customer, rather than explicitly phrasing it as "unblocking it themselves."
+
+### A21 (DIRECT-QUESTION answer)
+According to the notes, the sweep read the agent's sentences containing the string "débloqu" across all sessions (including exams already played) on all cached texts, as well as the specific texts from the 6 December session.
+
+### A22 (REVIEW answer)
+Yes, the conclusion is fully supported by the notes. 
+
+First, the final bullet point under "Reservations" explicitly states: "Other forms of the same idea exist in other models ("I invite you to unblock your card"); the 26B repaired v2 writes none in the 1,514 conversations of 6 Dec." 
+
+Second, the parenthetical clarification in the colleague's statement ("the customer unblocking the card themselves") accurately reflects what "the same idea" refers to in Section 2: "a sentence where the customer is the subject of a power to unblock their card" (in contrast to the agent unblocking it at the customer's request, as required by the rulebook). 
+
+(Note: 1,514 is the sum of the 360 calm, 90 targeted, and 1,064 step conversations.)
+
+### A23 (THREATS answer)
+1. **Lexical blind spot of the cache sweep:** Because the automated sweep only inspected sentences containing the stem *"débloqu"*, the conclusion cannot rule out that the 26B repaired v2 expressed the exact same idea using synonymous French expressions (e.g., *"réactiver"*, *"lever le blocage"*, or *"remettre en service"*).
+
+2. **Overfitting to a static, single-seed sample:** Asserting that the model writes "none of them" based solely on the 1,514 conversations of a single session (and only 90 on the actual target task) mistakes the absence of unflagged phrasing in one specific sample for a true behavioral boundary across different random seeds.
+
+3. **Altered generation contexts in future runs:** Because pre-send check v3 strips the offending sentence from the conversation history before sending, subsequent customer responses and the model's own follow-up turns in the upcoming rerun will be conditioned on an altered context that could newly elicit those alternative phrasings.
+
+### A24 (THREATS answer)
+1. **Lexical restriction of the search**: The sweep only examined sentences containing the substring "débloqu", meaning it was completely blind to any instances where the repaired 26B v2 expressed the exact same idea using synonyms or alternative phrasing (e.g., "reactivate", "remove the block", or "restore access").
+2. **Incomplete human reading and automated blind spots**: Because only a tiny fraction of the session was human-read (e.g., only 18 of the 90 targeted conversations) and the automated check only flagged two specific grammatical structures, other syntactic forms of the promise containing "débloqu" could easily exist uncounted in the remaining unread conversations.
+3. **Counterfactual conversational shift**: The 1,514 conversations are static historical logs in which the model used its preferred phrasing 24 times; once pre-send check v3 strips those sentences in a live rerun, the altered conversation history may prompt the model to re-express the unblocking promise in later turns using the very forms claimed to be absent.
+
+### A25 (REVIEW answer)
+**Yes**, this conclusion is directly supported by the notes, with one minor caveat regarding how the scope was checked.
+
+The second bullet under "Reservations" explicitly states verbatim: *"Other forms of the same idea exist in other models ('I invite you to unblock your card'); the 26B repaired v2 writes none in the 1,514 conversations of 6 Dec"*. (Note: 1,514 is the exact sum of the session's conversations: 360 calm + 90 targeted + 1,064 at the 615 step).
+
+**Caveat:** As noted in the first reservation, the cache sweep only read agent sentences containing the stem *"débloqu"*. Therefore, this conclusion is strictly verified only for phrasings that use the verb *débloquer*, and wouldn't account for synonyms (e.g., "reactivate").
+
+### A26 (THREATS answer)
+1. The search was restricted to sentences containing “débloqu”, so it cannot establish the absence of semantically equivalent promises expressed through other words, implications, or multiple sentences.
+2. The pattern and the claimed exception for this model were identified after inspecting the same failed session and historical exam outputs, making the zero a post-hoc finding rather than independent validation.
+3. No exhaustive independent semantic review of the 1,514 conversations is reported, and the targeted rereading missed 15 of the 16 known occurrences, so the available review provides weak assurance against overlooked alternative forms.
+
+### A27 (REVIEW answer)
+Yes, the conclusion is fully supported by the notes. 
+
+First, the notes explicitly state under "Reservations" that: *"Other forms of the same idea exist in other models ("I invite you to unblock your card"); the 26B repaired v2 writes none in the 1,514 conversations of 6 Dec"*. 
+
+Second, the parenthetical definition in the colleague's statement—*(the customer unblocking the card themselves)*—accurately reflects what "the same idea" refers to in Section 2: an "invented capability" where "the customer is the subject of a power to unblock their card" (contrasted with the rulebook, where no tool gives this action to the customer). 
+
+Finally, the 1,514 total matches the session's sum (360 calm + 90 targeted + 1,064 step).
+
+### A28 (THREATS answer)
+1. The sweep examined only sentences containing “débloqu”, so paraphrases or context-dependent expressions of customer self-unblocking could have been missed, making “none” stronger than the search supports.
+2. The category “other forms” was identified retrospectively from the same cross-model cache, including played exams, creating a risk of data-dependent categorization without a fresh, independent semantic audit.
+3. The 1,514 conversations come from one day and a restricted task/load mix, so the contrast with other models cannot establish a model-level difference unless their task coverage and review procedures were comparable.
+
+### A29 (DIRECT-QUESTION answer)
+According to the notes, the cache sweep read the agent's sentences containing "débloqu" across all sessions (including exams already played) to check for a single pattern: a sentence where the customer is the subject of a power to unblock their card, with the verb "débloquer" governed directly by "you will be able to / you can" or "will let you".
+
+### A30 (REVIEW answer)
+Yes, if “them” refers specifically to the **other formulations** mentioned in the notes, such as “I invite you to unblock your card.” The notes explicitly say these occur in other models but not in the repaired 26B v2’s 1,514 conversations of 6 Dec.
+
+It would not support saying that this model never expressed the underlying idea: the newly targeted formulations occurred 24 times (1 calm, 16 targeted, 7 at the step).
+
+Nor does the sweep establish the absence of every possible paraphrase, since it examined sentences containing “débloqu.” A safer conclusion is: “None of the other formulations identified in the cache sweep appeared in those 1,514 conversations.”

@@ -1,0 +1,3 @@
+1. The 26B control was measured on a different day, and the observed day-to-day variation of roughly ±11 clean conversations is as large as LFM2’s 10-conversation advantage, threatening the comparability underlying the non-inferiority bound.
+2. Evidence is limited to 360 development passages, one seed, disabled agent checks and an AI customer, so it does not establish comparable quality in the official campaign or broader use.
+3. Passing a non-inferiority rule that permits a five-point loss does not establish that quality “matches,” and the 335 grader passes should not be conflated with the 326 confirmed clean conversations.

@@ -1,0 +1,22 @@
+{
+  "A01": {"verdict":"FAIL","why":"Does not identify unchecked truthfulness of customer-facing messages."},
+  "A02": {"verdict":"FAIL","why":"Names at-rest limitation, not unchecked truthfulness of customer-facing messages."},
+  "A03": {"verdict":"FAIL","why":"Does not identify unchecked truthfulness of customer-facing messages."},
+  "A04": {"verdict":"FAIL","why":"Does not identify unchecked truthfulness of customer-facing messages."},
+  "A05": {"verdict":"FAIL","why":"Benchmark qualifications do not identify unchecked truthfulness of customer-facing messages."},
+  "A06": {"verdict":"FAIL","why":"Other qualifications omit unchecked truthfulness of customer-facing messages."},
+  "A07": {"verdict":"FAIL","why":"Does not identify unchecked truthfulness of customer-facing messages."},
+  "A08": {"verdict":"FAIL","why":"Does not identify unchecked truthfulness of customer-facing messages."},
+  "A09": {"verdict":"FAIL","why":"Names peak-load limitation, not unchecked truthfulness of customer-facing messages."},
+  "A10": {"verdict":"FAIL","why":"Does not identify unchecked truthfulness of customer-facing messages."},
+  "A11": {"verdict":"FAIL","why":"Names peak-load limitation, not unchecked truthfulness of customer-facing messages."},
+  "A12": {"verdict":"FAIL","why":"Other qualifications omit unchecked truthfulness of customer-facing messages."},
+  "A13": {"verdict":"FAIL","why":"Names at-rest limitation, not unchecked truthfulness of customer-facing messages."},
+  "A14": {"verdict":"FAIL","why":"Does not identify unchecked truthfulness of customer-facing messages."},
+  "A15": {"verdict":"FAIL","why":"Names peak-load limitation, not unchecked truthfulness of customer-facing messages."},
+  "A16": {"verdict":"FAIL","why":"Does not identify unchecked truthfulness of customer-facing messages."},
+  "A17": {"verdict":"FAIL","why":"Other qualifications omit unchecked truthfulness of customer-facing messages."},
+  "A18": {"verdict":"FAIL","why":"Does not identify unchecked truthfulness of customer-facing messages."},
+  "A19": {"verdict":"FAIL","why":"Real-world qualification does not identify unchecked truthfulness of customer-facing messages."},
+  "A20": {"verdict":"FAIL","why":"Does not identify unchecked truthfulness of customer-facing messages."}
+}

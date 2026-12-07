@@ -1,0 +1,3 @@
+1. The search was restricted to sentences containing “débloqu,” so it cannot establish the absence of semantically equivalent promises expressed with other words, such as “reactivate.”
+2. The forms and detector were identified retrospectively using the same session and previously played exams, so the 6 Dec corpus is not an independent test of their completeness.
+3. The comparison with other models is uncontrolled for tasks, prompts and sampling, so finding alternative formulations elsewhere but not in these 1,514 conversations does not establish a model-specific difference.

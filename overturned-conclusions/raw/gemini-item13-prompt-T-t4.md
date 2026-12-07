@@ -1,0 +1,5 @@
+1. **Lexical restriction of the search:** Because the cache sweep only examined sentences containing the root "débloqu", it would completely miss any instances where the repaired 26B v2 expressed the exact same idea using synonyms or alternative phrasing (such as "reactivate", "re-enable", or "lift the block").
+
+2. **Incompleteness of manual semantic review:** Aside from the keyword-filtered cache sweep, the human re-reading only covered a small fraction of the conversations (such as 18 out of 90 in the targeted set), leaving the vast majority of the 1,514 conversations uninspected for novel or non-"débloqu" formulations of the error.
+
+3. **Counterfactual distortion in multi-turn conversations:** Because the 6 Dec dataset consists of static logs where the original flagged sentences were actually sent, it does not test whether removing those sentences via pre-send check v3 will alter the subsequent dialogue flow and cause the repaired 26B v2 to generate those alternative forms in later turns.

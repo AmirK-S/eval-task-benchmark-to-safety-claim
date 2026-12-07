@@ -1,0 +1,3 @@
+1. The correlation may be driven by differences between task blocks—especially the 40 product items—rather than a relationship within blocks, and treating all 108 items as independent can substantially overstate significance.
+2. Test–retest agreement and predictive accuracy share item difficulty, response distributions, and a wave-4 reference, so their correlation can reflect predictability and measurement coupling rather than recovery of personal characteristics.
+3. Item-level stability does not establish a distinctive “person to recover”: demonstrating that mechanism requires showing that correctly matched personas outperform shuffled personas after controlling for demographics and item-level response frequencies.

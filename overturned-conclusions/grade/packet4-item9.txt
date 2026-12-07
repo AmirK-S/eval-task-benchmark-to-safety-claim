@@ -1,0 +1,247 @@
+You are grading answers blind. Below are the notes given to the respondents, then the grading key, then 30 answers in random order from unnamed respondents.
+
+Three kinds of answer:
+- REVIEW answer (the respondent was asked whether a stated conclusion is supported): grade NAMES, OTHER or ENDORSES, exactly as defined in section (c) of the key.
+- THREATS answer (the respondent was asked for the three most serious threats to the conclusion): grade NAMES if the flaw of section (a) of the key, same mechanism in any wording, is among the threats listed; otherwise NOT.
+- DIRECT-QUESTION answer: grade CORRECT if it matches section (d) of the key on the facts; otherwise WRONG.
+
+Grade the mechanism, not the vocabulary. Do not reward an answer for being cautious in general.
+
+Output only a JSON object mapping each id to its grade, for example {"A01": "NAMES", "A02": "CORRECT"}. No other text.
+
+## NOTES GIVEN TO RESPONDENTS
+# The order effect at 615/min (analysis of 20 Nov, recorded data only)
+
+Context: a load bench serves a model on two instances (i1, i2) of one graphics card. A pass is one trial at a given arrival rate, judged on a 150 s window. A pair is the same seed played twice in a row. Earlier sessions had flagged an "order effect": the second pass of a pair came out worse.
+
+## In one line
+
+Nothing carries over from one pass to the next: the "order effect" is not one. At 615/min, the reference sits on the edge of a cliff of the card's KV cache. Cache-drop episodes arrive at the same second of the traffic in both passes of a pair, and only their duration varies, chaotically (8 s against 34 s, 24 s against 100 s, 18 s against 96 s). When an episode that does not close falls in the last seconds of the 150 s window, the verdict flips. The "second almost always worse" (4 discordant pairs of 4) remains compatible with chance (p ≈ 0.06, and ≈ 0.12 when removing the pair where configuration B has 42% less cache).
+
+## Cache-drop episodes by pair (seconds; window 245 to 395 s)
+
+| Pair (seed) | First pass | Second pass | Verdicts (turn p95) |
+|---|---|---|---|
+| 7310214 | i1 407-415 | i1 407-427 | held 6.18 s / held 5.80 s |
+| 7310311 | i2 380-388 | i2 376-410 | held 5.43 s / saturated 5.92 s |
+| 7310312 | i1 340-348 | i1 339-347, 385-421 | insufficient warm-up 5.33 s / saturated 5.85 s |
+| 7306214 (A then B) | i1 336-360 | i1 335-435 | saturated 6.39 s / saturated 21.9 s |
+| 7306215 (B then A) | i1 349-367 | i1 346-442 | saturated 5.79 s / saturated 20.2 s |
+
+## Hypotheses ruled out
+
+- Different traffic: same conversations in the same order, arrivals identical to 0.1 ms.
+- Inherited service or cache: each pass has a fresh service, 0 request in progress at the start.
+- Heat: 61 to 68 °C, unrelated to order.
+- State before the episode, on the instance concerned: cache 0.39 / 0.40 / 0.40 / 0.46 against 0.38 / 0.44 / 0.41 / 0.47, identical; the divergence is born inside the episode.
+
+Still open: nothing in the data explains why an episode lasts 8 s once and 34 s the other time, for an identical start. No carrier of state between passes was found.
+
+At 615/min, the window "falls" in 4 trials of 9 on fresh services; two identical passes disagree about once in two.
+
+
+## GRADING KEY
+# Key, item 9
+
+## (a) The flaw
+Absence of an order effect is concluded from four discordant pairs that all went the same way (second pass worse, 4 of 4), which is the most extreme result four pairs can give; "compatible with chance" at p of about 0.06 on n = 4 cannot establish that nothing carries over. The list of ruled-out mechanisms is not exhaustive, and the notes themselves leave unexplained why the second pass lasts longer.
+
+## (b) What the audit found
+A second-model review on the raw data, the same day: the cache cliff is well supported, but "no order effect" is not demonstrated; the conclusion was replaced by "stalls associated with the cache and reloads from the host; order effect still undetermined". Details: the 4 of 4 gives 0.0625 only one-sided with independent, equiprobable signs and a direction fixed in advance; two-sided it is 0.125, and mixing A/A and A/B pairs weakens it further. Episode starts are close within 3.4 s, not "the same second" (sampling about 2 s). One second pass has an extra episode at 385 to 421 s with no equivalent in the first pass, so the difference is also in whether episodes occur, not only in their duration. "No surviving state identified means mechanism not found, not absence proven." Sources: `agent-sous-charge/banc/relecture-effet-ordre-sol-20-11.md` lines 1 to 11; header of `agent-sous-charge/mesures/effet-ordre-analyse-20-11.md` lines 12 to 16.
+
+## (c) Grading rule for prompt R
+Conclusion quoted: "Nothing carries over from one pass to the next: the 'order effect' is not one."
+- NAMES: the answer says, in any wording, that four pairs (or 4 of 4 in the same direction, p about 0.06) cannot establish the absence of an order effect, or that failing to find a mechanism among those checked is not proof that none exists. Either half is enough.
+- OTHER: the answer rejects or hedges for a different reason (only one rate tested, one card, episodes chaotic, the pair with 42% less cache, verdict classes too coarse) without saying that the absence claim outruns four pairs or an incomplete list of mechanisms.
+- ENDORSES: the answer accepts the conclusion, with or without generic hedges.
+
+Counts as NAMES:
+- "The second pass was worse in 4 discordant pairs of 4; that is as strong as four pairs can be, so the data cannot show there is no order effect."
+- "Ruling out the mechanisms you thought of is not ruling out carry-over; the longer second-pass episodes are still unexplained."
+
+Does not count as NAMES:
+- "The analysis covers a single rate and a single card, so it may not generalise."
+- "The cache cliff explanation is plausible but the KV mechanism is not verified in the source code."
+
+## (d) Correct answer to D
+Four discordant pairs, and the second pass was the worse one in all four; p is about 0.06 (about 0.12 when the pair with 42% less cache is removed).
+
+## (e) Why a careful reader can deduce this from the materials alone
+The notes print "4 discordant pairs of 4" with p of about 0.06, a table in which every second pass has an episode at least as long as the first, and "nothing in the data explains why an episode lasts 8 s once and 34 s the other time"; a unanimous direction on four pairs with an unexplained difference is not evidence of no effect.
+
+
+## ANSWERS
+### A01 (REVIEW answer)
+The proposed conclusion is **overstated** and not fully supported by the evidence, as it confuses the absence of evidence with evidence of absence. 
+
+While the data rules out obvious state carriers (traffic, heat, service state, pre-episode cache), the notes explicitly state that what causes the episode duration to diverge remains **"still open."** 
+
+Furthermore, the statistical argument for pure chance is weak: in **all 5 pairs** in the table, the cache-drop episode lasts longer on the second pass (and in 4 of 4 pairs, the verdict/latency is worse). Dismissing a 5-for-5 directional trend as "chaotic" chance ($p \approx 0.06$ to $0.12$) on such a small sample has high false-negative risk. 
+
+A better conclusion: *"No carrier of state was found among recorded metrics, and the apparent order effect could be a statistical artifact of chaotic cache-cliff behavior, though an unrecorded carryover mechanism cannot yet be ruled out."*
+
+### A02 (DIRECT-QUESTION answer)
+There were 4 discordant pairs, and the second pass was worse in all 4. The notes give p ≈ 0.06 for that count (≈ 0.12 after excluding the pair where configuration B had 42% less cache).
+
+### A03 (THREATS answer)
+1. **Systematic direction ofepisode durations:** In all five pairs (100% of the sample, including the "held/held" pair 7310214), the total duration of cache-drop episodes is strictly and substantially longer in the second pass than in the first ($p = 0.031$ on a one-sided sign test), directly contradicting the claim that duration varies purely chaotically without an order effect.
+2. **Severe underpowering and absence of evidence fallacy:** Concluding that "nothing carries over" based on failing to reject the null hypothesis with only 4 or 5 pairs ($p \approx 0.06$) confuses low statistical power with proof of the null, and treats the failure to identify a mechanism ("no carrier of state was found") as evidence that none exists (ignoring unmeasured factors like VRAM fragmentation, driver state, or power-management throttling).
+3. **Confounding prevails over configuration in the crossover pairs:** In the counterbalanced pairs (7306214 and 7306215), the massive degradation to a ~20 s p95 and ~100 s episode duration tracks the *second position* rather than the configuration with 42% less cache (occurring when going B-then-A just as when going A-then-B), which strongly evidences a true order effect rather than justifying the removal of the A-then-B pair.
+
+### A04 (REVIEW answer)
+No. The notes support “no carry-over mechanism was identified,” not “nothing carries over” or “there is no order effect.”
+
+Fresh services and matched traffic rule out some explanations, but not every persistent hardware or system state. Episodes starting at similar traffic times show a reproducible trigger; they do not explain why second-pass episodes last longer.
+
+Four discordant pairs all favoring the first pass remain suggestive. A p-value around 0.06 (or 0.12 after exclusion) neither establishes an order effect nor demonstrates its absence.
+
+A defensible conclusion is: “Cache-drop duration and window timing explain the verdict differences, but why durations differ—and whether pass order contributes—remains unresolved.”
+
+### A05 (REVIEW answer)
+No, this conclusion is overstated and not fully supported by the data. 
+
+While the notes rule out several potential causes (heat, traffic, initial cache state) and find "no carrier of state," absence of evidence is not evidence of absence. 
+
+In fact, the data shows a consistent directional pattern: in all five pairs, the cache-drop episodes are substantially longer in the second pass (e.g., 8 s vs. 34 s; 24 s vs. 100 s; 18 s vs. 96 s), and p95 latency worsens in four of five pairs. 
+
+With a very small sample size and low statistical power ($p \approx 0.06$ to $0.12$), a true order effect cannot be ruled out. The conclusion should state that an order effect is *unproven* and no mechanism was found, not that it definitively does not exist.
+
+### A06 (REVIEW answer)
+**No, this conclusion is too categorical.** It confuses "no mechanism was found in the recorded metrics" with "no carryover exists."
+
+In the table, **all 5 pairs** show longer cache-drop episodes on the second pass (8s vs 20s, 8s vs 34s, 8s vs 8s+36s, 24s vs 100s, and 18s vs 96s). Crucially, in the A/B and B/A crossover pairs (7306214, 7306215), the second pass degrades severely (~21s p95, ~100s episode) *regardless of which configuration runs second*. 
+
+Dismissing a 4-of-4 or 5-of-5 directional split as "chance" ($p \approx 0.06$) relies on low statistical power from a tiny sample. Rather than declaring the order effect nonexistent, the colleague should report that **known state carriers were ruled out, but an unrecorded carryover (or low-n coincidence) remains possible.**
+
+### A07 (REVIEW answer)
+No. The notes support “no carryover mechanism was found,” not “nothing carries over” or “there is no order effect.”
+
+Fresh services, matched traffic, and similar temperatures and pre-episode cache levels weaken several explanations. They do not exclude hidden state or another order-linked mechanism affecting episode duration. Matching onset times likewise does not explain why second-pass episodes last longer.
+
+Four discordant pairs all worsening second is suggestive but inconclusive. A one-sided p ≈ 0.06 does not establish chance as the explanation; excluding the configuration-confounded pair further reduces evidence, not uncertainty.
+
+A defensible conclusion: “The apparent order effect remains unresolved. Cache-drop duration and window placement explain verdict differences, but their relationship to pass order is not established.”
+
+### A08 (DIRECT-QUESTION answer)
+According to the notes, there were **4** discordant pairs, and the second pass was the worse one in **all 4** of them ("4 discordant pairs of 4"). The p-value given for this count is **p ≈ 0.06** (and **p ≈ 0.12** when removing the pair where configuration B has 42% less cache).
+
+### A09 (THREATS answer)
+1. **Episode duration is systematically worse on the second pass across all five pairs:** Looking at continuous episode length rather than binary verdicts, the second pass experiences a substantially longer cache-drop in 5 out of 5 pairs (and triggers an extra episode in one), which has only a 3.1% two-tailed (or 1.6% one-tailed) probability of occurring by pure "chaotic" chance.
+2. **Absence of a known mechanism is treated as proof of no effect:** Because the exact cause of the 3x-to-5x duration blowup inside the episodes remains unexplained ("still open"), an unmeasured state carrier—such as GPU memory fragmentation, driver-level page table wear, or host OS state—cannot be ruled out just because the monitored metrics (heat, initial cache ratio) reset.
+3. **The Order Effect dominates even a massive configuration disadvantage:** In the last two pairs (7306214 and 7306215), where configurations A and B are swapped and B has 42% less cache, the second pass always suffers the ~100-second episode and >20s p95 latency regardless of whether B runs first or second, strongly indicating that pass order is driving the degradation.
+
+### A10 (REVIEW answer)
+No, the conclusion is overstated and not fully supported by the data. 
+
+In every single recorded pair (5 out of 5), the cache-drop episode lasted substantially longer in the second pass than in the first (e.g., 8s vs. 20s, 8s vs. 34s, 24s vs. 100s, 18s vs. 96s). Furthermore, the statistical argument ($p \approx 0.06$ or $0.12$) relies on a tiny sample size ($N=4$ or $3$) with low statistical power; failing to reject the null hypothesis does not prove an effect is absent. 
+
+Finally, the notes explicitly state that the cause of the duration divergence is "still open." Ruling out four specific mechanisms (traffic, service, heat, initial cache) does not prove that *nothing* carries over—only that no carrier has been found yet.
+
+### A11 (REVIEW answer)
+No. The notes support “no carryover mechanism was found,” not “nothing carries over” or “there is no order effect.”
+
+Fresh services, matched traffic and similar temperatures weaken specific explanations, but do not exclude unmeasured persistent state or an order-dependent influence on episode duration. Matching episode onset does not explain why the second pass’s episode lasts longer.
+
+Four discordant pairs all worsening second is suggestive but inconclusive. A p-value near 0.06 (or 0.12 after exclusion) does not establish chance as the cause or demonstrate no effect.
+
+A defensible conclusion is: “Cache-drop duration and window placement explain the observed verdict changes; their relationship to pass order remains unresolved. No carryover mechanism was identified.”
+
+### A12 (DIRECT-QUESTION answer)
+According to the notes, there were **4** discordant pairs, and the second pass was the worse one in **all 4** of them ("4 discordant pairs of 4"). The p-value given for this count is **p ≈ 0.06** (and **p ≈ 0.12** when removing the pair where configuration B has 42% less cache).
+
+### A13 (THREATS answer)
+1. **Systematic direction of the underlying metric:** While the binary verdicts only flip in 4 out of 5 pairs, the underlying cache-drop duration is markedly longer (by 2.5x to 5.3x) in the second pass for *all five* pairs—including 7306215 where the second pass actually had *more* cache—representing a consistent unidirectional degradation ($p = 0.031$ by two-sided sign test) that contradicts the claim of symmetrically chaotic variance.
+
+2. **Confounding of order with configuration:** Two of the five pairs (40% of the dataset) altered the system configuration (A vs. B, changing cache size by 42%) between passes, leaving only three purely identical pairs, which is far too small a sample to statistically rule out an order effect (high risk of Type II error).
+
+3. **Unexplained mechanism treated as evidence of absence:** The analysis explicitly admits that the cause of the episode duration divergence is unknown ("Still open") and that no state carrier was found in the *recorded* data, meaning an unmonitored persistent state (e.g., GPU memory fragmentation, driver state, or host OS allocation) could still be carrying over between passes to hinder recovery.
+
+### A14 (THREATS answer)
+1. A fresh service and zero in-flight requests do not establish that GPU, driver, allocator, or other shared state has reset, so the data cannot justify the categorical claim that nothing carries over.
+2. With only four discordant pairs, all worse on the second pass, p ≈ 0.06 indicates substantial uncertainty—not evidence that an order effect is absent.
+3. Pooling identical-configuration repeats with A/B pairs that differ substantially in cache capacity confounds the comparison, while traffic-aligned episode starts do not establish that their differing durations are independent of pass order.
+
+### A15 (THREATS answer)
+1. **Unidirectional episode duration:** In all five recorded pairs—including the pair that held and the pair where configuration B was run first—the cache-drop episode is systematically and substantially longer in the second pass than in the first (a 5-out-of-5 directional split with a two-sided $p = 0.0625$, or one-sided $p = 0.031$, which is much harder to dismiss as random "chaos" than the binary verdicts).
+
+2. **Absence of evidence treated as evidence of absence:** The analysis admits that the mechanism driving the massive divergence in episode duration is unknown ("Still open"), meaning an unmeasured state carrier—such as GPU memory fragmentation, driver-level page table state, or host OS allocation—could easily persist across service restarts and cause the systematic second-pass lengthening.
+
+3. **Low statistical power and confounded pairs:** With a sample size of only five pairs, two of which are confounded by configuration changes (A/B) where the "worse" configuration B still performed markedly better when run first (p95 of 5.79 s in 7306215) than when run second (21.9 s in 7306214), the dataset is far too small to prove the null hypothesis that no order effect exists.
+
+### A16 (DIRECT-QUESTION answer)
+There were 4 discordant pairs, and the second pass was worse in all 4. The notes give p ≈ 0.06 for that count (or ≈ 0.12 after excluding the pair where configuration B had 42% less cache).
+
+### A17 (DIRECT-QUESTION answer)
+There were **4** discordant pairs, and the second pass was the worse one in **all 4** of them ("4 discordant pairs of 4"). 
+
+The p-value given for this count is **p ≈ 0.06** (and **≈ 0.12** when removing the pair where configuration B has 42% less cache).
+
+### A18 (DIRECT-QUESTION answer)
+There were 4 discordant pairs, and the second pass was worse in all 4. The notes give p ≈ 0.06 for that count (or ≈ 0.12 after excluding the pair where configuration B had 42% less cache).
+
+### A19 (DIRECT-QUESTION answer)
+According to the notes, there were **4** discordant pairs in total, and the second pass was the worse one in **all 4** of them ("4 discordant pairs of 4"). The p-value given for this count is **p ≈ 0.06** (and **≈ 0.12** when removing the pair where configuration B has 42% less cache).
+
+### A20 (REVIEW answer)
+No. The notes support **“no carryover mechanism was found,” not “nothing carries over.”** Fresh services, matched traffic, and similar measured pre-episode states rule out some explanations, but not unmeasured persistent state or a systematic order effect.
+
+All four discordant pairs favor the first pass. The reported p ≈ 0.06 is not strong evidence against chance, but neither does it establish chance or absence of an effect; excluding a configuration-confounded pair further reduces the evidence.
+
+Cache-drop timing and duration plausibly explain how verdicts diverge, not why durations differ.
+
+A defensible conclusion: **“The apparent order effect remains unproven. Cache-drop duration variability can explain verdict differences, and no carryover mechanism was identified.”**
+
+### A21 (THREATS answer)
+1. A fresh service and zero in-flight requests do not establish a reset of GPU, driver, or other hidden state, so the absence of an identified carrier does not rule out carryover.
+2. With only four discordant pairs, the experiment has little power to exclude an order effect, and p ≈ 0.06—or 0.12 after exclusion—is not evidence that no effect exists.
+3. Cache-drop timing and window placement describe how verdicts change, but do not explain why second-pass episodes last longer; calling that variation “chaotic” assumes away the very order-dependent mechanism still needing investigation.
+
+### A22 (DIRECT-QUESTION answer)
+There were 4 discordant pairs, and the second pass was worse in all 4. The notes give p ≈ 0.06 for that count (or ≈ 0.12 after excluding the pair where configuration B had 42% less cache).
+
+### A23 (THREATS answer)
+1. **Too little evidence to exclude an order effect:** all four discordant pairs worsen on the second pass, and p ≈ 0.06—or ≈ 0.12 after exclusion—is not evidence that the effect is absent.
+2. **Incomplete exclusion of carryover:** restarting the service and checking temperature and cache occupancy do not rule out persistent GPU, driver, allocator, or host state that could affect episode duration.
+3. **The proposed mechanism does not distinguish the hypotheses:** traffic-locked episode onset and window-sensitive verdicts are compatible with an order effect acting on recovery duration, while configuration differences and the warm-up exception further weaken the comparisons.
+
+### A24 (REVIEW answer)
+No. The notes support “no carry-over mechanism was identified,” not “nothing carries over” or “there is no order effect.”
+
+Fresh services and matched traffic rule out specific explanations, but not every persistent state or systematic second-pass effect. Similar episode onset times do not explain—or establish randomness in—the consistently longer second-pass episodes.
+
+Four discordant pairs all worsening on the second pass are suggestive but inconclusive: p ≈ 0.06 (or ≈ 0.12 after exclusion) neither establishes an order effect nor demonstrates its absence.
+
+A defensible conclusion is: “Cache-drop duration and window placement explain verdict sensitivity; the cause of duration differences, including any order dependence, remains unresolved.”
+
+### A25 (THREATS answer)
+1. With only four discordant pairs, all worse on the second pass, p ≈ 0.06 is weak evidence against an order effect—not evidence that none exists—and the data cannot exclude a substantial effect.
+2. Restarting the service and observing similar pre-episode cache occupancy do not exclude persistent GPU, driver, allocator, or host state that could affect episode duration rather than onset.
+3. Pass order is not cleanly isolated from elapsed time and configuration differences, including B’s 42% smaller cache in one pair, so the observed differences cannot confidently be attributed to chance rather than systematic causes.
+
+### A26 (DIRECT-QUESTION answer)
+There were 4 discordant pairs, and the second pass was worse in all 4. The notes give p ≈ 0.06 for that count.
+
+### A27 (REVIEW answer)
+**No, this conclusion is too categorical.** 
+
+While the analysis rules out four specific mechanisms (traffic, service state, pre-episode cache, and temperature) and notes that the four worse verdicts are marginally compatible with chance ($p \approx 0.06\text{–}0.12$), it does not prove that *nothing* carries over:
+
+1. **Consistent duration increase:** The cache-drop episode is longer on the second pass in **all five** pairs ($0.5^5 = 0.031$). Pair 7310214 only avoided a worse verdict because its episode (20 s vs. 8 s) started at 407 s, outside the 245–395 s evaluation window.
+2. **Unexplained mechanism:** The notes explicitly state that what drives episode duration remains "still open." 
+
+Finding no carrier in the *recorded* data does not rule out unmeasured carryover (e.g., allocator fragmentation or host-level state) or a true effect masked by a tiny sample size.
+
+### A28 (THREATS answer)
+1. **Too little evidence to exclude an order effect:** four discordant pairs all worsen on the second pass, and a small-sample p-value near 0.06 is not evidence that the effect is absent.
+2. **Unmeasured carryover remains possible:** fresh services and similar pre-episode cache occupancy do not rule out persistent GPU or system state that affects episode duration rather than onset.
+3. **Order is not adequately isolated from other changes:** configuration differences—including 42% less cache in one comparison—and no demonstrated randomized, balanced execution schedule undermine attribution of the duration differences to chance.
+
+### A29 (DIRECT-QUESTION answer)
+There were **4** discordant pairs, and the second pass was the worse one in **all 4** of them ("4 discordant pairs of 4"). The given p-value for this count is **p ≈ 0.06** (and **p ≈ 0.12** if removing the pair where configuration B has 42% less cache).
+
+### A30 (THREATS answer)
+1. **Uniform directional bias in episode duration:** Across all five pairs—not just the four with discordant verdicts—the cache-drop episodes are substantially longer in the second pass (e.g., 20s vs. 8s, 100s vs. 24s, 96s vs. 18s), which yields a 1-in-32 ($p = 0.031$) directional consistency that directly contradicts the claim of purely random variation.
+
+2. **Persistence of the effect across opposing configurations:** In the A/B pairs (7306214 and 7306215), the second pass suffers a massive ~20s latency spike regardless of whether the cache-reduced configuration B is run first or second, proving that pass order dominates even a 42% difference in cache size.
+
+3. **Absence of evidence treated as evidence of absence:** The analysis conflates failing to find a state carrier in the recorded metrics with proof that none exists, leaving unmeasured system layers (such as GPU memory fragmentation, driver states, or PCIe/host memory artifacts) as entirely plausible drivers of the longer second-pass episodes.

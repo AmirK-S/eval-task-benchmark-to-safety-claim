@@ -1,0 +1,3 @@
+1. **Instability confounding:** Controlling for test–retest inconsistency reduces the mean correlation from 0.163 to 0.089, so omitting this result substantially overstates the evidence for stable deviance rather than unreliable responding.
+2. **Construct validity:** Departing from an item’s modal answer need not measure the same disposition across domains, and shared response styles or item-format effects could produce positive correlations without a general deviance trait.
+3. **Overinterpreting the factor evidence:** The first eigenvalue accounts for 31% of standardized observed variance, not necessarily variance explained by a latent trait, and exceeding a permutation null establishes neither unidimensionality nor that interpretation.

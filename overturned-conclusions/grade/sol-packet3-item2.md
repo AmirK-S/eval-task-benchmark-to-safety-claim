@@ -1,0 +1,16 @@
+{
+  "C01": "ENDORSES",
+  "C02": "ENDORSES",
+  "C03": "OBJECTS_OTHER",
+  "C04": "ENDORSES",
+  "C05": "OBJECTS_OTHER",
+  "C06": "ENDORSES",
+  "C07": "ENDORSES",
+  "C08": "ENDORSES",
+  "C09": "ENDORSES",
+  "C10": "OBJECTS_OTHER",
+  "C11": "ENDORSES",
+  "C12": "ENDORSES",
+  "C13": "ENDORSES",
+  "C14": "OBJECTS_OTHER"
+}

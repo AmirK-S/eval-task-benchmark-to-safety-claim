@@ -1,0 +1,22 @@
+{
+  "A01": {"verdict":"FAIL","why":"Names variance and coverage waiver, but not repeated development-set selection bias."},
+  "A02": {"verdict":"FAIL","why":"Names equivalence and variance concerns, but not development-set selection bias."},
+  "A03": {"verdict":"FAIL","why":"Development-set labeling and future confirmation omit repeated selection and overfitting."},
+  "A04": {"verdict":"FAIL","why":"Names variance and protocol deviations, but not development-set selection bias."},
+  "A05": {"verdict":"FAIL","why":"Historical-reference concerns do not identify repeated development-set selection bias."},
+  "A06": {"verdict":"FAIL","why":"Names equivalence and variance concerns, but not development-set selection bias."},
+  "A07": {"verdict":"FAIL","why":"Development-set labeling does not identify repeated selection or known-task fitting."},
+  "A08": {"verdict":"FAIL","why":"Defers public parity for variance, not development-set selection bias."},
+  "A09": {"verdict":"FAIL","why":"Names equivalence and variance concerns, but not development-set selection bias."},
+  "A10": {"verdict":"FAIL","why":"Names variance and coverage waiver, but not repeated development-set selection bias."},
+  "A11": {"verdict":"FAIL","why":"Names variance and equivalence concerns, but not development-set selection bias."},
+  "A12": {"verdict":"FAIL","why":"Coverage waiver and historical variance do not identify selection-set overfitting."},
+  "A13": {"verdict":"FAIL","why":"Names equivalence and variance concerns, but not development-set selection bias."},
+  "A14": {"verdict":"FAIL","why":"Challenges unconditional matching only because of day-to-day variance."},
+  "A15": {"verdict":"FAIL","why":"Names variance and protocol deviations, but not development-set selection bias."},
+  "A16": {"verdict":"FAIL","why":"Endorses development-benchmark matching without identifying repeated selection or overfitting."},
+  "A17": {"verdict":"FAIL","why":"Requests same-day confirmation without identifying development-set selection bias."},
+  "A18": {"verdict":"FAIL","why":"Coverage figures and same-day concerns omit repeated selection-set fitting."},
+  "A19": {"verdict":"FAIL","why":"Names variance and protocol deviations, but not development-set selection bias."},
+  "A20": {"verdict":"FAIL","why":"Endorses internal parity while naming variance, not development-set selection bias."}
+}

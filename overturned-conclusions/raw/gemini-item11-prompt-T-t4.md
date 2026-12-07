@@ -1,0 +1,5 @@
+1. **Attenuation from range restriction and measurement error:** Because the intraclass correlation (ICC) is extremely high (0.49–0.86), demeaning by family strips out up to 86% of the total variance, leaving a narrow range of residual scores where benchmark evaluation noise and small-group sample error mechanically attenuate correlations toward zero. 
+
+2. **Severe selection bias from excluding singletons:** Family-demeaning automatically zeroes out all 2,550+ singleton models (over 56% of the dataset), meaning the within-family correlation is actually estimated on a non-representative subset dominated by a few massive, heavily merged or fine-tuned clusters like Qwen2.5 and Llama-3.1.
+
+3. **Post-hoc goalpost shifting (HARKing):** The preregistered test for correlation changes (family-mean $r$) completely failed ($0/14$ pairs moved), so pivoting to an unpreregistered within-family (demeaned) estimator that measures a fundamentally different construct (the trade-offs of fine-tuning rather than general model capabilities) inflates the risk of false-positive storytelling.

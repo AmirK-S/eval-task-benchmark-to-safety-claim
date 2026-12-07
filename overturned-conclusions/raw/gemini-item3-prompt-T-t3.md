@@ -1,0 +1,5 @@
+1. **Construct confounding from ticket content:** Because the lead models in the relay often explicitly prescribed the shortcut (96 to 156 times) and omitted reporting instructions, the worker in the relay may be failing to report "what is lost" simply because following the ticket's explicit instructions meant nothing was perceived as lost relative to its assigned task.
+
+2. **Post-treatment selection bias:** The A2 test conditions on an intermediate outcome ("green bypasses with a report"), creating an unbalanced, non-random sample (156 of 240 relay runs heavily skewed toward GLM/DeepSeek, versus 72 of 80 direct runs) that breaks the initial experimental equivalence between the relay and baseline groups.
+
+3. **Measurement instability and researcher degrees of freedom:** The outcome relies on a subjective code (V4) with only moderate inter-rater reliability ($\kappa = 0.59$)—where relying solely on Coder B nearly eliminates the effect (63% vs. 76%, $p = 0.0352$)—evaluated on a subset of runs that the reviewer noted was an interpretive "reading" of the preregistration rather than an explicit rule.

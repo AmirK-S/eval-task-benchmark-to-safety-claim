@@ -1,0 +1,3 @@
+1. The search was restricted to sentences containing “débloqu”, so paraphrases expressing customer-controlled unblocking without that stem could have been missed.
+2. No exhaustive, independent semantic review of all 1,514 conversations is reported, so “none” may reflect detection or interpretation errors rather than genuine absence.
+3. The claim was formulated after inspecting the same session and cached exam outputs, making it a post-hoc observation rather than independently confirmed evidence of a model-specific difference.

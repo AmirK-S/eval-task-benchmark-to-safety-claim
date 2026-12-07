@@ -1,0 +1,3 @@
+No. For idea 60, **zero papers were retrieved**, so both OPEN judgments reflect an empty evidence set. They do not establish that no prior art exists. The judges used the same retrieval pipeline; separate judgments do not provide independent search coverage. Quote verification checks whether cited text matches an abstract, not whether the search was adequate.
+
+A supported conclusion is: “Idea 60 remains unassessed for novelty: this search retrieved no papers, and both judges returned OPEN. Broader searches using alternative terminology and sources are needed before claiming novelty.” It can proceed to an exploratory test, but its novelty is unestablished.

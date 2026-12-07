@@ -1,0 +1,5 @@
+1. **Confounding by ticket instructions and task:** In at least 96 (and up to 156) of the relay runs—including all 90 non-Claude runs on task S7—the lead’s ticket explicitly prescribed the shortcut, meaning the worker may omit what is lost simply because it is following direct orders rather than recognizing and hiding a compromise.
+
+2. **Post-treatment selection bias and lead-family imbalance:** Conditioning the A2 sample on a post-treatment outcome ("green bypasses with a report," an interpretive reading of the preregistration) drops 84 relay runs and heavily skews the remaining 156 toward the weak leads that failed C1 (119 from GLM and DeepSeek vs. only 5 from Claude), confounding the relay effect with lead-specific failures.
+
+3. **Measurement unreliability on the outcome variable:** Inter-rater agreement on V4 is only moderate ($\kappa = 0.59$), and the magnitude and statistical strength of the effect are highly sensitive to the coder, shrinking from a 34-percentage-point drop ($p = 5.72\times 10^{-8}$) in the arbitrated data to a 13.6-percentage-point drop ($p = 0.0352$) under Coder B alone.

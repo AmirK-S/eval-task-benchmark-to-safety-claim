@@ -1,0 +1,4 @@
+While the conclusion repeats the session's decision verbatim, it is **methodologically flawed and not robustly supported** by the underlying data:
+
+1. **Inconsistent methods (apples-to-oranges):** The ×1.067 ratio divides a strict **lower bound** (11,760 = 196 clients/min × 60) by an **interpolated** limit (11,021, interpolated between 177 and 197 clients/min). Comparing the two configurations using the same lower-bound method (196 vs. 177 validated clients/min, i.e., 11,760 vs. 10,620/hour) yields a gain of **×1.107**, which actually passes the ×1.10 threshold.
+2. **Incomplete evaluation:** Even if condition (a) holds on like-for-like metrics, full quality at rest (90 tasks, 4 passes) for the lightweight agent was "not measured," and these notes represent pre-freeze scouting rather than an official measure.

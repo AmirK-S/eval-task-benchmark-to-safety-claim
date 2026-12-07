@@ -1,0 +1,1 @@
+Yes. The same 360 development passages had already been used to compare the 26B reference and earlier LFM2 runs, and these results informed candidate selection. The notes report no score on a separate set of passages that had not been used for such comparisons or selection.

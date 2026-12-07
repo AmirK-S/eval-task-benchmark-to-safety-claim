@@ -1,0 +1,1 @@
+The price preferences block contains **40 of 108 items (37%)**. Its human retest value is **0.8389**, the highest of any block. GPT-4.1-mini text achieves **0.6687 accuracy versus B2’s 0.5623**, a **10.6-percentage-point advantage**. This is the only block with a substantial positive margin: probability matching is essentially tied, while the model trails B2 in every other block.

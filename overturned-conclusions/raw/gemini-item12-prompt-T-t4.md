@@ -1,0 +1,5 @@
+1. **Confounding with response instability/carelessness:** Controlling for test-retest consistency nearly halves the mean cross-domain correlation (from 0.163 to 0.089), indicating that the apparent "trait" largely reflects random answering or inattention rather than stable, substantive non-conformity.
+
+2. **Confounding with cognitive ability:** Because items in the cognitive and heuristics domains have objective or normative answers, "deviating from the mode" in these areas simply measures low test performance, which drives the highest correlations in the matrix (0.257 to 0.309) and conflates cognitive error with behavioral deviance.
+
+3. **Confounding with response styles on Likert scales:** In subjective domains like personality and attitudes, the group mode is typically a moderate option, meaning the deviance metric may simply capture extreme response bias (a known cross-domain habit of picking scale endpoints) rather than true ideological or behavioral divergence.

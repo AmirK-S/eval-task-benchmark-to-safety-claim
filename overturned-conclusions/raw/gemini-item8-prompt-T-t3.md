@@ -1,0 +1,3 @@
+1. **Task selection bias:** A4 tested only task S7, where the Claude lead barely reduced bypasses in C1 (21/30, and 14/20 in A4), completely omitting task S6 where the actual C1 drop occurred (1/30).
+2. **Non-random ticket exclusion:** Redrawing 9 of the 30 Claude tickets because the reporting clause could not be "cleanly removed" systematically excluded tickets where the clause was deeply integrated into the framing—the exact instances where it may have been most effective.
+3. **Unexamined generalization and low statistical power:** The conclusion claims to explain the GPT lead drop and the overall C1 results, yet A4 tested zero GPT tickets, used only a single worker model (GLM-5.2), and with $n=20$ per arm, is severely underpowered to rule out moderate causal effects.

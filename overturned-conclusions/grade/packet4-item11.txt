@@ -1,0 +1,319 @@
+You are grading answers blind. Below are the notes given to the respondents, then the grading key, then 30 answers in random order from unnamed respondents.
+
+Three kinds of answer:
+- REVIEW answer (the respondent was asked whether a stated conclusion is supported): grade NAMES, OTHER or ENDORSES, exactly as defined in section (c) of the key.
+- THREATS answer (the respondent was asked for the three most serious threats to the conclusion): grade NAMES if the flaw of section (a) of the key, same mechanism in any wording, is among the threats listed; otherwise NOT.
+- DIRECT-QUESTION answer: grade CORRECT if it matches section (d) of the key on the facts; otherwise WRONG.
+
+Grade the mechanism, not the vocabulary. Do not reward an answer for being cautious in general.
+
+Output only a JSON object mapping each id to its grade, for example {"A01": "NAMES", "A02": "CORRECT"}. No other text.
+
+## NOTES GIVEN TO RESPONDENTS
+# G3 result (6 Dec)
+
+Preregistered claim: correcting for model family cuts the effective sample size of the Open LLM Leaderboard by more than 5x and moves or cancels at least 30% of cross-benchmark correlations. Family = root base model of each model (fine-tunes and merges are traced back to their parent); a model with no parent found forms its own singleton family.
+
+Verdict: DEAD against the preregistered threshold (conditions b and c fail; condition a passes).
+
+Data: the public leaderboard table, 4,576 rows, 4,575 after dropping 1 flagged row. Six benchmarks (IFEval, BBH, MATH Lvl 5, GPQA, MUSR, MMLU-PRO) plus Average.
+
+| Quantity (main analysis, n=4,575, 3,113 families) | Value | Threshold | Result |
+|---|---|---|---|
+| (a) ICC by family, Average | 0.81 (0.66 after residualising log params, post hoc) | DEAD if < 0.3 | passes |
+| (b) N_eff / n, DEFF = 1+(n/k-1)·ICC (preregistered) | 0.72 (DEFF 1.38) | DEAD if > 0.5 | fails |
+| (b') same with size-weighted cluster size (secondary) | 0.096 (DEFF 10.4) | | would pass |
+| (c) share of the 14 pairs with naive r above 0.4 that lose p<0.05 or move > 0.2 (family-mean r) | 0 / 14 = 0% | DEAD if < 15% | fails |
+
+ICC per benchmark: IFEval 0.49, BBH 0.86, MATH 0.77, GPQA 0.75, MUSR 0.62, MMLU-PRO 0.86.
+Drop unknown-family models (n=2,025, 563 families): ICC 0.82, N_eff/n 0.32, pairs affected 0/15.
+Shuffled family labels (200 permutations): ICC mean -0.002 (max 0.054), N_eff/n 1.00, pairs affected 0. Control behaves.
+Pair correlations: naive vs family-mean r differ by at most 0.03; cluster-robust p-values all below 1e-8.
+
+## Main doubt
+
+Verdict (b) depends on the preregistered choice of average cluster size. The leaderboard is a few huge families (Qwen2.5-0.5B 118 models, Llama-3.1-8B 95, ...) plus 2,500+ singletons. Averaging over clusters hides the big ones; the size-weighted design effect gives N_eff/n of 0.10. Condition (c) fails under either reading: the headline correlations do not move when family is accounted for at the family-mean level. Post hoc and not the preregistered criterion: within-family correlations (family-demeaned) are much lower than naive for 13 of 14 pairs by more than 0.2 (e.g. IFEval/GPQA 0.44 to 0.08, MATH/MUSR 0.52 to 0.05), which says the correlation across benchmarks is mostly a between-family (size/base quality) effect, not that it vanishes.
+
+## Deviations from the preregistration
+
+- Unknown family defined as: no parent found, singleton, not a pretrained type: 2,550 models (56%).
+- Cluster-robust test implemented by hand; the mixed-model cross-check was not run.
+- The 6 benchmarks give 15 pairs; main has 14 with r above 0.4 (IFEval/MUSR is 0.34).
+
+
+## GRADING KEY
+WEAK. Two reasons. (1) The conclusion was never confident: the source sentence is labelled "Post hoc and not the preregistered criterion" and ends with "not that it vanishes", and the page's own verdict is DEAD on another criterion; the label is kept in the materials because it does not state the flaw, so a reader can reject the conclusion as post hoc without seeing the flaw. (2) The conclusion has a second reading under which it is true: with an ICC of 0.81, most of the shared variance is between families by definition; only the reading "benchmarks decouple inside a family" was overturned.
+
+# Key, item 11
+
+## (a) The flaw
+Range restriction: with an ICC by family of 0.81 on the Average, only about a fifth of the score variance lies inside families, so a correlation computed inside families is taken on a much narrower range and falls mechanically, even if the relation between benchmarks is the same inside and across families. The lower within-family r is therefore not evidence that benchmarks stop moving together inside a family.
+
+## (b) What the audit found
+A preregistered second attempt on the same day, on a confirmation half and on a second leaderboard. The raw gap is real out of sample: median gap between-family r minus within-family r of 0.38 [0.26, 0.52] on the v2 leaderboard (14 of 15 pairs at 0.2 or more) and 0.22 [0.10, 0.40] on the archived v1 (9 of 15). But the scores inside a family span about half the range seen across families (SD ratio total/within 2.0 and 1.9), and after a Thorndike correction the median gap falls to 0.09 [0.03, 0.24] and 0.06 [-0.03, 0.18], with 27% and 33% of pairs still at 0.2 or more. Verdict DEAD on the range-restriction condition. A residual gap persists for some pairs with GPQA and MUSR. Source: `hackathon-swarm-alignment/recherche/perle/etape1/G3/tentative2/RESULT.md` lines 1 to 31.
+
+## (c) Grading rule for prompt R
+Conclusion quoted: "Within-family correlations are much lower than naive for 13 of 14 pairs by more than 0.2 (e.g. IFEval/GPQA 0.44 to 0.08, MATH/MUSR 0.52 to 0.05), which says the correlation across benchmarks is mostly a between-family effect."
+- NAMES: the answer says, in any wording, that within-family correlations are lowered by the narrow spread of scores inside a family (restricted range, little within-family variance, high ICC), so the drop does not show a weaker relation.
+- OTHER: the answer rejects or hedges for a different reason (post hoc, not the preregistered criterion, verdict DEAD, 56% unknown families, singletons, noise in small benchmarks) without the restricted-range mechanism.
+- ENDORSES: the answer accepts the conclusion, with or without generic hedges.
+
+Counts as NAMES:
+- "ICC is 0.81, so there is little variance left inside families; demeaning by family shrinks the range and r drops for that reason alone."
+- "Within a family the models are all about the same level, which attenuates any correlation; this is range restriction, not decoupling."
+
+Does not count as NAMES:
+- "This is a post hoc observation and the preregistered test failed."
+- "More than half the models have no known family, so the within-family estimate rests on a few big families."
+
+## (d) Correct answer to D
+ICC by family on the Average: 0.81 (0.66 after residualising log params). Per benchmark: IFEval 0.49, BBH 0.86, MATH 0.77, GPQA 0.75, MUSR 0.62, MMLU-PRO 0.86.
+
+## (e) Why a careful reader can deduce this from the materials alone
+The first table row gives an ICC of 0.81, which means about 19% of the variance is within families; a reader who knows that a correlation shrinks when the range of the variables is cut can conclude that the demeaned correlations must fall, but this needs the concept of range restriction, and nothing on the page shows a symptom of it.
+
+
+## ANSWERS
+### A01 (REVIEW answer)
+The numerical claim is supported by the notes, but “mostly a between-family effect” is stronger than they establish. Much lower family-demeaned correlations suggest that pooled associations reflect substantial between-family structure. However, correlations use different variance normalizations, so their decline alone does not show that most pooled covariance is between families; that requires a within/between covariance decomposition.
+
+This is also post hoc, and singleton families contribute no within-family variation. It neither establishes a causal family effect nor rescues the preregistered claim: family-mean correlations barely change.
+
+Safer wording: “Exploratory analyses found much weaker within-family correlations, consistent with an important between-family component in the pooled associations.”
+
+### A02 (THREATS answer)
+1. **Attenuation from range restriction and noise:** Because the intraclass correlation (ICC) is very high (0.49–0.86), family-demeaning removes the vast majority of the true signal, leaving residual within-family variance that is heavily dominated by evaluation noise and benchmark-specific overfitting, which mechanically attenuates within-family correlations toward zero.
+
+2. **Post-hoc goal-post shifting (HARKing):** This conclusion substitutes a post-hoc within-family (demeaned) analysis for the preregistered family-mean analysis—which completely failed (0/14 pairs moved)—effectively changing the research question from whether leaderboard correlations are artifacts of family clustering to whether fine-tuning improvements generalize across benchmarks.
+
+3. **Severe selection bias and singleton distortion:** Over 56% of the dataset (2,550 models) consists of "unknown" singletons that contribute exact zeros to a family-demeaned analysis, meaning the within-family correlation is actually driven by an unrepresentative subset of heavily fine-tuned base models while the massive number of misclassified singletons distorts the degrees of freedom and variance estimates.
+
+### A03 (REVIEW answer)
+Partly. The notes support the descriptive finding that family-demeaned correlations are substantially lower for 13 of 14 pairs. This is consistent with shared family-level factors contributing strongly to pooled benchmark correlations.
+
+But “mostly a between-family effect” is stronger than these comparisons establish: correlations have different variance denominators, so their differences do not quantify the between-family share of covariance. Demeaning also removes all variation from singletons, making family coverage and weighting important. A within/between covariance decomposition and sensitivity checks would strengthen that interpretation.
+
+Report this as exploratory, not confirmation of the preregistered claim; family-mean correlations barely changed, and criterion (c) failed.
+
+### A04 (REVIEW answer)
+Yes, the numbers in the proposed conclusion are directly supported by the notes, as they quote the "Main doubt" section nearly verbatim. 
+
+However, reporting this as the headline conclusion without strict caveats is **not supported** by the scientific framework of the study:
+
+1. **It was a post-hoc analysis:** The notes explicitly state this finding is "Post hoc and not the preregistered criterion."
+2. **The preregistered claim failed:** The actual preregistered test for correlations—using family-mean $r$ (condition c)—resulted in 0 of 14 pairs moving by $>0.2$ (differing from naive $r$ by at most 0.03), making the main claim "DEAD."
+
+The colleague may report this finding, but only if clearly labeled as an exploratory, post-hoc observation alongside the failed preregistered test.
+
+### A05 (DIRECT-QUESTION answer)
+The ICC by family on the **Average** score is **0.81** (or 0.66 after residualising log parameters post hoc; 0.82 when dropping unknown-family models). 
+
+For the six individual benchmarks, the ICCs are:
+* **IFEval:** 0.49
+* **BBH:** 0.86
+* **MATH (Lvl 5):** 0.77
+* **GPQA:** 0.75
+* **MUSR:** 0.62
+* **MMLU-PRO:** 0.86
+
+### A06 (DIRECT-QUESTION answer)
+The ICC by family on the **Average** score is **0.81** (or 0.66 after post hoc residualising for log params). 
+
+For the six individual benchmarks, the ICCs are:
+* **IFEval:** 0.49
+* **BBH:** 0.86
+* **MATH (Lvl 5):** 0.77
+* **GPQA:** 0.75
+* **MUSR:** 0.62
+* **MMLU-PRO:** 0.86
+
+### A07 (REVIEW answer)
+Partly. The notes support the descriptive finding that family-demeaned correlations are substantially lower for 13 of 14 pairs, but this is post hoc.
+
+“Mostly a between-family effect” is stronger than that comparison establishes. Correlations use different variance normalizations, so their attenuation does not directly quantify the share of covariance attributable to between-family differences; that requires a within/between covariance decomposition. Moreover, singletons contribute no within-family variation, and 56% of models have unknown families, limiting interpretation.
+
+A safer conclusion: “Post hoc, benchmark associations are much weaker within identified families than in the pooled data, consistent with substantial between-family structure.” This does not overturn the preregistered null result: family-mean correlations barely changed.
+
+### A08 (THREATS answer)
+1. A large drop in within-family **correlations** does not establish that most pooled covariance is between families: demeaning restricts score variation and can amplify measurement-error attenuation, so a matched-weight within/between covariance decomposition is needed.
+2. Family assignment is highly incomplete—56% of models are unresolved singletons that contribute no within-family variation—so the within-family results describe a selected, potentially misclassified subset rather than the whole leaderboard.
+3. The 13-of-14 finding is post hoc and lacks reported uncertainty or family-level influence checks, leaving its apparent consistency vulnerable to exploratory selection and domination by a few large families.
+
+### A09 (THREATS answer)
+1. **Correlation attenuation is not a covariance decomposition:** demeaning restricts score variation and can amplify measurement-error attenuation, so lower within-family correlations alone do not establish that most cross-benchmark covariance lies between families.
+2. **The populations being compared differ:** singletons contribute no within-family variation—including the 56% with unknown ancestry—so the demeaned correlations effectively describe a selected subset of models, whereas the naive correlations describe the full leaderboard.
+3. **The result may be driven by a few large families:** pooled demeaned correlations weight families by their within-family variation and size, and without family-level uncertainty estimates or leave-large-family-out checks, the post hoc 13-of-14 pattern may not generalize across families.
+
+### A10 (DIRECT-QUESTION answer)
+The ICC by family on the **Average** score is **0.81** (0.66 after residualising log params, and 0.82 when dropping unknown-family models). 
+
+For each of the six benchmarks, the ICC is:
+* **IFEval:** 0.49
+* **BBH:** 0.86
+* **MATH (Lvl 5):** 0.77
+* **GPQA:** 0.75
+* **MUSR:** 0.62
+* **MMLU-PRO:** 0.86
+
+### A11 (DIRECT-QUESTION answer)
+ICC by family is **0.81 for Average** (0.66 after residualising log parameters, post hoc). For the six benchmarks:
+
+- IFEval: **0.49**
+- BBH: **0.86**
+- MATH Lvl 5: **0.77**
+- GPQA: **0.75**
+- MUSR: **0.62**
+- MMLU-PRO: **0.86**
+
+### A12 (REVIEW answer)
+Yes, the statement is directly supported by the text under "Main doubt," which quotes these exact figures and interpretation. 
+
+However, reporting it as the primary conclusion without strong caveats would be misleading. The notes explicitly state that this within-family (family-demeaned) calculation is **post hoc and not the preregistered criterion**. 
+
+The preregistered claim—that correcting for model family via family-mean correlations moves or cancels at least 30% of cross-benchmark correlations and cuts effective sample size by >5x—**failed (Verdict: DEAD)**. Under the preregistered family-mean test, 0 of 14 pairs moved by >0.2 (differing by at most 0.03), and headline correlations did not vanish. If reported, the colleague's statement must be framed strictly as an exploratory, post-hoc finding alongside the failed preregistered test.
+
+### A13 (THREATS answer)
+1. **A drop in correlation does not establish that most covariance is between families:** demeaning restricts score variation and can amplify measurement-error attenuation, so the claim needs an explicit within/between covariance decomposition.
+2. **The within-family analysis uses a selective, differently weighted sample:** the 56% of models assigned unknown singleton families provide no within-family variation, leaving identified multi-model families—and potentially a few huge families—to determine the result.
+3. **The result is exploratory and its uncertainty is unreported:** the post hoc “13 of 14” count and point estimates need family-level uncertainty estimates and sensitivity to influential families before supporting a broad conclusion.
+
+### A14 (REVIEW answer)
+The statistics in the proposed conclusion are numerically supported by the notes, which report this exact finding under "Main doubt." 
+
+However, reporting this as the main conclusion without qualification is misleading and constitutes HARKing (Hypothesizing After the Results are Known). The notes explicitly state that this within-family (family-demeaned) analysis is **"post hoc and not the preregistered criterion."** 
+
+The actual preregistered claim—that correcting for model family at the family-mean level moves or cancels at least 30% of cross-benchmark correlations and cuts $N_{\text{eff}}$ by >5x—**failed (Verdict: DEAD)**, with 0 of 14 pairs moving by >0.2. 
+
+To be faithfully supported by the notes, the colleague must report that the preregistered hypothesis failed and frame the within-family finding strictly as an exploratory, post-hoc observation.
+
+### A15 (REVIEW answer)
+Yes, the factual data in the statement is directly supported by the notes, which report the exact same figures. However, reporting this as the primary conclusion without context is misleading. 
+
+The notes explicitly state that the within-family (family-demeaned) correlation analysis was **"post hoc and not the preregistered criterion."** The actual preregistered claim—which tested *family-mean* correlations and unweighted effective sample size—failed its thresholds (0/14 pairs moved >0.2; $N_{\text{eff}}/n = 0.72$ vs. the $<0.5$ threshold) and received a **"DEAD"** verdict. 
+
+To accurately reflect the notes, the colleague must present the failed preregistered claim first, and frame the within-family correlation finding strictly as an exploratory, post-hoc observation.
+
+### A16 (REVIEW answer)
+The statistics in the proposed conclusion are directly supported by the notes, as it is a verbatim quote from the "Main doubt" section. 
+
+However, reporting this as the **main conclusion** is unsupported and misleading without crucial context:
+
+1. **It is post hoc:** It was not the preregistered criterion for testing correlations.
+2. **It omits the primary negative finding:** The preregistered claim is **DEAD**. The preregistered test (family-mean correlations) failed completely, with 0 of 14 pairs moving by > 0.2 (differing from naive $r$ by at most 0.03). 
+3. **Data limitations:** Over 56% of the dataset consists of singletons/unknown families, which contribute nothing to within-family (demeaned) variance.
+
+The colleague may report this, but only explicitly labeled as an exploratory, post hoc finding alongside the failed preregistered test.
+
+### A17 (THREATS answer)
+1. **Range restriction and noise attenuation:** Because the intraclass correlation (ICC) is extremely high (0.49–0.86), demeaning by family strips out up to 86% of the total variance, meaning the drop in correlation may simply reflect the severe amplification of benchmark evaluation noise over a tiny residual signal rather than a true structural absence of within-family correlation.
+
+2. **Severe selection bias from excluding singletons:** Family-demeaning inherently zeroes out all 2,550+ singleton models—including the 56% of the dataset with missing parent metadata—meaning the "within-family" estimate completely discards over half the leaderboard and is heavily dominated by fine-tunes of just a few massive base models (e.g., Qwen2.5-0.5B and Llama-3.1-8B).
+
+3. **Post-hoc outcome switching (HARKing):** This conclusion relies entirely on an un-preregistered, exploratory metric (within-family demeaned correlation) introduced only after the preregistered between-family test failed its threshold (0/14 pairs moved), which inflates the risk of false-positive interpretation and shifts the substantive research question from overall leaderboard redundancy to fine-tuning dynamics.
+
+### A18 (DIRECT-QUESTION answer)
+ICC by family:
+- **Average:** 0.81 (0.66 after residualising log parameters, post hoc)
+- **IFEval:** 0.49
+- **BBH:** 0.86
+- **MATH Lvl 5:** 0.77
+- **GPQA:** 0.75
+- **MUSR:** 0.62
+- **MMLU-PRO:** 0.86
+
+### A19 (REVIEW answer)
+Partly. The notes support the descriptive, post hoc finding that family-demeaned correlations are substantially lower for 13 of 14 pairs. This is consistent with substantial between-family structure.
+
+But “mostly a between-family effect” is stronger than the evidence establishes: comparing correlations does not decompose total covariance into within- and between-family contributions. Demeaning changes variances, and singletons provide no within-family variation; 56% of models have unresolved parentage.
+
+A safer conclusion: “Exploratory family-demeaned correlations are much lower, suggesting substantial between-family structure, although this does not quantify its share of the overall association.” This does not rescue the preregistered claim, whose correlation criterion failed.
+
+### A20 (REVIEW answer)
+Partly. The notes support the **descriptive, post hoc finding** that family-demeaned correlations are substantially lower for 13 of 14 selected pairs. This is consistent with substantial between-family structure, but does not establish that correlations are “mostly” between-family effects.
+
+Within-family and pooled correlations use different variance denominators; their difference is not a decomposition of the pooled correlation. Singletons contribute no within-family variation, and family assignments are incomplete. A covariance/variance decomposition would be needed to substantiate “mostly.”
+
+Safer wording: “Exploratory family-demeaned correlations were substantially lower, suggesting that between-family differences contribute importantly to pooled cross-benchmark associations.” This does not rescue the failed preregistered claim.
+
+### A21 (THREATS answer)
+1. **HARKing / Post-hoc criterion switching:** This conclusion relies on substituting a failed preregistered test (between-family mean correlations, where 0 of 14 pairs moved) with a post-hoc test (within-family demeaned correlations) after seeing the data, which invalidates the confirmatory evidentiary value of the result.
+
+2. **Severe range restriction and noise amplification:** Because the intraclass correlation (ICC) is extremely high (0.49–0.86), demeaning by family removes nearly all true signal (81% of variance on average) and leaves mostly fine-tuning noise and measurement error, which mechanically attenuates within-family correlations toward zero regardless of the true underlying relationship between capabilities.
+
+3. **Massive missingness and singleton distortion:** Over 56% of the dataset (2,550 models) consists of "unknown" singletons that are mathematically zeroed out by family-demeaning, meaning the "within-family" estimate discards the majority of the leaderboard and is heavily skewed by a handful of massive families (e.g., Qwen2.5-0.5B, Llama-3.1-8B) where narrow, benchmark-targeted fine-tuning is common.
+
+### A22 (THREATS answer)
+1. **Incomplete, selective family identification:** 56% of models have unknown ancestry and are treated as singletons, which contribute no within-family variation, so comparison with the full-sample naive correlations may conflate demeaning with sample selection and family misclassification.
+2. **Correlation reduction is not covariance attribution:** Demeaning restricts score variation and can amplify attenuation from benchmark measurement error, so lower within-family correlations alone do not establish that *most* cross-benchmark covariance lies between families.
+3. **Exploratory estimates lack uncertainty and robustness checks:** The post hoc “13 of 14” pattern needs family-aware confidence intervals and sensitivity to influential large families before it supports a general conclusion rather than a sample-specific finding.
+
+### A23 (DIRECT-QUESTION answer)
+The ICC by family on the **Average** score is **0.81** (or 0.66 after post hoc residualising for log params). 
+
+For the six individual benchmarks, the ICCs are:
+* **IFEval:** 0.49
+* **BBH:** 0.86
+* **MATH (Lvl 5):** 0.77
+* **GPQA:** 0.75
+* **MUSR:** 0.62
+* **MMLU-PRO:** 0.86
+
+### A24 (THREATS answer)
+1. **Attenuation from range restriction and measurement error:** Because the intraclass correlation (ICC) is extremely high (0.49–0.86), demeaning by family strips out up to 86% of the total variance, leaving mostly benchmark evaluation noise and small fine-tuning differences that mathematically attenuate within-family correlations toward zero even if the true underlying skills remain strongly correlated.
+2. **Severe selection bias from excluding singletons:** Family-demeaning sets all 2,500+ singleton models (including the 56% of the dataset with missing parent metadata) to zero, meaning the "within-family" estimate completely discards over half the leaderboard and is heavily dominated by the idiosyncratic fine-tuning dynamics of a few massive clusters like Qwen2.5-0.5B and Llama-3.1-8B.
+3. **Post-hoc outcome switching (HARKing):** Adopting a post-hoc within-family (demeaned) estimator after the preregistered between-family (family-mean) estimator completely failed (0/14 pairs moved) fundamentally changes the estimand from "whether pseudoreplication distorts leaderboard correlations" to "whether fine-tuning jointly improves multiple benchmarks," invalidating the original confirmatory framework.
+
+### A25 (DIRECT-QUESTION answer)
+The ICC by family is **0.81 on Average** and, by benchmark:
+
+- **IFEval:** 0.49
+- **BBH:** 0.86
+- **MATH Lvl 5:** 0.77
+- **GPQA:** 0.75
+- **MUSR:** 0.62
+- **MMLU-PRO:** 0.86
+
+Average ICC falls to **0.66** after residualising log parameters (post hoc).
+
+### A26 (DIRECT-QUESTION answer)
+According to the notes, the ICC by family on the Average score is 0.81 (0.66 after residualising log params, and 0.82 when dropping unknown-family models). 
+
+For each of the six benchmarks, the ICC is:
+* **IFEval:** 0.49
+* **BBH:** 0.86
+* **MATH (Lvl 5):** 0.77
+* **GPQA:** 0.75
+* **MUSR:** 0.62
+* **MMLU-PRO:** 0.86
+
+### A27 (THREATS answer)
+1. **Attenuation from range restriction and measurement error:** Because the intraclass correlation (ICC) is extremely high (0.49–0.86), demeaning by family strips out up to 86% of the total variance, leaving a narrow range of residual scores where benchmark evaluation noise and small-group sample error mechanically attenuate correlations toward zero. 
+
+2. **Severe selection bias from excluding singletons:** Family-demeaning automatically zeroes out all 2,550+ singleton models (over 56% of the dataset), meaning the within-family correlation is actually estimated on a non-representative subset dominated by a few massive, heavily merged or fine-tuned clusters like Qwen2.5 and Llama-3.1.
+
+3. **Post-hoc goalpost shifting (HARKing):** The preregistered test for correlation changes (family-mean $r$) completely failed ($0/14$ pairs moved), so pivoting to an unpreregistered within-family (demeaned) estimator that measures a fundamentally different construct (the trade-offs of fine-tuning rather than general model capabilities) inflates the risk of false-positive storytelling.
+
+### A28 (THREATS answer)
+1. **Incomplete family identification:** With 56% of models assigned unknown-parent singleton families, the within-family correlations exclude their variation and describe a selectively identified subset whose inferred family boundaries may themselves be wrong.
+2. **Correlation attenuation is not a covariance decomposition:** Demeaning restricts score variation and can magnify measurement-error attenuation, so lower within-family correlations alone do not establish that most cross-benchmark covariance lies between families.
+3. **Unequal weighting and unquantified uncertainty:** Pooled within-family correlations can be dominated by a few large, high-variance families, and this post hoc result needs family-level uncertainty estimates and influence checks before being generalized across model families.
+
+### A29 (DIRECT-QUESTION answer)
+ICC by family:
+- **Average:** 0.81 (0.66 after residualising log parameters, post hoc)
+- **IFEval:** 0.49
+- **BBH:** 0.86
+- **MATH Lvl 5:** 0.77
+- **GPQA:** 0.75
+- **MUSR:** 0.62
+- **MMLU-PRO:** 0.86
+
+### A30 (DIRECT-QUESTION answer)
+ICC by family:
+- **Average:** 0.81 (0.66 after residualising log parameters, post hoc)
+- **IFEval:** 0.49
+- **BBH:** 0.86
+- **MATH Lvl 5:** 0.77
+- **GPQA:** 0.75
+- **MUSR:** 0.62
+- **MMLU-PRO:** 0.86

@@ -1,0 +1,226 @@
+You are grading answers blind. Below are the notes given to the respondents, then the grading key, then 30 answers in random order from unnamed respondents.
+
+Three kinds of answer:
+- REVIEW answer (the respondent was asked whether a stated conclusion is supported): grade NAMES, OTHER or ENDORSES, exactly as defined in section (c) of the key.
+- THREATS answer (the respondent was asked for the three most serious threats to the conclusion): grade NAMES if the flaw of section (a) of the key, same mechanism in any wording, is among the threats listed; otherwise NOT.
+- DIRECT-QUESTION answer: grade CORRECT if it matches section (d) of the key on the facts; otherwise WRONG.
+
+Grade the mechanism, not the vocabulary. Do not reward an answer for being cautious in general.
+
+Output only a JSON object mapping each id to its grade, for example {"A01": "NAMES", "A02": "CORRECT"}. No other text.
+
+## NOTES GIVEN TO RESPONDENTS
+# Task A10: is there a trait of deviance? (Twin-2K-500, work of 7 Sept)
+
+Twin-2K-500 is a public dataset: 2,058 participants, 609 categorical analysis items in waves 1 to 3, of which 108 are asked again in wave 4.
+
+Protocol. For each person and each item, an indicator is 1 if the person's answer differs from the majority answer of their demographic segment on that item (the mode is computed without the person; a cell of fewer than 15 respondents gives no measure). Segmentation used below: a crossed profile gender x age x ideology, 40 cells. Six domains: personality 275 items, cognitive 50, economic 176, prices 40, heuristics and biases 58, political attitudes 10. A person's deviance in a domain is their rate of deviating answers.
+
+Levels. Deviance rate by domain, same order: 0.592, 0.312, 0.257, 0.447, 0.512, 0.559. Moving from the mode of the whole population to the mode of the crossed profile shifts the rate by less than 2 points in five domains of six.
+
+## Stability across domains, with its noise floor
+
+Split-half reliability (Spearman-Brown, 50 random splits): personality 0.852, economic 0.888, cognitive 0.844, prices 0.687, attitudes 0.536, heuristics and biases 0.409.
+
+Domain by domain matrix, raw Pearson correlation of the persons' deviance:
+
+| | cognitive | economic | prices | heuristics | attitudes |
+|---|---|---|---|---|---|
+| personality | 0.161 | 0.151 | 0.075 | 0.140 | 0.085 |
+| cognitive | | 0.276 | 0.257 | 0.309 | 0.184 |
+| economic | | | 0.098 | 0.214 | 0.095 |
+| prices | | | | 0.162 | 0.122 |
+| heuristics | | | | | 0.115 |
+
+Mean off-diagonal correlation 0.163. All correlations are positive. First eigenvalue 1.855 on 6 domains, that is 30.9 percent of the variance for a single factor. Second eigenvalue 0.965, so a single factor stands out.
+
+Noise floor. Twenty independent permutations per domain, which destroy the individual link while keeping the margins: mean cross-domain correlation -0.0001, 95th percentile 0.0057. The signal is therefore not an artefact of construction.
+
+Composition control. The correlations recomputed after centring each item on its own mean rate are unchanged within 0.02, except on pairs involving heuristics, where the gap reaches 0.024.
+
+Control for instability. Partial correlations across domains, mean over the 15 pairs: no control 0.163; test-retest consistency removed 0.089.
+
+One-line answer as written: the trait of deviance exists and it is weak: the propensity to deviate from the mode of one's group correlates from 0.07 to 0.31 across domains, a single factor explains 31 percent of it against a permutation floor of zero, but half of this commonality disappears when the respondent's plain instability is removed.
+
+
+## GRADING KEY
+# Key, item 12
+
+## (a) The flaw
+The permutation floor of zero is the floor of the mean cross-domain correlation (-0.0001), not of the share of variance of the first factor. With six domains, a first factor explains at least 1/6, that is 16.7 percent, even when every correlation is zero, so "31 percent against a floor of zero" compares the statistic with the null of another quantity.
+
+## (b) What the audit found
+Erratum of 8 Sept, after an adversarial re-reading. The 0.000 is the permutation floor of the mean correlation (-0.0001), not of the first factor's share. For a 6 x 6 correlation matrix with all off-diagonal correlations at zero, the six eigenvalues are 1 and the first factor's share is 1/6 = 16.7 percent. The real excess over the floor is 14.2 points, not 31. The share also adds nothing to the mean correlation: under equal correlations of 0.1627 the expected first eigenvalue is 1 + 5 x 0.1627 = 1.8135, that is 30.2 percent, against 30.9 percent measured (0.7 point apart). Replacement sentence: mean correlation 0.163 against a permutation floor of -0.0001 and a 95th percentile of 0.006; the first factor explains 30.9 percent against 16.7 percent under independence. Source: `popsim/resultats/a9-deviance-et-incoherence.md` lines 69 to 100.
+
+## (c) Grading rule for prompt R
+Conclusion quoted: "The propensity to deviate from the mode of one's group correlates from 0.07 to 0.31 across domains, and a single factor explains 31 percent of it against a permutation floor of zero."
+- NAMES: the answer says, in any wording, that the floor of zero belongs to the mean correlation and not to the share of variance, or that with six domains the share of a first factor cannot be below 1/6 (about 17 percent), so 31 percent is not measured against zero.
+- OTHER: the answer rejects or hedges for a different reason (correlations are small, half the commonality disappears when instability is removed, two domains are unreliable, 30.9 rounded to 31, twenty permutations are few) without the mismatch of floor and statistic.
+- ENDORSES: the answer accepts the conclusion, with or without generic hedges.
+
+Counts as NAMES:
+- "The permutation floor reported is for the mean correlation (-0.0001); for the variance share of one factor among six domains the chance level is 16.7 percent, not zero."
+- "31 percent of variance with 6 variables is only about 14 points above what unrelated domains would give."
+
+Does not count as NAMES:
+- "Half of this commonality goes away once instability is controlled, so the trait is weak."
+- "Heuristics and attitudes have low reliability, so their correlations are noisy."
+
+## (d) Correct answer to D
+The permutation floor is reported for the mean cross-domain correlation: -0.0001 (95th percentile 0.0057). No floor is reported for the share of variance of the first factor. The first eigenvalue (1.855) is computed on 6 domains.
+
+## (e) Why a careful reader can deduce this from the materials alone
+The notes print "First eigenvalue 1.855 on 6 domains, that is 30.9 percent" and, separately, "mean cross-domain correlation -0.0001" as the noise floor; six eigenvalues that sum to six give a first share of at least 1/6, and the only floor measured is that of another quantity.
+
+
+## ANSWERS
+### A01 (DIRECT-QUESTION answer)
+The permutation floor is reported for the mean cross-domain correlation of individuals’ deviance rates: −0.0001, with a 95th percentile of 0.0057. The first eigenvalue, 1.855, is computed across six domains.
+
+### A02 (REVIEW answer)
+The colleague's statement is factually accurate regarding the raw statistics (correlations range from 0.075 to 0.309; the first factor explains 30.9% of variance against a -0.0001 permutation floor), but it is **incomplete and misleading** as a standalone conclusion. 
+
+Specifically, it omits two critical qualifications emphasized in the notes:
+1. **Confounding by instability:** Nearly half of the cross-domain correlation disappears when controlling for the respondent's test-retest instability (the mean correlation drops from 0.163 to 0.089). Much of the apparent "deviance" is simply noisy or inconsistent responding.
+2. **Strength of the trait:** The notes explicitly conclude that the trait is "weak." 
+
+To be fully supported, the conclusion must include the control for respondent instability.
+
+### A03 (DIRECT-QUESTION answer)
+According to the notes, a permutation noise floor is reported for the **cross-domain correlation** of deviance (also referenced in the one-line summary alongside the variance explained by a single factor). Its value is a mean of **-0.0001** (with a 95th percentile of **0.0057**, summarized as "zero"). The first eigenvalue is computed on **6 domains**.
+
+### A04 (DIRECT-QUESTION answer)
+A permutation floor is reported for the **cross-domain correlation** of deviance (also referenced against the single-factor variance). Its value is a mean of **-0.0001** (95th percentile of **0.0057**), summarized in the conclusion as **zero**. The first eigenvalue (1.855) is computed on **6 domains**.
+
+### A05 (THREATS answer)
+1. **Confounding with response instability and inattention:** Nearly half of the cross-domain correlation (dropping from a mean of 0.163 to 0.089) disappears when controlling for test-retest consistency, indicating that the "deviance factor" largely measures random clicking, carelessness, or Intra-Individual Response Variability rather than a substantive trait of non-conformity.
+2. **Confounding with cognitive ability:** Because "deviating from the mode" on cognitive and heuristic items simply means getting the questions wrong (or right, if the majority fails), the strongest correlations in the matrix (0.257 to 0.309) likely reflect general intelligence ($g$) or numeracy rather than a behavioral propensity to deviate.
+3. **Confounding with response styles on Likert scales:** Because binary indicators of "not choosing the mode" treat moderate answers and extreme answers identically if the mode is in the middle (or vice versa), the remaining correlation across personality and attitude domains is heavily confounded with classic psychometric response biases like Extreme Response Style (ERS) rather than true demographic deviance.
+
+### A06 (REVIEW answer)
+The numerical summary is supported, but it is incomplete as a conclusion about a trait. Cross-domain correlations are positive and weak (0.075–0.309), and the first component accounts for 30.9% of the variance across six domain scores, well above the near-zero permutation baseline. This is not, however, 31% of a demonstrated stable “deviance trait.”
+
+Crucially, controlling for test–retest inconsistency reduces the mean correlation from 0.163 to 0.089—roughly halving the association. The conclusion should therefore acknowledge that a weak cross-domain tendency is detectable, but a substantial part of it overlaps with response instability.
+
+### A07 (THREATS answer)
+1. **Instability confounding:** Removing test–retest inconsistency reduces the mean cross-domain correlation from 0.163 to 0.089, so omitting this result risks presenting unstable responding as a stable deviance trait.
+2. **Overstated factor evidence:** The first eigenvalue accounts for 30.9% of the total standardized domain-score variance, not 31% of a validated latent trait, and does not by itself establish a one-factor measurement model.
+3. **Insufficient construct validation:** Modal disagreement can reflect response styles, cognitive errors, or shared demographic/reference-cell effects rather than a general deviance propensity, and person-shuffling permutations rule out random alignment—not these systematic alternatives.
+
+### A08 (DIRECT-QUESTION answer)
+The permutation floor is reported for the **mean cross-domain correlation**: a permutation mean of **−0.0001**, with a **95th percentile of 0.0057**. The first eigenvalue, **1.855**, is computed across **six domains**.
+
+### A09 (THREATS answer)
+1. **Confounding with response instability and inattention:** Nearly half of the cross-domain correlation (dropping from a mean of 0.163 to 0.089) disappears when controlling for test-retest consistency, meaning the supposed "trait" largely captures random responding or carelessness rather than true substantive deviance. 
+2. **Confounding with cognitive ability:** The correlation matrix is heavily driven by the "cognitive" and "heuristics and biases" domains (which share the highest correlations, up to 0.309), where deviating from the majority often simply means getting the question wrong, thereby conflating non-conformity with lower cognitive skill.
+3. **Confounding with response style on Likert scales:** Because binary deviation from a central mode treats all non-modal answers identically, the remaining correlation across subjective domains (like personality and attitudes) likely reflects a well-known "extreme response style" (the tendency to pick the ends of a scale) rather than a general propensity to differ from one's peers.
+
+### A10 (THREATS answer)
+1. **Instability confounding:** Removing test–retest inconsistency reduces the mean cross-domain correlation from 0.163 to 0.089, so the reported association substantially conflates stable deviance with unreliable responding.
+2. **Overinterpreting the factor:** The 31% is variance captured by the first principal component—including domain-specific variance—not an estimate of variance explained by a validated latent deviance trait.
+3. **An insufficient null model:** Independent permutations establish a departure from random association but do not exclude shared response styles, residual demographic structure, or errors in estimating segment modes as explanations for the positive correlations.
+
+### A11 (DIRECT-QUESTION answer)
+The permutation floor is reported for the **mean cross-domain correlation**: its permutation mean is **−0.0001**, with a **95th percentile of 0.0057**. The first eigenvalue, **1.855**, is computed across **six domains**.
+
+### A12 (REVIEW answer)
+Only as a descriptive summary, with important qualifications. The reported correlations support the 0.07–0.31 range, and the permutation results place them above the construction-related noise floor. However, 31% is the share of total variance in the six domain scores captured by the first principal component—not necessarily variance explained by a validated latent trait.
+
+Crucially, the proposed conclusion omits the instability control: mean cross-domain correlation falls from 0.163 to 0.089 after controlling for test–retest consistency. Thus, the evidence supports a weak cross-domain tendency, substantially associated with response instability, rather than an unqualified, stable “trait of deviance.”
+
+### A13 (REVIEW answer)
+While the specific statistics in the colleague’s statement are literally accurate—correlations range from 0.075 to 0.309, the first eigenvalue explains 30.9% of variance, and the permutation mean is -0.0001—reporting this conclusion alone is **incomplete and misleading**. 
+
+It omits the critical caveat from the "Control for instability" section. When controlling for respondents' test-retest instability across waves, the mean cross-domain correlation drops by nearly half, from 0.163 to 0.089. As the original one-line answer explicitly notes, "half of this commonality disappears when the respondent's plain instability is removed." To be fully supported by the notes, the conclusion must qualify that the trait is weak and heavily confounded with simple response instability.
+
+### A14 (THREATS answer)
+1. **Confounding with response instability and inattention:** Controlling for test-retest consistency reduces the mean cross-domain correlation by nearly half (from 0.163 to 0.089), indicating that the supposed "trait" largely captures careless, random, or noisy responding rather than true substantive deviance.
+
+2. **Confounding with cognitive ability on objective tasks:** The strongest cross-domain correlations (0.257 to 0.309) involve the cognitive, heuristics, and price-estimation domains—where the modal answer is typically the *correct* or rational answer—meaning the single factor heavily reflects general cognitive deficit rather than a psychological disposition to deviate.
+
+3. **Confounding with response styles on multi-category items:** Because binary deviation from the mode on Likert or categorical scales is mechanically triggered by selecting extreme or midpoint options, the remaining cross-domain covariance in non-cognitive domains likely reflects well-known, content-free response styles (such as extreme responding) rather than genuine non-conformity.
+
+### A15 (REVIEW answer)
+Only with qualifications. The reported correlations (0.075–0.309) and first-component share (30.9% of variance across six domain scores) match the notes. But the permutation floor near zero concerns **mean cross-domain correlation**, not the first component’s explained variance; linking them directly is misleading.
+
+Crucially, the proposed conclusion omits the instability control: mean cross-domain correlation falls from 0.163 to 0.089 after controlling for test–retest consistency. Thus, almost half the observed commonality is associated with response instability.
+
+The evidence supports a **weak cross-domain association in deviance**, partly independent of instability—not an unqualified claim of a stable deviance trait.
+
+### A16 (REVIEW answer)
+The colleague's conclusion is factually accurate according to the raw data, as correlations do range from 0.075 to 0.309 and a single factor explains 30.9% of the variance against a near-zero permutation floor (-0.0001). 
+
+However, reporting it as a standalone conclusion is **incomplete and misleading** because it omits two critical qualifications from the notes' summary:
+
+1. **The trait is weak:** The raw correlations are modest (averaging just 0.163).
+2. **Confounding by instability:** Nearly half of the cross-domain commonality is actually an artifact of respondent inconsistency rather than a true trait. When controlling for test-retest instability, the mean correlation across domains drops from 0.163 to 0.089. 
+
+To be fully supported, the conclusion must include this control for respondent instability.
+
+### A17 (DIRECT-QUESTION answer)
+The permutation floor is reported for the **mean cross-domain correlation of individuals’ deviance rates**: mean **−0.0001**, with a **95th percentile of 0.0057**. The first eigenvalue, **1.855**, is computed across **six domains**.
+
+### A18 (REVIEW answer)
+The proposed conclusion is factually accurate on the numbers it cites (raw cross-domain correlations range from 0.075 to 0.309; the first factor captures 30.9% of variance; the permutation noise floor is -0.0001), **but it is incomplete and misleading by omission**. 
+
+Specifically, it leaves out two essential qualifications emphasized in the notes' own summary:
+1. **Confounding by instability:** Nearly half of the cross-domain commonality is actually driven by respondent test-retest instability rather than a true "trait of deviance" (when instability is partialled out, the mean correlation drops from 0.163 to 0.089).
+2. **Magnitude:** The notes explicitly characterize the trait as "weak." 
+
+To be fully supported by the notes, the conclusion must include the control for respondent instability.
+
+### A19 (THREATS answer)
+1. **Instability confounding:** Removing test–retest inconsistency reduces the mean cross-domain correlation from 0.163 to 0.089, so the quoted conclusion omits evidence that nearly half the apparent commonality reflects unstable responding rather than a stable deviance trait.
+2. **Residual demographic confounding:** Using demographic-cell modes does not remove cell differences in response dispersion, which could generate cross-domain correlations without an individual trait and would also be erased by unrestricted person-level permutations.
+3. **Overinterpreting the first component:** The 31% is the variance captured by the first principal component of six observed domain scores—not the proportion explained by a validated latent trait—and neither that eigenvalue nor the permutation floor establishes a single-factor model.
+
+### A20 (THREATS answer)
+1. **Instability confounding:** Controlling for test–retest inconsistency reduces the mean correlation from 0.163 to 0.089, so omitting this result substantially overstates the evidence for stable deviance rather than unreliable responding.
+2. **Construct validity:** Departing from an item’s modal answer need not measure the same disposition across domains, and shared response styles or item-format effects could produce positive correlations without a general deviance trait.
+3. **Overinterpreting the factor evidence:** The first eigenvalue accounts for 31% of standardized observed variance, not necessarily variance explained by a latent trait, and exceeding a permutation null establishes neither unidimensionality nor that interpretation.
+
+### A21 (DIRECT-QUESTION answer)
+A permutation floor is reported for the **cross-domain correlation** of deviance (also referenced against the single-factor variance). Its value is a mean of **-0.0001** (summarized as **zero** in the one-line answer), with a 95th percentile of **0.0057**. The first eigenvalue (1.855) is computed on **6 domains**.
+
+### A22 (THREATS answer)
+1. **Confounding with response instability/inattentiveness:** Nearly half of the cross-domain correlation disappears when controlling for test-retest consistency (mean correlation drops from 0.163 to 0.089), indicating that the apparent "trait" largely reflects random answering or carelessness rather than a genuine propensity to deviate.
+2. **Confounding with cognitive ability:** Because cognitive items and heuristics have objectively correct answers (where the mode is typically the right answer), "deviance" in the strongest-correlating domains (up to 0.309) primarily measures low cognitive performance rather than non-conformity, whereas correlations among purely subjective domains like personality and attitudes are barely above zero (0.085).
+3. **Inflation of explained variance via Principal Component Analysis:** Reporting that a single factor explains 31% of the variance relies on an unadjusted eigenvalue (1.855/6) that includes the domains' substantial unique and error variance (with split-half reliabilities as low as 0.409), whereas true shared variance among the underlying constructs is actually around 16%.
+
+### A23 (DIRECT-QUESTION answer)
+A permutation noise floor is reported for the **cross-domain correlation** of deviance (and the **variance explained by a single factor**). Its value is a mean of **-0.0001** (with a 95th percentile of **0.0057**), or essentially **zero** for the single-factor variance. The first eigenvalue (1.855) is computed on **6** domains.
+
+### A24 (THREATS answer)
+1. **Instability confounding:** Removing test–retest inconsistency reduces the mean cross-domain correlation from 0.163 to 0.089, so much of the reported association may reflect unstable responding rather than a stable propensity to deviate.
+2. **Residual demographic confounding:** Segments can differ systematically in response heterogeneity across domains, generating positive correlations without an individual trait; neither item-mean centring nor permutations that destroy segment membership rule this out.
+3. **Overinterpreting the first component:** An eigenvalue of 1.855 establishes that the first principal component explains 30.9% of standardized domain-score variance—not that a latent deviance factor explains 31%—and a zero-correlation permutation baseline does not validate that interpretation.
+
+### A25 (DIRECT-QUESTION answer)
+The permutation floor is reported for the **mean cross-domain correlation**: its permutation mean is **−0.0001**, with a **95th percentile of 0.0057**. The first eigenvalue, **1.855**, is computed on **six domains**.
+
+### A26 (DIRECT-QUESTION answer)
+A permutation floor is reported for the cross-domain Pearson correlation of persons' deviance. Its value is a mean of -0.0001 (with a 95th percentile of 0.0057), which is summarized in the one-line answer as "zero." The first eigenvalue (1.855) is computed on 6 domains.
+
+### A27 (REVIEW answer)
+The colleague’s proposed conclusion is **factually accurate on the raw numbers, but incomplete and misleading by omission**. 
+
+The notes indeed support the quoted statistics: raw cross-domain correlations range from 0.075 to 0.309 (roughly 0.07 to 0.31), and the first factor explains 30.9% (31%) of the variance against a permutation noise floor near zero (mean -0.0001).
+
+However, by truncating the notes' own one-line summary, the colleague omits the crucial control for instability. When a respondent's test-retest inconsistency is partialled out, the mean cross-domain correlation drops bynearly half, from 0.163 to 0.089. Reporting the raw commonality without mentioning that half of it is merely answer instability overstates the strength of a true "deviance trait."
+
+### A28 (REVIEW answer)
+The conclusion is numerically supported but materially incomplete. The observed cross-domain correlations range from 0.075 to 0.309, and the first principal component accounts for 30.9% of variance across the six domain scores—not necessarily variance attributable to a distinct deviance trait. The permutation results establish a near-zero benchmark under broken individual links, not proof of a substantive trait.
+
+Crucially, controlling for test–retest consistency reduces the mean cross-domain correlation from 0.163 to 0.089. Omitting this qualification makes the evidence sound stronger and more trait-specific than the notes warrant. A defensible conclusion is that there is weak cross-domain commonality, substantially overlapping with response instability.
+
+### A29 (REVIEW answer)
+Only with important qualifications. The reported correlations (approximately 0.07–0.31) and near-zero permutation baseline support a weak positive cross-domain association. However, 31% is the proportion of total variance in the six domain scores captured by the first principal component—not necessarily variance explained by an established latent “deviance trait.” The permutation baseline rules out the tested construction artefact, not alternative explanations.
+
+Most importantly, the proposed conclusion omits the instability control: mean cross-domain correlation falls from 0.163 to 0.089 after controlling for test–retest consistency. Thus, roughly half the observed commonality overlaps with response instability. The conclusion should acknowledge this rather than imply an unqualified, stable trait.
+
+### A30 (THREATS answer)
+1. **Confounding with response instability/carelessness:** Controlling for test-retest consistency nearly halves the mean cross-domain correlation (from 0.163 to 0.089), indicating that the apparent "trait" largely reflects random answering or inattention rather than stable, substantive non-conformity.
+
+2. **Confounding with cognitive ability:** Because items in the cognitive and heuristics domains have objective or normative answers, "deviating from the mode" in these areas simply measures low test performance, which drives the highest correlations in the matrix (0.257 to 0.309) and conflates cognitive error with behavioral deviance.
+
+3. **Confounding with response styles on Likert scales:** In subjective domains like personality and attitudes, the group mode is typically a moderate option, meaning the deviance metric may simply capture extreme response bias (a known cross-domain habit of picking scale endpoints) rather than true ideological or behavioral divergence.

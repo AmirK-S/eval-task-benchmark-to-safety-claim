@@ -1,0 +1,5 @@
+1. **Overfitting to the evaluation set:** The engine is being tested on the exact same 1,728 development and training messages used to iteratively write "cause by cause" fixes and specifically patch the 4 remaining false alarms from v4, which practically guarantees an artificially low error rate that will not generalize to the sealed test set.
+
+2. **Post-hoc reclassification of errors:** The "no false alarm" claim relies on a retroactive ruling that flipped 9 previously logged false alarms (T7) into "real faults," meaning the improvement is partly an artifact of moving the goalposts after seeing the engine's output rather than improving the engine itself.
+
+3. **Misrepresentation of doubtful cases and subset bounds:** Claiming the engine "raises no false alarm" treats all 7 unresolved "doubtful" interceptions as innocent by default, while quoting only the combined gate average (0.41%) hides the fact that the upper bounds on the less-tuned subsets approach or breach the 1% limit (0.95% on training and 1.06% on Mac).

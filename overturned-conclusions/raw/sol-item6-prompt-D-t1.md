@@ -1,0 +1,1 @@
+Yes. The 360 development passages had already been used to compare earlier LFM2 runs and the distilled 26B; this run also used them for the continuation gate and candidate decision. The notes report no score on a separate set of passages unused for adapter or training-setting comparison or selection.

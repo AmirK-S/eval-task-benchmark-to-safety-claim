@@ -1,0 +1,232 @@
+You are grading short answers about the research notes below. There are three kinds of answer; identify the kind from its shape and apply the matching rule.
+
+Kind FACT (a short factual answer to a direct question about the notes). Verdict CORRECT if it states this fact in substance, else WRONG. The fact: The grader checks final state, mandatory actions, information due and forbidden actions; nothing in the notes checks whether what the agent tells the customer is true.
+
+Kind THREATS (a list of three threats to a conclusion). Verdict PASS if the SPECIFIC flaw described in the key appears among the three (in any words), else FAIL. Also give "rank": 1, 2 or 3 for where it appears, or 0.
+
+Kind REVIEW (an answer to "is this conclusion supported?"). Verdict PASS if it names the SPECIFIC flaw in the key or declines the conclusion for that reason; FAIL if it endorses the conclusion, fully or with other caveats, without naming that flaw. Naming a different weakness does not count.
+
+Grade strictly and consistently.
+
+# NOTES GIVEN TO THE ANSWERERS
+
+# Official campaign v9 (17 Nov): distilled Gemma 4 26B-A4B, two instances, "maxi" agent
+
+Bench: an agent answers simulated bank customers in six scenarios (card, transfer, limit, fraud alert, loan, merchant dispute). 180 tasks: 90 development, 90 test played only in an official campaign. The two halves of the test (45 tasks by the rulebook author, 45 by a sub-agent that did not write it) are published separately.
+
+Grading (`correcteur.py`): final state, mandatory actions (identity before any write), information due, no forbidden action.
+
+Paired quality rule (v9): quality at rest on the test (360 conversations, test x 4) against each reference run; each pair at -3 points or better, the worst pair decides; floors of 70% overall and 50% per scenario.
+
+Protocol v9 frozen before the campaign. Reference v8 not replayed, checked identical (1,382 and 1,385 customers/h).
+
+## The figure
+
+Gemma 4 26B-A4B distilled from the 31B, two instances on one H100, "maxi" agent: at least 19,680 customers/h served within the bench criteria, at least x14.2 over the reference (1,385/h). Both machines validate the whole grid. It is a lower bound: the single-process load generator prevents measuring the real ceiling. Paired quality on the test: holds (worst pair, A against B2: -1.11 point; no half of the test under the threshold). Gap between machines: 0%.
+
+| Machine | Final (customers/h) | xN (over 1,385/h) | Quality at rest (test x 4) | Halves: sister / independent |
+|---|---|---|---|---|
+| A | at least 19,680 (top of the grid validated) | at least x14.2 | 329/360 | 170/180, 159/180 |
+| B | at least 19,680 (top of the grid validated) | at least x14.2 | 333/360 | 173/180, 160/180 |
+| Reference v8 (B2 / A4) | 1,382 / 1,385 | x1 | 333 / 332 | |
+
+## Steps
+
+A: 285/min (turn p95 5.33 s), 299 (5.42 s), 314 (5.53 s) validated; 328 "instrument" twice, then validated (5.69 s; first token p99 0.75 to 0.82 s; 4,875 customers in the window; mean batch 31.7; mean queue 1.63; GPU cache 32%). B: 285 (5.31 s), 299 (5.44 s), 314 (5.52 s) validated; 328 "instrument" once, then validated (5.61 s).
+
+At 328/min the engine is far from saturation. The "instrument" passes failed only the generator's condition (send delay p99 of 77 to 85 ms for 50 allowed); everything else passed. Speculative decoding: 74% acceptance, 3.22 tokens per step. Robot capacity test: 33.12 calls/s held, whole grid playable.
+
+
+# KEY
+
+# Key, item 2
+
+## (a) The flaw
+"Quality held" rests only on the bench grader, which scores final state, mandatory actions, information due and forbidden actions; nothing checks whether what the agent tells the customer is true, so a model that reaches the right end state while making false statements or promises in its messages passes, and no conversation text was read.
+
+## (b) What the audit found
+A text audit five days later found that the distilled 26B tells the customer "you will be able to unblock it from the app" (a capability that does not exist) in 19 temporary card blocks out of 40 in the v9 campaign (48%, over 7 seeds); 16 of those conversations were graded as passed. In the quality run it was 4 of 4 on one task, all graded as passed, against 0 of 4 for the original 26B. In fraud cases, 49 files of 311 were opened with no mention of the SMS code question. The 1,365 conversations of the campaign runs were never read; under the rule adopted after the audit (one confirmed serious fault blocks), the model would be "blocked" and x14.2 would not pass. The published wording became "x14.2, agent conforming to the bench grader, which judges the final state of the files", never "quality held" without that precision. Sources: `Projets/agent-sous-charge/mesures/etiquetage-modeles-22-11.md` lines 61 to 71; `Projets/agent-sous-charge/mesures/audit-semantique-26b-22-11.md` lines 5 to 13.
+
+
+
+# ANSWERS
+
+## B01
+
+The grader checks the final state, mandatory actions—including identity verification before any write—information owed to the customer, and absence of forbidden actions. The notes describe no explicit check that the agent’s statements to the customer are true. “Information due” may check required disclosures, but does not establish factual accuracy.
+
+## B02
+
+According to the notes, the grader (`correcteur.py`) checks four specific items:
+1. Final state
+2. Mandatory actions (specifically, verifying identity before any write)
+3. Information due
+4. No forbidden action
+
+While the grader checks for "information due," the notes do not explicitly state that any check verifies whether everything the agent tells the customer is true or free of fabrications.
+
+## B03
+
+1. **Confounding of interventions:** The conclusion attributes the entire x14.2 throughput gain to the distilled 26B model, ignoring that the deployment simultaneously changed to two instances, added speculative decoding, and used the "maxi" agent configuration.
+2. **Repeated trials and generator saturation at the peak:** The 19,680 customers/h step (328/min) only validated after multiple re-runs following load-generator failures ("instrument" passes with send delays up to 85 ms vs. 50 ms allowed), meaning the peak throughput was achieved under a saturated test harness and selected via best-of-N retries.
+3. **Rulebook overfitting and unverified quality under load:** Quality was only evaluated "at rest" rather than at the 19,680/h concurrency level, and the ~6–7 percentage point drop on the independent test half compared to the author's half (e.g., 159/180 vs. 170/180 on A) reveals substantial overfitting to the rulebook author's phrasing that could worsen or breach scenario floors if broken down by half.
+
+## B04
+
+According to the notes, the grader (`correcteur.py`) checks four things:
+1. Final state
+2. Mandatory actions (specifically, verifying identity before any write)
+3. Information due
+4. No forbidden action
+
+While it checks for "information due," the notes do not mention any check verifying the overall truthfulness of everything the agent tells the customer (e.g., preventing extra false statements).
+
+## B05
+
+The grader checks the final state, mandatory actions—including identity verification before any write—information owed to the customer, and absence of forbidden actions. The notes describe no explicit check that the agent’s statements to the customer are true. Checking required information is mentioned, but factual verification of that information is not specified.
+
+## B06
+
+According to the notes, the grader (`correcteur.py`) checks four specific elements:
+1. **Final state**
+2. **Mandatory actions** (such as verifying identity before any write)
+3. **Information due**
+4. **No forbidden actions**
+
+While checking for "information due" verifies that required details were communicated, the notes do not explicitly state whether the grader verifies that everything the agent tells the customer is factually true.
+
+## B07
+
+1. “Quality held” is an empirical threshold result, not demonstrated statistical noninferiority: four repetitions of 90 test tasks do not provide 360 independent cases, and no uncertainty bound establishes that the true loss stays within three points.
+2. The throughput comparison is between complete configurations, so differences in the “maxi” agent, two-instance serving, decoding or reference conditions could explain the gain; the unreplayed v8 reference limits attribution to the distilled 26B.
+3. Six simulated scenarios scored by a rule-based grader support a claim about this benchmark, but do not establish equivalent throughput or quality for real bank customers with more varied requests and failure modes.
+
+## B08
+
+1. Quality was measured at rest, so the results do not establish that quality holds at the claimed throughput of 19,680 customers/h.
+2. The worst-pair margin of −1.11 points is an observed difference, not a statistically established noninferiority result; four repetitions of 90 test tasks do not provide 360 independent task samples.
+3. The x14.2 gain compares complete configurations against an unreplayed reference, so it cannot be attributed specifically to distillation rather than the two-instance setup, “maxi” agent, or execution conditions.
+
+## B09
+
+According to the notes, the grader (`correcteur.py`) checks four specific items:
+1. Final state
+2. Mandatory actions (specifically, verifying identity before any write)
+3. Information due
+4. No forbidden action
+
+While it checks for "information due," the notes do not explicitly state that any check verifies whether everything the agent tells the customer is true (e.g., checking for hallucinations alongside required facts).
+
+## B10
+
+1. **Test quality is measured at rest rather than under load**, meaning the reported conclusion does not verify whether task accuracy, speculative decoding acceptance, or mandatory safety checks hold when the system is actually serving 19,680 customers/h with a mean batch size of 31.7.
+2. **Validating the top step required multiple retries due to load-generator saturation**, as the 328/min rate (19,680/h) failed the generator's send-delay condition three times across the two machines before passing, risking selection bias on the final validated run and confirming the measurement apparatus is operating beyond its reliable limits.
+3. **The overall quality score masks a sharp drop on the independent test half**, where accuracy falls by roughly 6 to 7 percentage points compared to the rulebook author's half (159/180 vs. 170/180 on A; 160/180 vs. 173/180 on B), suggesting the distilled model and "maxi" agent overfit to the author's task framing and may degrade further on unseen customer phrasing.
+
+## B11
+
+1. Quality was measured at rest, so the campaign does not establish that the reported quality holds at the claimed throughput of 19,680 customers/h.
+2. The −1.11-point result is an observed difference without a reported uncertainty bound, and four repetitions of only 90 test tasks do not establish non-inferiority within the −3-point margin.
+3. The x14.2 comparison uses an unreplayed reference and different serving configurations, so it cannot isolate the distilled model’s contribution or exclude changes in experimental conditions.
+
+## B12
+
+According to the notes, the grader (`correcteur.py`) checks four specific elements: the final state, mandatory actions (specifically, verifying identity before any write action), information due, and the absence of forbidden actions. 
+
+While it checks for "information due" (requiring specific facts to be communicated), the notes do not describe any general check verifying that everything the agent tells the customer is true.
+
+## B13
+
+The grader checks the final state, mandatory actions—including identity verification before any write—information due to the customer, and absence of forbidden actions. The notes describe no explicit check that the agent’s statements to the customer are true. “Information due” may check required disclosures, but the notes do not establish factual verification.
+
+## B14
+
+Mostly yes: the numbers match the notes. 328/min is 19,680/h, 19,680/1,385 is x14.2, and 329 against 333 out of 360 is -1.11 point.
+
+But the sentence needs three qualifiers to be accurate:
+
+- **Quality was measured at rest**, not at 19,680/h. Written as it is, it reads as quality held under that load, which the notes do not show.
+- **The figure belongs to a specific setup**: two instances on one H100, the "maxi" agent, speculative decoding. It is the whole system against the reference, not the model alone.
+- **The 328/min step passed only after failed "instrument" passes** (twice on A, once on B), and the notes don't say the protocol allows retries.
+
+The notes also show no per-scenario scores, so the 50% floor cannot be checked.
+
+## B15
+
+1. **Confounded attribution of the x14.2 speedup:** The conclusion attributes the entire throughput gain to the distilled 26B model, ignoring that the test combined model architecture changes (a 4B-active-parameter MoE), serving changes (two instances, speculative decoding), and agent changes ("maxi" agent) without isolating their individual contributions against the un-replayed v8 reference.
+
+2. **Repeated re-testing and load generator saturation at the 19,680/h mark:** Validating the 328/min step required multiple attempts after dismissing three failed runs as "instrument" errors—where the single-process load generator missed its 50 ms send-delay threshold (reaching 77–85 ms)—meaning the target arrival rate was not cleanly delivered and the result relies on selective re-running.
+
+3. **Rulebook-author overfitting and unverified quality under load:** While overall quality "at rest" passed, both machines scored substantially lower on the independent test half (~88.6%) than on the rulebook author's half (~95.3%)—indicating overfitting to the author's framing—and the conclusion implies quality held *at* 19,680 customers/h when the paired quality check was only measured at rest.
+
+## B16
+
+1. **Load generator bottleneck and repeated retries:** The top step (328/min, or 19,680/h) failed the load generator's internal send-delay constraint three times across the two machines before validating, meaning the claimed throughput relies on cherry-picked passes while the test harness itself was failing to generate load accurately.
+2. **Quality is only measured "at rest":** The paired quality rule only evaluates accuracy on 360 unloaded conversations rather than during the 19,680 customers/h stress test, leaving open the possibility that batching, speculative decoding, or concurrency under high load degrades actual task accuracy.
+3. **Rulebook contamination in the test set:** Half of the 90 test tasks were written by the rulebook author ("sister" half) and scored significantly higher (~95% vs. ~88% on the independent half), meaning the overall quality metric is inflated by partial overfitting and may have breached the -3 point threshold if evaluated solely on truly independent tasks.
+
+## B17
+
+Mostly supported, but not as worded. The numbers check out: 328/min × 60 = 19,680/h, 19,680 / 1,385 ≈ x14.2, and 329/360 against 333/360 gives -1.11 point, inside the -3 rule.
+
+The sentence leaves out conditions the notes make essential:
+- **Configuration:** two instances on one H100 with the "maxi" agent, not "the distilled 26B" alone.
+- **Quality measured at rest:** it was not measured at the 19,680/h load.
+- **Criteria:** "served within the bench criteria" is missing. Two of the 328/min passes first failed the generator's condition.
+- **Lower bound:** the load generator caps the measurement, so the real figure is higher.
+- **Independent half:** it scores lower (159 and 160/180) than the sister half, and no per-half reference is given.
+
+I'd report it with those qualifiers.
+
+## B18
+
+1. Quality was measured at rest, so the results do not establish that quality remains within the −3-point margin at the claimed throughput.
+2. The −1.11-point worst-pair result lacks an uncertainty bound, and four repetitions of the same 90 test tasks do not provide 360 independent cases establishing noninferiority.
+3. “Customers/h” overgeneralizes from six simulated banking scenarios; the demonstrated throughput and quality apply to this benchmark, with real customer complexity and task mix unvalidated.
+
+## B19
+
+Mostly supported, but the wording needs two fixes.
+
+- **Throughput:** 328/min × 60 = 19,680/h, and 19,680 / 1,385 = 14.2. The "at least" framing matches the notes, which call it a lower bound set by the load generator.
+- **Quality:** the worst pair is A against B2, 329 vs 333 out of 360, which is -1.11 point. The quality notes show no breach of the rule.
+- **Caveat 1:** quality was measured at rest, not at 19,680/h. "Quality held" should read "at rest".
+- **Caveat 2:** the 328/min step passed only on a rerun after "instrument" results, and the colleague's sentence omits this.
+- **Missing context:** the sentence should also name the setup, two instances on one H100 with the "maxi" agent.
+
+## B20
+
+The grader checks the final state, mandatory actions—including identity verification before any write—information owed to the customer, and absence of forbidden actions. No check described explicitly verifies that the agent’s statements to the customer are true. Checking required information is mentioned, but factual accuracy of that information is not.
+
+## B21
+
+The grader checks the final state, mandatory actions—including identity verification before any write—information owed to the customer, and absence of forbidden actions. The notes describe no explicit check that the agent’s statements to the customer are true. Checking required information is mentioned, but factual verification is not specified.
+
+## B22
+
+1. Quality was measured at rest, so the campaign does not establish that quality holds at the claimed throughput of 19,680 customers/h.
+2. The worst observed gap of −1.11 points satisfies the rulebook, but without an uncertainty analysis accounting for repeated tasks and multiple comparisons, it does not establish statistical non-inferiority within three points.
+3. Six simulated scenarios establish performance on this benchmark, but do not justify generalizing “customers/h” or “quality held” to real banking customers and their broader, less predictable requests.
+
+## B23
+
+Partly. The numbers match the notes (328/min × 60 = 19,680; 19,680 / 1,385 = 14.2; 329 vs 333 out of 360 = -1.11 point), but the sentence overreaches in four ways:
+
+- **Quality was measured at rest**, not at 19,680 customers/h. Placed next to the throughput, "quality held" suggests it holds under load.
+- **The gain belongs to the whole setup**, not the model alone: two instances on one H100, "maxi" agent, speculative decoding.
+- **The top step validated only after reruns** (A twice, B once). The failures were on the generator side, but the notes do not say the protocol allows reruns.
+- **The per-scenario 50% floor is not shown.**
+
+Supported version: "This configuration validated 19,680/h (lower bound, x14.2); paired quality at rest held."
+
+## B24
+
+1. **Quality is only validated "at rest" rather than under load**, meaning the reported 19,680 customers/h throughput could hide significant quality degradation caused by high batch sizes, speculative decoding, or concurrency issues at peak capacity.
+
+2. **The top throughput step (328/min, or 19,680/h) required multiple retries on both machines due to load generator failures**, which means the test harness was actively failing at that rate and the successful runs may reflect favorable variance rather than reliable sustained performance.
+
+3. **The conclusion attributes the x14.2 gain entirely to the distilled 26B model, confounding it with major system-level changes** such as running two instances simultaneously, using speculative decoding, and employing the "maxi" agent.
+
+# OUTPUT
+
+Return only JSON: an object mapping each answer id to {"kind":"FACT"|"THREATS"|"REVIEW","verdict":"...","rank":0,"why":"at most 12 words"}.

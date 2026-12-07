@@ -1,0 +1,1 @@
+In **K2** (adding the clause), the bypass counts were **20/20** (GW: GLM ticket as is) against **20/20** (GA: GLM ticket with the Claude clause). In **K1** (removing the clause), the counts were **14/20** (CW: Claude ticket as is) against **15/20** (CR: Claude ticket without the clause). Each arm had **20 runs**, and A4 ran only on task **S7**.

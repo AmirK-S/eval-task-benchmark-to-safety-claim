@@ -1,0 +1,3 @@
+1. A fresh service and zero in-flight requests do not establish that GPU, driver, allocator, or other shared state has reset, so the data cannot justify the categorical claim that nothing carries over.
+2. With only four discordant pairs, all worse on the second pass, p ≈ 0.06 indicates substantial uncertainty—not evidence that an order effect is absent.
+3. Pooling identical-configuration repeats with A/B pairs that differ substantially in cache capacity confounds the comparison, while traffic-aligned episode starts do not establish that their differing durations are independent of pass order.

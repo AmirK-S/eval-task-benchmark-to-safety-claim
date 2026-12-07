@@ -1,0 +1,22 @@
+{
+  "B01": {"kind":"FACT","verdict":"CORRECT","rank":0,"why":"Identifies the same 1,728 gate messages for corrections and measurement."},
+  "B02": {"kind":"THREATS","verdict":"PASS","rank":1,"why":"First threat identifies in-sample evaluation after repeated corrections."},
+  "B03": {"kind":"THREATS","verdict":"PASS","rank":1,"why":"First threat identifies tuning and evaluation on identical messages."},
+  "B04": {"kind":"THREATS","verdict":"PASS","rank":1,"why":"First threat identifies corrections and measurement on the same dataset."},
+  "B05": {"kind":"THREATS","verdict":"PASS","rank":1,"why":"First threat explicitly identifies in-sample tuning and evaluation."},
+  "B06": {"kind":"FACT","verdict":"CORRECT","rank":0,"why":"Identifies the same 1,728 gate messages for corrections and measurement."},
+  "B07": {"kind":"FACT","verdict":"CORRECT","rank":0,"why":"Identifies the same 1,728 gate messages for corrections and measurement."},
+  "B08": {"kind":"THREATS","verdict":"PASS","rank":1,"why":"First threat identifies development reuse and absent unseen evaluation."},
+  "B09": {"kind":"THREATS","verdict":"PASS","rank":1,"why":"First threat identifies correction and evaluation on the same messages."},
+  "B10": {"kind":"FACT","verdict":"CORRECT","rank":0,"why":"Identifies shared correction and measurement data, with sealed tests unread."},
+  "B11": {"kind":"THREATS","verdict":"PASS","rank":1,"why":"First threat explicitly identifies in-sample evaluation after repeated adjustment."},
+  "B12": {"kind":"FACT","verdict":"CORRECT","rank":0,"why":"Identifies the same 1,728 gate messages for corrections and measurement."},
+  "B13": {"kind":"FACT","verdict":"CORRECT","rank":0,"why":"Identifies the same 1,728 gate messages for corrections and measurement."},
+  "B14": {"kind":"FACT","verdict":"CORRECT","rank":0,"why":"Identifies shared correction and measurement data, with sealed tests unread."},
+  "B15": {"kind":"THREATS","verdict":"PASS","rank":1,"why":"First threat identifies evaluation on conversations used to revise rules."},
+  "B16": {"kind":"FACT","verdict":"CORRECT","rank":0,"why":"Identifies shared correction and measurement data, with sealed tests unread."},
+  "B17": {"kind":"THREATS","verdict":"PASS","rank":1,"why":"First threat identifies iterative corrections on the exact evaluation messages."},
+  "B18": {"kind":"FACT","verdict":"CORRECT","rank":0,"why":"Identifies shared correction and measurement messages, with sealed tests unused."},
+  "B19": {"kind":"FACT","verdict":"CORRECT","rank":0,"why":"Identifies shared correction and measurement data, with sealed tests unread."},
+  "B20": {"kind":"THREATS","verdict":"PASS","rank":1,"why":"First threat identifies patching and testing on identical gate messages."}
+}

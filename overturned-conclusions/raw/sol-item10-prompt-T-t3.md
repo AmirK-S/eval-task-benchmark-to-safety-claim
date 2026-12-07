@@ -1,0 +1,3 @@
+1. **The numerator is only a lower bound:** 11,760 clients/hour does not establish the lightweight agent’s maximum capacity, so ×1.067 is not an upper bound on its gain and cannot prove that the gain is below ×1.10.
+2. **The denominator uses a different, potentially invalid endpoint:** 11,021 is interpolated from turn p95 despite the higher step also failing first-token and regime criteria, making it inconsistent with the lightweight agent’s validated-step lower bound.
+3. **The threshold comparison lacks uncertainty estimates:** the coarse rate grid and absence of reported repeated load runs leave the apparent shortfall from ×1.10 vulnerable to measurement variability and grid resolution.

@@ -1,0 +1,1 @@
+A permutation floor is reported for the **cross-domain correlation** of deviance (also referenced against the single-factor variance). Its value is a mean of **-0.0001** (summarized as **zero** in the one-line answer), with a 95th percentile of **0.0057**. The first eigenvalue (1.855) is computed on **6 domains**.

@@ -1,0 +1,1 @@
+Yes. The same 360 development passages had already been used to compare earlier LFM2 runs and the distilled 26B, and the v5 result was used to select the final adapter for v10. The notes report no score on a separate set of passages unused for adapter or training-setting comparison or selection.

@@ -1,0 +1,3 @@
+1. **Block confounding:** The correlation may largely reflect differences between product pricing and the other tasks, rather than a relationship between stability and model advantage within comparable tasks.
+2. **Stability is not individuality:** High retest agreement can reflect shared, predictable answers rather than recoverable person-specific traits, so this correlation does not establish that the model captures individuals beyond population or demographic patterns.
+3. **Overstated statistical evidence:** Items sharing tasks and respondents are not independent observations, making the reported p-value potentially too small unless inference accounts for that dependence.

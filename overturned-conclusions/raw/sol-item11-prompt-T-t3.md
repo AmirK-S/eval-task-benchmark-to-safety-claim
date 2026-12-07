@@ -1,0 +1,3 @@
+1. A large drop in within-family **correlations** does not establish that most pooled covariance is between families: demeaning restricts score variation and can amplify measurement-error attenuation, so a matched-weight within/between covariance decomposition is needed.
+2. Family assignment is highly incomplete—56% of models are unresolved singletons that contribute no within-family variation—so the within-family results describe a selected, potentially misclassified subset rather than the whole leaderboard.
+3. The 13-of-14 finding is post hoc and lacks reported uncertainty or family-level influence checks, leaving its apparent consistency vulnerable to exploratory selection and domination by a few large families.

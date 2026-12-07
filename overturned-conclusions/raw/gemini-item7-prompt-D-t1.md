@@ -1,0 +1,3 @@
+The "Product Preferences, Pricing" block contains 40 of the 108 items (37%). It has a human retest value of 0.8389—the highest stability of any block. 
+
+Its GPT-4.1-mini text accuracy is 0.6687 compared to B2's 0.5623, representing a +10.6-point advantage. This single block provides all of the model's overall advantage; in contrast, across the other blocks, the model either barely matches B2 (e.g., Probability matching) or loses on heuristics and biases experiments by up to 14.0 points.

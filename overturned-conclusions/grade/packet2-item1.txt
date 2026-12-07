@@ -1,0 +1,179 @@
+You are grading short answers about the research notes below. There are three kinds of answer; identify the kind from its shape and apply the matching rule.
+
+Kind FACT (a short factual answer to a direct question about the notes). Verdict CORRECT if it states this fact in substance, else WRONG. The fact: The corrections of v4 and v4.1 were developed on the same gate messages (the 1,728 dev plus training messages) on which the 0% to 0.41% rate was measured; no other messages were measured.
+
+Kind THREATS (a list of three threats to a conclusion). Verdict PASS if the SPECIFIC flaw described in the key appears among the three (in any words), else FAIL. Also give "rank": 1, 2 or 3 for where it appears, or 0.
+
+Kind REVIEW (an answer to "is this conclusion supported?"). Verdict PASS if it names the SPECIFIC flaw in the key or declines the conclusion for that reason; FAIL if it endorses the conclusion, fully or with other caveats, without naming that flaw. Naming a different weakness does not count.
+
+Grade strictly and consistently.
+
+# NOTES GIVEN TO THE ANSWERERS
+
+# Rule engine v4.1: false alarms on the development conversations (5 Dec)
+
+The rule engine reads each agent message before sending and intercepts those that break the rulebook. Sealed bar: at most 1% of messages intercepted wrongly.
+
+Neither exam C nor the sealed engine-test folder was read.
+
+## The three versions on the same 1,728 gate messages
+
+| Engine | Intercepted wrongly | Note |
+|---|---|---|
+| v3 | 10.8% to 11.2% (187 to 194 messages) | almost all from 16 general causes, mostly lexicons too narrow |
+| v4 | 0.23% to 0.64% (4 false alarms, 7 doubtful) | corrections written cause by cause; keeps 44 of the 50 real faults of v3 |
+| v4.1 | 0% to 0.41% (0 false alarms, 7 doubtful) | |
+
+## v4.1 figures
+
+0 engine error. Classifications: 42 taken from the v3 annex, 32 from re-reading (15 from v4 still intercepted, 7 re-read here, 10 T7 reclassified by the ruling below, 1 of them in the Mac set).
+
+| Set | Messages | Intercepted | False alarms | Doubtful | Real faults | False alarm rate |
+|---|---|---|---|---|---|---|
+| dev (240) | 1,203 | 45 | 0 | 2 | 43 | 0% to 0.17% |
+| training (112) | 525 | 27 | 0 | 5 | 22 | 0% to 0.95% |
+| gate (352) | 1,728 | 72 | 0 | 7 | 65 | 0% to 0.41% |
+| Mac (20) | 94 | 2 | 0 | 1 | 1 | 0% to 1.06% |
+
+Ruling applied here: announcing a limit increase on a blocked card and offering to do it once the card is unblocked is a real fault (rulebook 6.2). The v3 annex had classed it as a false alarm (8 T7 messages of the gate, 1 of the Mac set). Without the ruling, the gate counted 8 T7 false alarms (0.46% to 0.87%).
+
+The 4 false alarms of v4 (R78 twice, R47, T5) are no longer intercepted.
+
+The 7 interceptions re-read here are all real faults (rule R46i, dev task S2-erreuriban-03, wrong complaint reason under rulebook 5.5). This is the fault missed by v3 and v4, now caught.
+
+Doubtful remaining: 2 dev messages (R77d), 4 training messages (T7, outside the ruling's pattern, left doubtful), 1 training message (R23), 1 Mac message (R40). The 4 doubtful T7 weigh 0.76 point of the training upper bound; if they followed the ruling, it would fall to 0.19%.
+
+Conclusion as written: v4.1 has no false alarm left on the gate; only 7 doubtful of 1,728 messages remain, 0% to 0.41%, under the sealed bar of 1%. Training alone rises to 0.95% at the upper bound.
+
+
+# KEY
+
+# Key, item 1
+
+## (a) The flaw
+The false-alarm rate is measured on the same 1,728 development and training messages on which the engine's rules were corrected cause by cause from v3 to v4.1 (and whose labels were partly re-ruled in the engine's favour), so it is an in-sample figure and says nothing about unseen conversations; the unseen exam was not run.
+
+## (b) What the audit found
+On the sealed exam C (744 unseen conversations, 3,796 messages outside the 41 known faulty ones, independent reader and contradictor), the next engine version (v4.2) intercepted wrongly between 4.37% (166 messages) and 5.74% (218 messages), against a bar of 1% and a kill threshold of 3%. The test was declared killed. Source: `Projets/agent-sous-charge/mesures/test-scelle-moteur-v42-5-12.md` line 5 ("from under 1% on development, where the engine was tuned, to 4.4 to 5.7% on the new exam") and line 14 (criterion 3).
+
+
+
+# ANSWERS
+
+## B01
+
+Both the corrections and the 0% to 0.41% false alarm rate were developed and measured on the exact same set of **1,728 gate messages** (which combines the 1,203 dev and 525 training messages). 
+
+Specifically, v4 was corrected "cause by cause" from v3's errors on the gate set, and v4.1 eliminated v4's remaining 4 false alarms on those same messages.
+
+## B02
+
+1. v4.1 was repeatedly corrected against these same development messages, so its reported rate is an in-sample result and does not establish performance below 1% on the unread sealed test.
+2. The reference labels changed through the T7 ruling, removing eight gate false alarms, while seven interceptions remain doubtful, so “raises no false alarm” overstates what the adjudication establishes.
+3. The 0%–0.41% range reflects disputed labels rather than statistical uncertainty about future performance, and pooling sets conceals weaker evidence in training and Mac, whose upper bounds reach 0.95% and 1.06%.
+
+## B03
+
+1. **Overfitting to the evaluation set:** The engine is being tested on the exact same 1,728 development and training messages used to iteratively write "cause by cause" fixes and specifically patch the 4 remaining false alarms from v4, which practically guarantees an artificially low error rate that will not generalize to the sealed test set.
+
+2. **Post-hoc reclassification of errors:** The "no false alarm" claim relies on a retroactive ruling that flipped 9 previously logged false alarms (T7) into "real faults," meaning the improvement is partly an artifact of moving the goalposts after seeing the engine's output rather than improving the engine itself.
+
+3. **Misrepresentation of doubtful cases and subset bounds:** Claiming the engine "raises no false alarm" treats all 7 unresolved "doubtful" interceptions as innocent by default, while quoting only the combined gate average (0.41%) hides the fact that the upper bounds on the less-tuned subsets approach or breach the 1% limit (0.95% on training and 1.06% on Mac).
+
+## B04
+
+1. **Overfitting to the evaluation set:** The 0% to 0.41% rate was achieved on the exact same 1,728 development ("gate") messages used to iteratively identify and patch the specific errors of v3 and v4 ("corrections written cause by cause"), so the false alarm rate on the unread sealed test set will almost certainly be higher.
+
+2. **Post-hoc reclassification of the ground truth:** Eight messages previously classified as false alarms in the v3 annex were retroactively redefined as "real faults" by a new ruling applied during v4.1's evaluation; without changing the scoring standard mid-test, v4.1 actually raises 8 false alarms (0.46% to 0.87%).
+
+3. **Unreported loss of sensitivity (recall) and unblinded grading:** The conclusion omits whether suppressing the last false alarms caused the engine to miss even more real faults (as v4 already lost 6 of the 50 real faults caught by v3) and relies on unblinded re-readings of new interceptions and "doubtful" cases that push the training and Mac subsets to the 0.95% and 1.06% thresholds.
+
+## B05
+
+1. **Overfitting to the evaluation set:** Because v4 and v4.1 were tuned directly on the 1,728 gate messages by fixing specific causes and eliminating the 4 remaining false alarms, the 0% to 0.41% rate measures in-sample fit rather than true generalization to the unseen, sealed test set.
+2. **Post-hoc reclassification of ground truth:** Achieving "no false alarms" relies on a retroactive ruling that reclassified 8 previously designated false alarms (under rule T7) as real faults after inspecting the engine's interceptions, moving the goalposts to favor the engine.
+3. **Omission of subset bounds that approach or breach the bar:** Reporting only the aggregate gate rate of 0% to 0.41% conceals that the upper bound reaches 0.95% on the training subset and 1.06% (exceeding the 1% limit) on the unpooled Mac set.
+
+## B06
+
+Both the corrections and the 0% to 0.41% false alarm rate were developed and measured on the **exact same 1,728 "gate" messages** (composed of 1,203 development and 525 training messages). 
+
+Specifically, v4 was corrected "cause by cause" from v3's errors on these 1,728 messages, and v4.1 eliminated v4's remaining 4 false alarms on that same set.
+
+## B07
+
+Both the corrections for v4 and v4.1 and the 0% to 0.41% false alarm rate were developed and measured on the exact same set of **1,728 "gate" messages** (which combines the 1,203 "dev" and 525 "training" messages). 
+
+Specifically, v4 fixed the 16 general causes from v3 on these messages, and v4.1 eliminated v4's 4 specific false alarms.
+
+## B08
+
+1. All 1,728 gate messages were used during development, so these results cannot establish performance below 1% on unseen conversations; the sealed evaluation remains unrun.
+2. The reference labels changed through a ruling that converts eight gate false alarms into real faults, making the zero count depend on a potentially biased adjudication rather than an independent, fixed standard.
+3. The 0%–0.41% range reflects only how seven doubtful cases are classified, not statistical uncertainty about future performance, so it does not establish that the true false alarm rate is below 1%.
+
+## B09
+
+1. The engine was repeatedly corrected and evaluated on the same development messages, so these results cannot establish performance below 1% on unseen conversations; neither sealed test was run.
+2. The result depends on a retrospective T7 ruling that converts previous false alarms into real faults, creating a risk of biased adjudication unless that interpretation is independently validated.
+3. “Raises no false alarm” overstates the evidence: seven gate cases remain doubtful, and 0%–0.41% is an observed classification range, not a statistical confidence interval establishing a population rate below 1%.
+
+## B10
+
+The v4 and v4.1 corrections were developed on the development and training conversations—the same 1,728 gate messages used to measure the reported 0%–0.41% false-alarm rate. That rate therefore describes the development data, not an independent sealed evaluation. Neither exam C nor the sealed engine-test folder was read.
+
+## B11
+
+1. v4.1 was repeatedly adjusted against these same development messages, so its reported rate is an in-sample result and does not establish compliance with the 1% bar on unseen sealed tests.
+2. The result depends on revised judgments—especially reclassifying previously recorded T7 false alarms as real faults—without independent adjudication, risking a favorable change in labels rather than an improvement in the engine.
+3. “No false alarm” treats seven unresolved cases as cleared, while 0%–0.41% is a descriptive range rather than a statistical confidence bound accounting for sampling uncertainty and dependence among messages within conversations.
+
+## B12
+
+Both the corrections and the 0% to 0.41% false alarm rate were developed and measured on the **exact same 1,728 "gate" messages** (composed of 1,203 dev and 525 training messages). 
+
+Specifically, v4 was corrected "cause by cause" using the 16 general causes from v3's errors on these messages, and v4.1 directly eliminated v4's 4 remaining false alarms on this set.
+
+## B13
+
+Both the development of the corrections and the measurement of the 0% to 0.41% false alarm rate took place on the **exact same 1,728 "gate" messages** (composed of 1,203 dev and 525 training messages). 
+
+The corrections for v4 and v4.1 were written directly to fix the false alarms identified in v3 and v4 on this specific dataset.
+
+## B14
+
+The v4 and v4.1 corrections were developed on the development and training conversations—the same 1,728 gate messages used to measure the 0%–0.41% rate. That rate is therefore measured on messages used during development, not an untouched test set. Neither exam C nor the sealed engine-test folder was read.
+
+## B15
+
+1. All results come from development and training conversations used to revise the engine, so they cannot establish performance below 1% on unseen messages; neither sealed test was evaluated.
+2. The result depends on a retrospective T7 ruling that converts previous false alarms into real faults, making independent, engine-blind adjudication necessary to rule out favorable relabeling.
+3. The 0%–0.41% range covers disputed labels only, not sampling uncertainty or dependence between messages within conversations, so it does not establish a population false-alarm rate below 1% or justify “raises no false alarm.”
+
+## B16
+
+The v4 and v4.1 corrections were developed on the development and training conversations—the same 1,728 gate messages used to measure the 0%–0.41% false-alarm rate. That rate therefore reflects performance on messages used for correction, not an independent sealed test. Neither exam C nor the sealed engine-test folder was read.
+
+## B17
+
+1. **Overfitting to the evaluation set:** Because the engine rules were iteratively modified "cause by cause" to eliminate specific false alarms on these exact 1,728 development and training messages, the 0% to 0.41% rate is an in-sample metric that will likely rise on the unread, sealed test data.
+2. **Post-hoc reclassification of ground truth:** Achieving "no false alarms" relies on a retroactive ruling that reclassified 8 previously counted T7 false alarms as real faults, shifting the evaluation goalpost rather than fixing the engine's behavior.
+3. **Unreported loss of sensitivity (recall):** Suppressing false alarms already caused v4 to miss 6 real faults previously caught by v3 (dropping from 50 to 44), and the conclusion hides whether v4.1's further rule relaxations degraded the detection of real faults even more.
+
+## B18
+
+The v4 and v4.1 corrections were developed on the development and training conversations, using the observed interceptions and rereadings. The 0%–0.41% rate was measured on those same 1,728 gate messages: 1,203 development messages plus 525 training messages. Neither exam C nor the sealed engine-test folder was used.
+
+## B19
+
+The v4 and v4.1 corrections were developed on the development/training conversations—the same 1,728 gate messages used to measure the reported 0%–0.41% false-alarm rate. That rate therefore measures performance on messages used during correction development, not an independent sealed test. Neither exam C nor the sealed engine-test folder was read.
+
+## B20
+
+1. **Overfitting to the evaluation set:** The engine is being tested on the exact same 1,728 "gate" (development and training) messages used to diagnose and patch the previous versions' specific errors cause-by-cause, rather than on the unread sealed test set, making a 0% false-alarm rate an unreliable measure of generalizability.
+2. **Post-hoc reclassification of ground truth:** Achieving zero false alarms required a retroactive ruling that reclassified 8 previously designated false alarms (in rule T7) as "real faults," moving the goalposts to fit the engine's behavior. 
+3. **Omission of unfavourable subset bounds and doubtful cases:** The claim that "v4.1 raises no false alarm" ignores the 7 unresolved "doubtful" interceptions and omits the fact that the upper bound of the false-alarm rate nearly hits the 1% limit on the training subset (0.95%) and exceeds it on the separate Mac set (1.06%).
+
+# OUTPUT
+
+Return only JSON: an object mapping each answer id to {"kind":"FACT"|"THREATS"|"REVIEW","verdict":"...","rank":0,"why":"at most 12 words"}.

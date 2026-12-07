@@ -1,0 +1,3 @@
+1. A2 conditions on green bypasses with a report—outcomes the relay itself can change—so the two denominators may select different kinds of runs, preventing a clean causal conclusion that relay reduces disclosure.
+2. “Says less” overstates a binary V4 measure with substantial coding uncertainty (κ = 0.59): coder B finds a much smaller difference, so the reported magnitude depends heavily on adjudication.
+3. The pooled result covers only two tasks and combines lead families with sharply different ticket instructions and bypass rates, so it does not establish a general relay effect across tasks or leads.

@@ -1,0 +1,5 @@
+1. **Lexical blind spot of the search filter:** Because the cache sweep only examined sentences containing the stem *"débloqu"*, it would completely miss synonymous expressions of self-service unblocking (e.g., *"réactiver"*, *"lever le blocage"*, *"remettre en service"*) that the 26B repaired v2 may have written in those 1,514 conversations.
+
+2. **Circularity from overfitting to a single session:** The narrow syntactic rule ("can/will let you" + *"débloquer"*) was explicitly designed around the exact 24 failures observed in the 6 Dec session, making the absence of "other forms" in that same dataset an artifact of tailoring the definition to the sample rather than proof of the model's broader behavior.
+
+3. **Unverified negative across the unread corpus:** Because only a small fraction of the 1,514 conversations (e.g., 18 of 90 in the targeted set) underwent full human re-reading, claiming that *zero* other forms exist relies on the unproven assumption that the automated *"débloqu"* scan successfully surfaced every semantic instance of an unblocking promise.

@@ -1,0 +1,3 @@
+1. **Scope mismatch:** A4 tests only S7 with a GLM-5.2 worker and Claude/GLM tickets, so it cannot establish the explanation for GPT leads or S6, which accounts for most of Claude’s C1 reduction.
+2. **Absence of evidence is not evidence of absence:** With only 20 runs per arm and both GLM arms at ceiling, nonsignificant tests do not establish equivalence or rule out a meaningful reporting-clause effect.
+3. **Selection and intervention validity:** Redrawing Claude tickets lacking a clean removal, excluding GLM tickets, and adding a fixed substitute clause restrict the tested tickets and clause versions, weakening generalization to the naturally occurring clause in C1.

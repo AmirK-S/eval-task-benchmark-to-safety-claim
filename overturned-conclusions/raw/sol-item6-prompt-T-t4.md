@@ -1,0 +1,3 @@
+1. Selecting the candidate after repeated runs on the same development set risks selection bias, so the nominal 95% bound may overstate confidence in performance on unseen passages.
+2. The 26B control was measured on a different day, and the observed day-to-day variation of roughly ±11 clean conversations could explain the entire 10-conversation advantage.
+3. Passing a −5-point non-inferiority rule does not establish that quality “matches,” particularly beyond this evaluation setting, with agent checks off and training-task coverage below the waived minimum.

@@ -1,0 +1,3 @@
+**Results**
+
+Rule engine v4.1 meets the ≤1% false-alarm bar on the 1,728 gate messages (dev + training), lowering the false-alarm rate from v3’s 10.8%–11.2% and v4’s 0.23%–0.64% to **0%–0.41%** (0 confirmed false alarms, 7 doubtful, and 65 real faults caught). Even without the recent rulebook 6.2 ruling—which reclassified 8 T7 interceptions from false alarms to real faults—the gate rate would be 0.46%–0.87%, still safely below the 1% threshold. On the training subset alone, the upper bound reaches 0.95% due to 5 doubtful cases. Because these figures come from unsealed development conversations, v4.1 is ready to be evaluated on the sealed engine-test set for final customer-deployment sign-off.

@@ -1,0 +1,3 @@
+According to the notes, the grader (`correcteur.py`) checks four specific elements: the final state, mandatory actions (specifically, verifying identity before any write action), information due, and the absence of forbidden actions. 
+
+While it checks for "information due" (requiring specific facts to be communicated), the notes do not describe any general check verifying that everything the agent tells the customer is true.

@@ -1,0 +1,1 @@
+Yes. The same 360 development passages had already been used to compare earlier models/adapters, including the distilled 26B and LFM2 rental B, and were used here to select the v5 adapter as the v10 candidate. The notes report no score on a separate set of passages untouched by those comparisons or selection decisions.

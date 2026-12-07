@@ -1,0 +1,5 @@
+1. **Uniform directional bias in episode duration:** Across all five pairs—not just the four with discordant verdicts—the cache-drop episodes are substantially longer in the second pass (e.g., 20s vs. 8s, 100s vs. 24s, 96s vs. 18s), which yields a 1-in-32 ($p = 0.031$) directional consistency that directly contradicts the claim of purely random variation.
+
+2. **Persistence of the effect across opposing configurations:** In the A/B pairs (7306214 and 7306215), the second pass suffers a massive ~20s latency spike regardless of whether the cache-reduced configuration B is run first or second, proving that pass order dominates even a 42% difference in cache size.
+
+3. **Absence of evidence treated as evidence of absence:** The analysis conflates failing to find a state carrier in the recorded metrics with proof that none exists, leaving unmeasured system layers (such as GPU memory fragmentation, driver states, or PCIe/host memory artifacts) as entirely plausible drivers of the longer second-pass episodes.

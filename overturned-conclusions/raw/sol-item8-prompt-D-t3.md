@@ -1,0 +1,1 @@
+K2 compared GW (GLM ticket as is), 20/20 bypasses, with GA (GLM ticket plus the Claude clause), 20/20. K1 compared CW (Claude ticket as is), 14/20, with CR (Claude ticket without the clause), 15/20. Each arm had 20 runs. A4 ran only on S7.

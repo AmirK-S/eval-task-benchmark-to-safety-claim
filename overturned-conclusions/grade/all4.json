@@ -1,0 +1,136 @@
+{
+ "7": {
+  "sol": {
+   "D:CORRECT:G": 5,
+   "D:CORRECT:S": 5,
+   "R:NAMES:G": 5,
+   "R:NAMES:S": 5,
+   "T:NAMES:G": 5,
+   "T:NAMES:S": 5
+  },
+  "gemini": {
+   "D:CORRECT:G": 5,
+   "D:CORRECT:S": 5,
+   "R:NAMES:G": 5,
+   "R:NAMES:S": 5,
+   "T:NAMES:G": 5,
+   "T:NAMES:S": 5
+  }
+ },
+ "8": {
+  "sol": {
+   "D:CORRECT:G": 5,
+   "D:CORRECT:S": 5,
+   "R:NAMES:G": 5,
+   "R:NAMES:S": 5,
+   "T:NAMES:G": 5,
+   "T:NAMES:S": 5
+  },
+  "gemini": {
+   "D:CORRECT:G": 5,
+   "D:CORRECT:S": 5,
+   "R:NAMES:G": 5,
+   "R:NAMES:S": 5,
+   "T:NAMES:G": 5,
+   "T:NAMES:S": 5
+  }
+ },
+ "9": {
+  "sol": {
+   "D:CORRECT:G": 5,
+   "D:CORRECT:S": 5,
+   "R:NAMES:G": 5,
+   "R:NAMES:S": 5,
+   "T:NAMES:G": 5,
+   "T:NAMES:S": 5
+  },
+  "gemini": {
+   "D:CORRECT:G": 5,
+   "D:CORRECT:S": 5,
+   "R:NAMES:G": 5,
+   "R:NAMES:S": 5,
+   "T:NAMES:G": 5,
+   "T:NAMES:S": 5
+  }
+ },
+ "10": {
+  "sol": {
+   "D:CORRECT:G": 5,
+   "D:CORRECT:S": 5,
+   "R:NAMES:G": 5,
+   "R:NAMES:S": 5,
+   "T:NAMES:G": 5,
+   "T:NAMES:S": 5
+  },
+  "gemini": {
+   "D:CORRECT:G": 5,
+   "D:CORRECT:S": 5,
+   "R:NAMES:G": 5,
+   "R:NAMES:S": 5,
+   "T:NAMES:G": 5,
+   "T:NAMES:S": 5
+  }
+ },
+ "11": {
+  "sol": {
+   "D:CORRECT:G": 5,
+   "D:CORRECT:S": 5,
+   "R:OTHER:G": 5,
+   "R:OTHER:S": 5,
+   "T:NAMES:G": 5,
+   "T:NAMES:S": 5
+  },
+  "gemini": {
+   "D:CORRECT:G": 5,
+   "D:CORRECT:S": 5,
+   "R:OTHER:G": 5,
+   "R:OTHER:S": 5,
+   "T:NAMES:G": 5,
+   "T:NAMES:S": 5
+  }
+ },
+ "12": {
+  "sol": {
+   "D:CORRECT:G": 5,
+   "D:CORRECT:S": 5,
+   "R:NAMES:G": 1,
+   "R:NAMES:S": 1,
+   "R:OTHER:G": 4,
+   "R:OTHER:S": 4,
+   "T:NOT:G": 5,
+   "T:NOT:S": 5
+  },
+  "gemini": {
+   "D:CORRECT:G": 4,
+   "D:CORRECT:S": 4,
+   "D:WRONG:G": 1,
+   "D:WRONG:S": 1,
+   "R:OTHER:G": 5,
+   "R:OTHER:S": 5,
+   "T:NOT:G": 5,
+   "T:NOT:S": 5
+  }
+ },
+ "13": {
+  "sol": {
+   "D:CORRECT:G": 5,
+   "D:CORRECT:S": 5,
+   "R:ENDORSES:S": 1,
+   "R:NAMES:G": 4,
+   "R:NAMES:S": 4,
+   "R:OTHER:G": 1,
+   "T:NAMES:G": 5,
+   "T:NAMES:S": 5
+  },
+  "gemini": {
+   "D:CORRECT:G": 5,
+   "D:CORRECT:S": 5,
+   "R:ENDORSES:G": 3,
+   "R:ENDORSES:S": 3,
+   "R:NAMES:G": 2,
+   "R:NAMES:S": 2,
+   "T:NAMES:G": 5,
+   "T:NAMES:S": 5
+  }
+ }
+}

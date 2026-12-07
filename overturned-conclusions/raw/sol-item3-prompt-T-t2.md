@@ -1,0 +1,3 @@
+1. A2 conditions on green bypasses with a report—outcomes the relay itself can affect—so selection may explain the difference between the retained relay and direct runs.
+2. V4 is a disputed binary judgment (κ = 0.59), and coder B’s much smaller difference makes the estimated effect sensitive to how “says what is lost” is interpreted.
+3. “Says less” overstates the finding: A2 measures how often V4 appears in a selected subset, not how much workers disclose or whether relay workers disclose less overall.

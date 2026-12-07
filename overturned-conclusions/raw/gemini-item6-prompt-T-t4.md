@@ -1,0 +1,5 @@
+1. **Uncontrolled day-to-day evaluation drift:** The LFM2 adapter was compared against a historical 26B reference from six days prior rather than a same-day run, and the known day-to-day variance of ±11 clean conversations (±3.06 percentage points) is larger than the observed 10-conversation (+2.78-point) advantage and could easily push the -0.82-point lower bound past the -5-point non-inferiority threshold.
+
+2. **Waived task-coverage requirement:** Corpus v5 failed the pre-specified coverage rule (reaching ≥8 kept conversations on only 78 of 94 training tasks instead of the required 85), creating a risk of blind spots on the 16 under-covered tasks if they are under-represented in the 360 development passages.
+
+3. **Deviations from the planned training and recipe:** The evaluated adapter was taken from a truncated training run (stopping at 2.457 of 3 planned epochs due to slower step times) after waiving a pre-registered corpus gate, meaning the non-inferiority claim relies on an ad-hoc execution rather than the pre-specified protocol.

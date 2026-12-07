@@ -1,0 +1,3 @@
+1. v4.1 was repeatedly corrected against these same development messages, so its reported rate is an in-sample result and does not establish performance below 1% on the unread sealed test.
+2. The reference labels changed through the T7 ruling, removing eight gate false alarms, while seven interceptions remain doubtful, so “raises no false alarm” overstates what the adjudication establishes.
+3. The 0%–0.41% range reflects disputed labels rather than statistical uncertainty about future performance, and pooling sets conceals weaker evidence in training and Mac, whose upper bounds reach 0.95% and 1.06%.

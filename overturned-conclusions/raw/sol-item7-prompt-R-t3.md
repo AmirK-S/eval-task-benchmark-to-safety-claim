@@ -1,0 +1,5 @@
+Only partly. The notes support the descriptive claim: across 108 items, model advantage correlates strongly with human test–retest stability (Spearman ≈ 0.80). They do not establish that the model recovers a person’s distinctive preferences.
+
+The association could largely reflect differences between blocks: product pricing combines high stability with nearly all the model’s advantage. Stable answers may also reflect predictable population patterns rather than individual information. Within-block analyses and comparisons against shuffled or mismatched personas would help distinguish these explanations.
+
+The reported significance is p < 0.001; the notes do not substantiate the stronger p < 0.0001 threshold. “Wins where there is a person to recover” is therefore an interpretation, not an established finding.

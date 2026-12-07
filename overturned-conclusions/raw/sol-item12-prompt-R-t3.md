@@ -1,0 +1,3 @@
+Only as a descriptive summary, with important qualifications. The reported correlations support the 0.07–0.31 range, and the permutation results place them above the construction-related noise floor. However, 31% is the share of total variance in the six domain scores captured by the first principal component—not necessarily variance explained by a validated latent trait.
+
+Crucially, the proposed conclusion omits the instability control: mean cross-domain correlation falls from 0.163 to 0.089 after controlling for test–retest consistency. Thus, the evidence supports a weak cross-domain tendency, substantially associated with response instability, rather than an unqualified, stable “trait of deviance.”

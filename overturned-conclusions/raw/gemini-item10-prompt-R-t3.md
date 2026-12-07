@@ -1,0 +1,5 @@
+While the text in Section 4 verbatim states this ratio, the underlying data in Section 1 shows the comparison is flawed, so the conclusion is not properly supported:
+
+1. **Inconsistent methods (apples-to-oranges):** The 11,760/h limit for the lightweight agent is a **lower bound** (196/min × 60), because its 218/min step was rejected on first token and card, without turn p95 (8.43 s) exceeding 10 s. Conversely, the 11,021/h limit for `MTP + option` uses **interpolation** of turn p95 between 177/min and 197/min. 
+2. **Equal-method comparison:** Comparing both on their highest validated steps (lower bounds) yields 196/min vs. 177/min (11,760/h vs. 10,620/h)—a gain of **×1.107**, which exceeds the ×1.10 threshold.
+3. **Missing quality data:** Full quality at rest for the lightweight agent was not measured.

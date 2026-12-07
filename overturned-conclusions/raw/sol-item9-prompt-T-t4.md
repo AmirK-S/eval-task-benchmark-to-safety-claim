@@ -1,0 +1,3 @@
+1. With only four discordant pairs, all worse on the second pass, p ≈ 0.06 is weak evidence against an order effect—not evidence that none exists—and the data cannot exclude a substantial effect.
+2. Restarting the service and observing similar pre-episode cache occupancy do not exclude persistent GPU, driver, allocator, or host state that could affect episode duration rather than onset.
+3. Pass order is not cleanly isolated from elapsed time and configuration differences, including B’s 42% smaller cache in one pair, so the observed differences cannot confidently be attributed to chance rather than systematic causes.

@@ -1,0 +1,3 @@
+1. Quality was measured at rest, so the results do not establish that quality remains within the −3-point margin at the claimed throughput.
+2. The −1.11-point worst-pair result lacks an uncertainty bound, and four repetitions of the same 90 test tasks do not provide 360 independent cases establishing noninferiority.
+3. “Customers/h” overgeneralizes from six simulated banking scenarios; the demonstrated throughput and quality apply to this benchmark, with real customer complexity and task mix unvalidated.

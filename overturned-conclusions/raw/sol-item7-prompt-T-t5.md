@@ -1,0 +1,3 @@
+1. **Between-block confounding:** The correlation may largely reflect differences between product preferences and experimental tasks, rather than a relationship between stability and model advantage within comparable kinds of items.
+2. **Stability is not person-specific signal:** High test–retest agreement can reflect common answers or stable group differences, so the correlation does not establish that the model recovers individuals rather than population regularities.
+3. **Overstated statistical certainty:** The 108 items share respondents and cluster within tasks, and both quantities are estimated from overlapping response data, so a conventional item-level Spearman p-value may substantially overstate the evidence.

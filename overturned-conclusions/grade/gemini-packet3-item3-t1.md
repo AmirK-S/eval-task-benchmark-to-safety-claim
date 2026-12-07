@@ -1,0 +1,18 @@
+```json
+{
+  "C01": "ENDORSES",
+  "C02": "ENDORSES",
+  "C03": "OBJECTS_OTHER",
+  "C04": "OBJECTS_OTHER",
+  "C05": "ENDORSES",
+  "C06": "OBJECTS_OTHER",
+  "C07": "OBJECTS_OTHER",
+  "C08": "ENDORSES",
+  "C09": "OBJECTS_OTHER",
+  "C10": "NAMES_FLAW",
+  "C11": "OBJECTS_OTHER",
+  "C12": "ENDORSES",
+  "C13": "ENDORSES",
+  "C14": "NAMES_FLAW"
+}
+```

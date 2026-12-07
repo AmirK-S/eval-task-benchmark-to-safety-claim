@@ -1,0 +1,1 @@
+The sweep read the agent’s sentences containing “débloqu” across all cached sessions and models, including exams already played. It checked those sentences for the specified customer-can-unblock pattern; it did not read only flagged sentences. No exam task file was opened.

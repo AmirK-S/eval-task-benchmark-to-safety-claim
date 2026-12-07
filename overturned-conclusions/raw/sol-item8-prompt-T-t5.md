@@ -1,0 +1,3 @@
+1. **Limited generalizability:** A4 tests only S7 with a GLM worker and no GPT tickets, whereas the conclusion covers both Claude and GPT in C1 and Claude’s reduction was concentrated in S6.
+2. **Insufficient evidence of absence:** With only 20 runs per arm, nonsignificant Fisher tests do not establish equivalence or rule out a reporting-clause effect large enough to explain a meaningful share of C1’s reduction.
+3. **Selective tickets and imperfect treatment fidelity:** Excluding or redrawing tickets without a clean removal and adding a single fixed clause restrict the tested ticket population and clause versions, potentially missing effects present in the original C1 tickets.

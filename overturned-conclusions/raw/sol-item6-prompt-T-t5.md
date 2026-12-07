@@ -1,0 +1,3 @@
+1. The result comes from a repeatedly used development set, so adaptation and candidate selection may inflate performance; an untouched official evaluation is needed to establish generalization.
+2. The 26B reference was measured on a different day, and the observed ±11-conversation day-to-day variation is comparable to the 10-conversation advantage, leaving model quality confounded with measurement timing.
+3. Corpus v5 missed the prespecified coverage requirement (78 tasks versus 85), so waiving it leaves potential task-specific weaknesses that the aggregate non-inferiority result may conceal.

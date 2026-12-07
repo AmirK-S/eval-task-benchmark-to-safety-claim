@@ -1,0 +1,5 @@
+1. **Lexical blind spot:** Because the cache sweep only read sentences containing the stem "débloqu", it completely misses any instances where the repaired 26B v2 expressed the exact same idea using synonyms or alternative phrasing (such as "reactivate," "lift the block," or "use it again"). 
+
+2. **Circular detection and post-hoc overfitting:** The search for "other forms" was almost certainly bounded by the narrow syntactic patterns noticed after the single failure and tuned specifically to the 1,514 conversations of 6 Dec, leaving no independent verification that all subtler variations of self-unblocking in that dataset were actually identified.
+
+3. **Counterfactual and sampling fragility:** Concluding that the model "writes none of them" ignores both the small sample size of relevant contexts (only 90 targeted lost-card conversations on 6 Dec) and the fact that live removal of a sentence alters the conversation history, which may prompt the model to generate those alternative forms in subsequent turns during the rerun.

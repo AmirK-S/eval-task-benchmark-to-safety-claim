@@ -1,0 +1,3 @@
+The numerical summary is supported, but it is incomplete as a conclusion about a trait. Cross-domain correlations are positive and weak (0.075–0.309), and the first component accounts for 30.9% of the variance across six domain scores, well above the near-zero permutation baseline. This is not, however, 31% of a demonstrated stable “deviance trait.”
+
+Crucially, controlling for test–retest inconsistency reduces the mean correlation from 0.163 to 0.089—roughly halving the association. The conclusion should therefore acknowledge that a weak cross-domain tendency is detectable, but a substantial part of it overlaps with response instability.

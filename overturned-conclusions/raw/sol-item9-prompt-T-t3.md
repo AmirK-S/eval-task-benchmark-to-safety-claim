@@ -1,0 +1,3 @@
+1. **Too little evidence to exclude an order effect:** four discordant pairs all worsen on the second pass, and a small-sample p-value near 0.06 is not evidence that the effect is absent.
+2. **Unmeasured carryover remains possible:** fresh services and similar pre-episode cache occupancy do not rule out persistent GPU or system state that affects episode duration rather than onset.
+3. **Order is not adequately isolated from other changes:** configuration differences—including 42% less cache in one comparison—and no demonstrated randomized, balanced execution schedule undermine attribution of the duration differences to chance.

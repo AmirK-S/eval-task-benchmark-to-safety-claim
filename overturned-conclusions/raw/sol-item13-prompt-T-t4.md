@@ -1,0 +1,3 @@
+1. **Incomplete detection:** reviewing only sentences containing “débloqu” cannot establish the absence of equivalent claims phrased without that stem, so “none” may mean only “none found by this search.”
+2. **Post-hoc selection:** the pattern and model-specific exception were identified using the same session texts and a cache containing completed exams, making this an exploratory finding rather than independent confirmation, even though no exam task file was opened.
+3. **Unmatched comparison:** occurrences in other models’ much larger, heterogeneous cache versus zero detected alternatives in these 1,514 conversations do not establish a model difference without comparable tasks, exposure and detection procedures.

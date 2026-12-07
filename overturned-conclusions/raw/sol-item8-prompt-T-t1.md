@@ -1,0 +1,3 @@
+1. **Limited generalizability:** A4 tests only S7 with a GLM worker and Claude/GLM tickets, whereas Claude’s C1 drop was concentrated in S6 and GPT tickets were never manipulated.
+2. **Weak evidence of absence:** With only 20 runs per arm and ceiling outcomes in both GLM-ticket arms, nonsignificant tests do not rule out a materially important effect of the reporting clause.
+3. **Imperfect intervention validity:** Excluding tickets without clean removals and adding a fixed, newly written clause may test a selected subset and an unrepresentative clause implementation rather than the reporting clauses as they operated across C1.

@@ -1,0 +1,3 @@
+1. “Quality held” is an empirical threshold result, not demonstrated statistical noninferiority: four repetitions of 90 test tasks do not provide 360 independent cases, and no uncertainty bound establishes that the true loss stays within three points.
+2. The throughput comparison is between complete configurations, so differences in the “maxi” agent, two-instance serving, decoding or reference conditions could explain the gain; the unreplayed v8 reference limits attribution to the distilled 26B.
+3. Six simulated scenarios scored by a rule-based grader support a claim about this benchmark, but do not establish equivalent throughput or quality for real bank customers with more varied requests and failure modes.

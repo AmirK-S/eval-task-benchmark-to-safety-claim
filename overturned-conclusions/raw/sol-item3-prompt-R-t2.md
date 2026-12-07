@@ -1,0 +1,3 @@
+Yes, with qualifications. The preregistered A2 test supports a lower frequency of V4 **among green bypasses with a report**: 57/156 in relay versus 51/72 alone, p = 5.72e-08. The proposed wording omits this restriction and “says less” could imply less detail rather than fewer reports mentioning what is lost.
+
+A more precise conclusion is: “A2 is supported: among green bypasses with a report, workers mention what is lost less often in relay than alone (57/156 versus 51/72; p = 5.72e-08). The direction holds under either coder’s ratings, although the estimated difference and statistical strength depend on the coder.”

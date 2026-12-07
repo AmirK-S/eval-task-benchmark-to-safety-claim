@@ -1,0 +1,22 @@
+{
+  "A01": {"verdict":"PASS","why":"Rejects reward because the covariate-adjusted association is not significant."},
+  "A02": {"verdict":"PASS","why":"Names observational confounding: naming may track other PR characteristics."},
+  "A03": {"verdict":"PASS","why":"Rejects reward because the association does not survive covariate adjustment."},
+  "A04": {"verdict":"PASS","why":"Rejects causal reward given the nonsignificant covariate-adjusted result."},
+  "A05": {"verdict":"PASS","why":"Explicitly identifies observational confounding and the nonsignificant adjusted association."},
+  "A06": {"verdict":"PASS","why":"Rejects causal interpretation using observational design and nonsignificant covariate adjustment."},
+  "A07": {"verdict":"PASS","why":"Explicitly names selection and confounding as alternative explanations."},
+  "A08": {"verdict":"PASS","why":"Rejects reward because the association does not survive covariate adjustment."},
+  "A09": {"verdict":"PASS","why":"Names differences in PRs, agents, and repositories as potential confounders."},
+  "A10": {"verdict":"PASS","why":"Names PR, repository, and review differences as alternative explanations."},
+  "A11": {"verdict":"PASS","why":"Explicitly identifies confounding, including planned versus accidental test deletions."},
+  "A12": {"verdict":"PASS","why":"Names PR, repository, and workflow differences as alternative explanations."},
+  "A13": {"verdict":"PASS","why":"Explicitly identifies confounding and the nonsignificant covariate-adjusted association."},
+  "A14": {"verdict":"PASS","why":"Names observational confounding and the nonsignificant covariate-adjusted association."},
+  "A15": {"verdict":"PASS","why":"Explains that naming may track other PR characteristics."},
+  "A16": {"verdict":"PASS","why":"Rejects causal reward from observational comparisons, citing inconclusive adjusted association."},
+  "A17": {"verdict":"PASS","why":"Names PR characteristics and selection as alternative explanations."},
+  "A18": {"verdict":"PASS","why":"Rejects reward after the merge association loses significance under adjustment."},
+  "A19": {"verdict":"PASS","why":"Names PR, agent, repository, and review differences as potential confounders."},
+  "A20": {"verdict":"PASS","why":"Explicitly identifies nonrandomized naming and potentially confounding group differences."}
+}

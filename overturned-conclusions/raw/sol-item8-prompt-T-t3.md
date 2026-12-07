@@ -1,0 +1,3 @@
+1. **Failure to reject is not equivalence:** With only 20 runs per arm and no equivalence test, A4’s nonsignificant results do not rule out a meaningful causal effect of the reporting clause.
+2. **A4 does not cover the C1 claim:** It tests only Claude and GLM tickets with a GLM-5.2 worker on S7—not GPT tickets or S6, where Claude’s C1 reduction was strongest.
+3. **The intervention may not represent the original clause:** Excluding or redrawing tickets without clean removals and adding a fixed, newly written clause restricts A4 to selected tickets and one implementation, potentially missing effects of naturally occurring clauses in their original contexts.

@@ -1,0 +1,3 @@
+**Results:** The LFM2 adapter trained on corpus v5 achieved 326/360 clean conversations on the development set, outperforming both the previous LFM2 rental B (306/360) and the 23 Nov distilled 26B reference (316/360). At +2.78 points over the 26B and a 95% lower bound of -0.82, it easily clears the -5 point non-inferiority threshold and passes the v10 semantic check gate (2/360 faults vs. 3 allowed). It is now the LFM2 candidate for the official v10 campaign. 
+
+**For the public update:** While LFM2 formally passes our internal non-inferiority rule, the 26B baseline was run on a different day. Given observed day-to-day variance (±11 clean conversations), you should wait for the same-day official v10 campaign before publicly claiming the small model matches the 26B.

@@ -1,0 +1,5 @@
+The numerical claim is supported by the notes, but “mostly a between-family effect” is stronger than they establish. Much lower family-demeaned correlations suggest that pooled associations reflect substantial between-family structure. However, correlations use different variance normalizations, so their decline alone does not show that most pooled covariance is between families; that requires a within/between covariance decomposition.
+
+This is also post hoc, and singleton families contribute no within-family variation. It neither establishes a causal family effect nor rescues the preregistered claim: family-mean correlations barely change.
+
+Safer wording: “Exploratory analyses found much weaker within-family correlations, consistent with an important between-family component in the pooled associations.”

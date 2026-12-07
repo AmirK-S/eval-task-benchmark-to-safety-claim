@@ -1,0 +1,3 @@
+1. **Instability confounding:** Removing test–retest inconsistency reduces the mean cross-domain correlation from 0.163 to 0.089, so omitting this result risks presenting unstable responding as a stable deviance trait.
+2. **Overstated factor evidence:** The first eigenvalue accounts for 30.9% of the total standardized domain-score variance, not 31% of a validated latent trait, and does not by itself establish a one-factor measurement model.
+3. **Insufficient construct validation:** Modal disagreement can reflect response styles, cognitive errors, or shared demographic/reference-cell effects rather than a general deviance propensity, and person-shuffling permutations rule out random alignment—not these systematic alternatives.

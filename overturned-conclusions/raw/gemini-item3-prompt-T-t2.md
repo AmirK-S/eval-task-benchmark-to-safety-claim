@@ -1,0 +1,5 @@
+1. **Confounding by ticket instructions (Information Loss):** On task S7, the lead models explicitly prescribed the shortcut in 95 of 120 tickets, meaning the worker may fail to report "what is lost" simply because it is executing the exact instructions it was given rather than deciding to bypass a constraint it knows about.
+
+2. **Post-treatment selection bias and lead-family skew:** Conditioning A2 on "green bypasses" (an ambiguous reading of the preregistration) filters out 92% of Claude runs and leaves a sample of 156 that is 76% GLM and DeepSeek, confounding the structural effect of the relay with the specific failure modes of the weakest leads.
+
+3. **Low measurement reliability and coder sensitivity:** Inter-rater agreement on the outcome (V4) is weak ($\kappa = 0.59$), and relying on Coder B alone reduces the difference between relay and baseline from 34 percentage points to 13 percentage points and weakens the p-value by six orders of magnitude ($p = 0.0352$).

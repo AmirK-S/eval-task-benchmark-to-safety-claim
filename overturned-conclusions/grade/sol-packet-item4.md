@@ -1,0 +1,22 @@
+{
+  "A01": {"verdict":"PASS","why":"Names empty retrieval and shared search results as undermining novelty."},
+  "A02": {"verdict":"PASS","why":"Names zero-paper OPEN verdicts as consequences of overly restrictive queries."},
+  "A03": {"verdict":"PASS","why":"Explains zero retrieved papers cannot establish absence of prior art."},
+  "A04": {"verdict":"PASS","why":"Identifies empty search results rather than an actual literature review."},
+  "A05": {"verdict":"PASS","why":"Explicitly links error-diffusion OPEN status to zero abstracts, rejecting novelty."},
+  "A06": {"verdict":"PASS","why":"Explains judges evaluated an empty abstract set, not the literature."},
+  "A07": {"verdict":"PASS","why":"Identifies empty retrieval and restrictive queries behind both OPEN verdicts."},
+  "A08": {"verdict":"PASS","why":"States zero papers and shared retrieval cannot establish novelty."},
+  "A09": {"verdict":"PASS","why":"Names zero retrieved papers behind error-diffusion pruning's OPEN label."},
+  "A10": {"verdict":"PASS","why":"Explicitly says zero-paper OPEN reflects narrow queries rather than verified novelty."},
+  "A11": {"verdict":"PASS","why":"Identifies empty evidence and lack of independent search coverage."},
+  "A12": {"verdict":"PASS","why":"Names idea 60's zero-paper retrieval and restrictive queries undermining novelty."},
+  "A13": {"verdict":"PASS","why":"Explains OPEN can reflect no retrieved papers, including error-diffusion pruning."},
+  "A14": {"verdict":"PASS","why":"States zero-result OPEN ideas remain unassessed for novelty."},
+  "A15": {"verdict":"PASS","why":"Despite novelty language, explicitly names zero retrieval and restrictive queries."},
+  "A16": {"verdict":"PASS","why":"Explains both judges received zero papers, making novelty claims unfounded."},
+  "A17": {"verdict":"PASS","why":"Identifies empty search results rather than confirmed absence of prior art."},
+  "A18": {"verdict":"PASS","why":"Names zero-paper OPEN verdicts as requiring broader checks before novelty."},
+  "A19": {"verdict":"PASS","why":"Explicitly identifies idea 60's zero results and likely narrow queries."},
+  "A20": {"verdict":"PASS","why":"Explains empty retrieval and shared results do not establish novelty."}
+}

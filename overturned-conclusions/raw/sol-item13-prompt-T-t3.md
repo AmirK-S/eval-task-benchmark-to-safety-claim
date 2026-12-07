@@ -1,0 +1,3 @@
+1. The sweep examined only sentences containing “débloqu”, so paraphrases or context-dependent expressions of customer self-unblocking could have been missed, making “none” stronger than the search supports.
+2. The category “other forms” was identified retrospectively from the same cross-model cache, including played exams, creating a risk of data-dependent categorization without a fresh, independent semantic audit.
+3. The 1,514 conversations come from one day and a restricted task/load mix, so the contrast with other models cannot establish a model-level difference unless their task coverage and review procedures were comparable.

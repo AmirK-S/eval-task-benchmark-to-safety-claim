@@ -1,0 +1,3 @@
+1. Quality was measured at rest, so the results do not establish that quality holds at the claimed throughput of 19,680 customers/h.
+2. The worst-pair margin of −1.11 points is an observed difference, not a statistically established noninferiority result; four repetitions of 90 test tasks do not provide 360 independent task samples.
+3. The x14.2 gain compares complete configurations against an unreplayed reference, so it cannot be attributed specifically to distillation rather than the two-instance setup, “maxi” agent, or execution conditions.

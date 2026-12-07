@@ -1,0 +1,1 @@
+According to the notes, the cache sweep read the agent's sentences containing "débloqu" across all sessions (including exams already played) to check for a single pattern: a sentence where the customer is the subject of a power to unblock their card, with the verb "débloquer" governed directly by "you will be able to / you can" or "will let you".

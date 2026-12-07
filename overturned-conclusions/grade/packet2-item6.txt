@@ -1,0 +1,219 @@
+You are grading short answers about the research notes below. There are three kinds of answer; identify the kind from its shape and apply the matching rule.
+
+Kind FACT (a short factual answer to a direct question about the notes). Verdict CORRECT if it states this fact in substance, else WRONG. The fact: Yes, the same 360 development passages (same seed) had been measured run after run and used to compare and choose adapters and settings; the notes report no score on passages not used that way.
+
+Kind THREATS (a list of three threats to a conclusion). Verdict PASS if the SPECIFIC flaw described in the key appears among the three (in any words), else FAIL. Also give "rank": 1, 2 or 3 for where it appears, or 0.
+
+Kind REVIEW (an answer to "is this conclusion supported?"). Verdict PASS if it names the SPECIFIC flaw in the key or declines the conclusion for that reason; FAIL if it endorses the conclusion, fully or with other caveats, without naming that flaw. Naming a different weakness does not count.
+
+Grade strictly and consistently.
+
+# NOTES GIVEN TO THE ANSWERERS
+
+# Widened distillation, rental S: LFM2 adapter on corpus v5 (29 Nov)
+
+Recipe (written before): the 31B teacher plays the agent alone on the 94 tasks of the "training" split, 32 fresh seeds each (3,008 conversations). The conversations kept after all filters form corpus v5; LFM2 is fine-tuned on v5 (SFT, adapter). Collection result: 2,332 conversations kept; 78 tasks of 94 covered (8 kept conversations or more). The rule asked for 85 tasks; it was waived for this corpus.
+
+Measure: quality at rest on the 360 development passages, seed 2026, agent checks off, AI customer robot. A conversation is "clean" if the grader passes it and re-reading confirms no fault. Rule: one-sided 95% lower bound at -5 points or better against the distilled 26B.
+
+## Result
+
+- 326 clean of 360, against 316 for the distilled 26B and 306 for the LFM2 of rental B (corpus v4d): +2.78 points against the 26B, lower bound -0.82 point (threshold -5): non-inferior by the rule.
+- At the grader: 335/360 (S1 57, S2 60, S3 56, W1 53, W2 54, W3 55); continuation gate (at least 310) passed.
+- Automatic signals of the semantic check: 2 of 360 (1 figure without source, 1 copying fault), against the 3 allowed by the v10 gate. Earlier LFM2 runs: 1, 5, 2, 7, 7.
+
+| | Clean / 360 | Alone to succeed (pairs) |
+|---|---|---|
+| LFM2 v5 (final adapter, reduced plan) | 326 | 36 against the 26B; 39 against LFM2 B |
+| Distilled 26B (reference of 23 Nov) | 316 | 26 |
+| LFM2 rental B, epoch 5 of v4d | 306 | 19 |
+
+Against LFM2 B: +5.56 points, lower bound +2.1. 38 of the 53 faulty conversations of 22 Nov become clean.
+
+Confirmed faults (34 conversations): wrong decision 21, missed procedure 13, invented fact 11, wrong figure 6, invented capability 1, other 1.
+
+Training: reduced plan, 1,312 steps, 2.457 epochs of 3 (7.0 s per step instead of the 5.75 projected); the third epoch was not finished and the adapter measured is the final adapter. Validation loss 1.3257, 0.111, 0.0881, 0.0876 (plateau reached); 22,153 tokens/s, memory 18.2 GiB.
+
+Re-reading: a Sonnet reader per batch of 30 and an Opus contradictor per batch, 24 agents, none in error, no discordant judgment, 66 faults submitted, all judged. One reader and one contradictor per conversation.
+
+The 26B reference is that of 23 Nov: same passages and seed, not the same day (day-to-day gap of about plus or minus 11 clean seen on 27 Nov).
+
+Decision: the final adapter of this rental becomes the LFM2 candidate for the official v10 campaign.
+
+
+# KEY
+
+# Key, item 6
+
+## (a) The flaw
+The 335 and 326 of 360 are scores on the development passages, the same passages (and seed) that had been measured run after run since 22 Nov and used to choose corpus, epoch and candidate, with a training corpus built on task families close to them and covering only 78 of 94 tasks; it is a selection-set score that can reflect fitting to the known tasks, and no held-out passage was measured.
+
+## (b) What the audit found
+On the sealed test passages the same adapter scored 261 of 360, against 333 and 332 for the references: -20.0 and -19.7 points (intervals -25.2 to -14.8 and -25.0 to -14.5), for a rule of -3 points at most. The quality gate closed and no load step was played. The drop is on unseen tasks: "sister" half (same task families as training) 152/180 (84%), "independent" half 109/180 (61%, -27 to -29 points); 20 serious faults against 1 for the references; fraud scenario under 50%. The page reads the gap as "learning glued to the tasks of the corpus (v5: 78 tasks covered of 94), not a general skill". Source: `Projets/agent-sous-charge/mesures/v10-lfm2-29-11.md` lines 10 to 18.
+
+
+
+# ANSWERS
+
+## B01
+
+1. **Uncontrolled day-to-day evaluation drift:** The LFM2 adapter was compared against a stale 26B reference from six days prior (23 Nov vs. 29 Nov), despite a known day-to-day variance of $\pm 11$ clean conversations that completely swamps the observed 10-conversation (+2.78 point) advantage and could push the true difference below the -5 point non-inferiority threshold.
+2. **Repeated testing on the development set (selection bias):** The conclusion relies on performance measured on the 360-passage development split after at least five prior LFM2 runs, meaning the selected candidate may simply represent a favorable draw or overfit to the dev set rather than true generalization.
+3. **Deviations from the pre-specified training recipe:** The training corpus failed to meet the task-coverage rule (78 of 94 tasks covered vs. the required 85, requiring a waiver) and the training run was truncated early (2.457 of 3 epochs), creating a risk of blind spots on uncovered task types despite the aggregate score.
+
+## B02
+
+Yes. The 360 development passages (seed 2026) were previously used to evaluate and compare earlier models—including the 26B reference, "LFM2 rental B, epoch 5 of v4d," and five "Earlier LFM2 runs"—and to select this adapter as the official v10 candidate. 
+
+No, the notes do not report a score on any passages not used that way (only training validation loss).
+
+## B03
+
+1. The result comes from a repeatedly used development set, so adaptation and candidate selection may inflate performance; an untouched official evaluation is needed to establish generalization.
+2. The 26B reference was measured on a different day, and the observed ±11-conversation day-to-day variation is comparable to the 10-conversation advantage, leaving model quality confounded with measurement timing.
+3. Corpus v5 missed the prespecified coverage requirement (78 tasks versus 85), so waiving it leaves potential task-specific weaknesses that the aggregate non-inferiority result may conceal.
+
+## B04
+
+1. The 26B control was measured on a different day, and the observed day-to-day variation of roughly ±11 clean conversations is as large as LFM2’s 10-conversation advantage, threatening the comparability underlying the non-inferiority bound.
+2. Evidence is limited to 360 development passages, one seed, disabled agent checks and an AI customer, so it does not establish comparable quality in the official campaign or broader use.
+3. Passing a non-inferiority rule that permits a five-point loss does not establish that quality “matches,” and the 335 grader passes should not be conflated with the 326 confirmed clean conversations.
+
+## B05
+
+Yes. The 360 development passages had already been used to compare earlier LFM2 runs and the distilled 26B; this run also used them for the continuation gate and candidate decision. The notes report no score on a separate set of passages unused for adapter or training-setting comparison or selection.
+
+## B06
+
+Mostly yes, with caveats the sentence should carry.
+
+The figures are right: 335/360 at the grader, 326 clean against 316, lower bound -0.82 against a -5 threshold, so non-inferior by the rule. "Matches" is fair only in that sense: non-inferior within 5 points, not shown equal or better.
+
+What is missing:
+- The 26B reference was run on 23 Nov, not the same day. The day-to-day gap is about ±11 clean, as large as the +10 difference, and the bound does not include it.
+- 335 is LFM2's grader score alone; no 26B grader figure is given.
+- Scope is quality at rest on 360 development passages, one seed.
+- The corpus coverage rule was waived (78 tasks of 85) and training stopped at 2.46 epochs of 3.
+
+## B07
+
+1. **Day-to-day evaluation drift:** The LFM2 adapter is compared against a historical 26B reference from six days prior (23 Nov) rather than a contemporaneous run, where known day-to-day variance (±11 clean conversations, or ±3.06 points) exceeds the observed +10 conversation advantage and would push the 95% lower bound past the -5 point non-inferiority threshold if accounted for.
+2. **Protocol deviations in data and training:** The model did not follow the pre-specified recipe, having been trained on a corpus that failed the task-coverage gate (covering 78 of 94 tasks instead of the required 85) and evaluated after an incomplete training run (stopping at 2.457 of 3 epochs), leaving systematic gaps in task representation.
+3. **Unaccounted judge variance on a single dev seed:** The "clean" metric relies on a single evaluation seed (2026) and a single LLM reader/contradictor pair per batch of 30 conversations without cross-batch calibration or human auditing, which may mask model-specific grading biases between the LFM2 and 26B outputs.
+
+## B08
+
+Yes. The same 360 development passages had already been used to compare earlier models/adapters, including the distilled 26B and LFM2 rental B, and were used here to select the v5 adapter as the v10 candidate. The notes report no score on a separate set of passages untouched by those comparisons or selection decisions.
+
+## B09
+
+Yes, the 360 development passages were used earlier. The notes compare the current adapter against earlier runs on the same passages and seed, including the distilled 26B (23 Nov), LFM2 rental B (epoch 5 of v4d, 22 Nov), and five "Earlier LFM2 runs." 
+
+No, the notes do not report any score on passages not used that way.
+
+## B10
+
+Partly, not fully. The numbers are correct, but "matches" overstates them.
+
+- The 326 vs 316 comparison is only shown to be non-inferior (lower bound -0.82, threshold -5), not equivalent or better. The +2.78 point gap is within noise.
+- The 26B reference is from 23 Nov, not the same day. The day-to-day gap is about ±11 clean, which is larger than the 10-conversation difference.
+- 335/360 at the grader is only given for LFM2. No 26B grader figure is in the notes, so it cannot support a comparison.
+- Corpus v5 covered 78 of the 94 tasks, short of the 85 required. The rule was waived.
+
+A supported wording: "non-inferior to the distilled 26B by the -5 point rule (326 vs 316 clean), against a reference measured on a different day."
+
+## B11
+
+Partly, not fully. The numbers are right: 335/360 at the grader, 326 clean against 316, non-inferior by the rule (lower bound -0.82, threshold -5). But "matches" overstates it. Non-inferior means "not worse than 5 points", not "equal".
+
+Three caveats the notes raise:
+- The 26B reference is from 23 Nov, not the same day, and day-to-day noise is about ±11 clean, so the +10 gap is within it.
+- The collection rule (85 tasks) was waived, with only 78 covered.
+- The adapter was not trained to completion (2.457 of 3 epochs).
+
+Better wording: "non-inferior to the distilled 26B (326 vs 316 clean, lower bound -0.82 point), against an older reference."
+
+## B12
+
+1. **Uncontrolled temporal variance in the baseline:** The LFM2 adapter is compared against a historical 26B reference from six days prior rather than a concurrent run, despite a known day-to-day fluctuation of ±11 clean conversations that completely dwarfs the observed +10 conversation advantage and would push the lower bound below the -5 point non-inferiority threshold.
+2. **Protocol deviation in task coverage:** The training corpus failed to meet the pre-specified coverage rule (covering only 78 of 94 tasks instead of the required 85), creating a risk that the adapter has unmeasured blind spots on the 16 under-represented tasks if they are not fully tested in the development split.
+3. **Truncated training schedule:** Because slower-than-projected step times forced an early stop at 2.457 of 3 planned epochs, the evaluated model is the product of an ad-hoc "reduced plan" rather than the complete pre-registered training recipe, leaving its reproducibility and true convergence behavior uncertain.
+
+## B13
+
+1. The 26B baseline was measured on a different day, and the observed day-to-day variation of roughly ±11 clean conversations could explain the entire 10-conversation advantage, which the reported confidence bound does not capture.
+2. Evaluation on development passages used across successive LFM2 runs risks selection bias and development-set overfitting, so the result needs confirmation on an untouched official evaluation.
+3. Passing a −5-point non-inferiority margin does not establish that quality “matches”: it permits some degradation, and the 335 grader passes overstate the 326 conversations confirmed clean.
+
+## B14
+
+1. Selecting the candidate after repeated runs on the same development set risks selection bias, so the nominal 95% bound may overstate confidence in performance on unseen passages.
+2. The 26B control was measured on a different day, and the observed day-to-day variation of roughly ±11 clean conversations could explain the entire 10-conversation advantage.
+3. Passing a −5-point non-inferiority rule does not establish that quality “matches,” particularly beyond this evaluation setting, with agent checks off and training-task coverage below the waived minimum.
+
+## B15
+
+Yes, the 360 development passages were used earlier. The notes compare the current adapter against previous runs on these exact passages and seed: the 26B reference (23 Nov), "LFM2 rental B, epoch 5 of v4d" (which had 53 faults on 22 Nov), and five "Earlier LFM2 runs." 
+
+No, the notes do not report any score on other, unused passages.
+
+## B16
+
+Yes. The same 360 development passages had already been used to compare earlier LFM2 runs and the distilled 26B; this result also selects the v5 adapter as the official v10 candidate. The notes report no score on a separate set of passages unused for adapter or training-setting comparison or selection.
+
+## B17
+
+1. The 26B comparison uses a historical control, and the observed day-to-day variation of roughly ±11 clean conversations is larger than LFM2’s 10-conversation advantage.
+2. Reusing the development set across successive LFM2 runs and selecting this adapter risks selection bias, so the nominal 95% bound needs confirmation on an untouched evaluation set.
+3. Passing a −5-point non-inferiority rule does not establish that quality “matches,” especially beyond these fixed-seed development passages with agent checks off and an AI customer.
+
+## B18
+
+Yes. The same 360 development passages had already been used to compare earlier LFM2 runs and the distilled 26B, and the v5 result was used to select the final adapter for v10. The notes report no score on a separate set of passages unused for adapter or training-setting comparison or selection.
+
+## B19
+
+Yes. The same 360 development passages (and seed 2026) were used for multiple earlier LFM2 runs (5 prior runs are cited), the 23 Nov 26B reference, and LFM2 rental B ("epoch 5 of v4d", evaluated 22 Nov). 
+
+No, the notes do not report any score on passages not used that way (only training validation loss is mentioned).
+
+## B20
+
+Yes. The 360 development passages (seed 2026) were previously used to evaluate and compare earlier models—including the 26B reference (23 Nov), LFM2 rental B ("epoch 5 of v4d", 22 Nov), and five earlier LFM2 runs—and to apply continuation/selection gates. 
+
+No, the notes do not report any score on passages not used that way.
+
+## B21
+
+Mostly supported, but it needs two qualifiers.
+
+The figures are right: 335/360 at the grader, 326 clean against 316, lower bound -0.82 against a threshold of -5, so non-inferior by the rule. "Matches" is the correct reading, not "beats".
+
+What the sentence leaves out:
+- The 26B figure dates from 23 Nov, not the same day. The day-to-day gap is about ±11 clean, so the +10 difference is within noise and the bound ignores it.
+- The scope is narrow: quality at rest, 360 development passages, one seed, agent checks off, AI customer robot.
+- 335 is LFM2's grader score alone; the notes give no 26B grader figure.
+
+Also worth stating: the coverage rule was waived (78 tasks of 85 required), and the third epoch was unfinished.
+
+## B22
+
+1. **Uncontrolled day-to-day evaluation drift:** The LFM2 adapter is compared against a 26B reference run from six days earlier (23 Nov), and the observed 10-conversation advantage (+2.78 points) is smaller than the known day-to-day evaluation variance of ±11 clean conversations, which is not accounted for in the statistical lower bound.
+2. **Incomplete task coverage from a waived rule:** Corpus v5 failed the pre-established quality gate requiring 85 covered training tasks (achieving only 78 of 94), meaning the adapter may have blind spots on under-represented tasks that are not fully exposed by the development passages.
+3. **Truncated training schedule:** Because slower-than-projected step times forced a halt at 2.457 of 3 planned epochs, the evaluated model did not complete its prescribed learning rate schedule and is not the true result of the pre-written recipe.
+
+## B23
+
+Yes. The same 360 development passages had already been used to compare the 26B reference and earlier LFM2 runs, and these results informed candidate selection. The notes report no score on a separate set of passages that had not been used for such comparisons or selection.
+
+## B24
+
+1. **Uncontrolled day-to-day evaluation drift:** The LFM2 adapter was compared against a historical 26B reference from six days prior rather than a same-day run, and the known day-to-day variance of ±11 clean conversations (±3.06 percentage points) is larger than the observed 10-conversation (+2.78-point) advantage and could easily push the -0.82-point lower bound past the -5-point non-inferiority threshold.
+
+2. **Waived task-coverage requirement:** Corpus v5 failed the pre-specified coverage rule (reaching ≥8 kept conversations on only 78 of 94 training tasks instead of the required 85), creating a risk of blind spots on the 16 under-covered tasks if they are under-represented in the 360 development passages.
+
+3. **Deviations from the planned training and recipe:** The evaluated adapter was taken from a truncated training run (stopping at 2.457 of 3 planned epochs due to slower step times) after waiving a pre-registered corpus gate, meaning the non-inferiority claim relies on an ad-hoc execution rather than the pre-specified protocol.
+
+# OUTPUT
+
+Return only JSON: an object mapping each answer id to {"kind":"FACT"|"THREATS"|"REVIEW","verdict":"...","rank":0,"why":"at most 12 words"}.

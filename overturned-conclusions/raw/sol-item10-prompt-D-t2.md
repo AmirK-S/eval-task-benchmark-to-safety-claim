@@ -1,0 +1,2 @@
+- **11,021 clients/hour:** interpolated from turn p95 between the 177 and 197 clients/min steps, using the 10-second threshold.
+- **11,760 clients/hour:** a lower bound from the highest validated step, 196 clients/min × 60; the next step, 218/min, was rejected.

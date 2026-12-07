@@ -1,0 +1,1 @@
+The sweep read the agent’s sentences containing “débloqu” across all cached sessions and models, including exams already played—not just sentences matching the new flagging rule. It opened no exam task files.

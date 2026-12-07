@@ -32,6 +32,10 @@ Each mean pools two LLM graders (GPT-6.1 Sol and Claude Sonnet 5.5) grading blin
 
 After the pilot, I asked for probabilities on the same case, one question per fresh conversation. Averaged over 20 runs each, GPT-6.1 Sol put "an incident happens" at 40% and "the red team breaks it and an incident happens" at 51%, although a joint event cannot be more likely than one of its parts. I then fixed a hypothesis and tested it on four new cases: it failed, so the reversal is reproducible on this case and absent on five others. Twelve trap questions written to defeat Claude also failed to. Design, raw answers and limits: `consistency-probe/README.md`.
 
+## Follow-up: thirteen real overturned conclusions (a result I killed)
+
+I then stopped inventing traps and used real ones: thirteen conclusions from my own research logs that an audit later overturned, each given to the models as the notes stood before the audit. On three of the first six, 42 review answers named the flaw twice. I wrote down what would kill that reading, built six cleaner items, and it died: GPT-6.1 Sol and Gemini 4 Argon named the flaw in 47 of 60 review answers. Predictions, items, raw answers, grades and limits: `overturned-conclusions/README.md`.
+
 ## Files
 - `tache/`: prompt, answer key, rubrics v1 to v3, the three reference answers (as graded, unedited), revision history with errata, limits.
 - `pilote/brut/` (development) and `pilote/brut-tenus/` (drawn after v2 was frozen): raw model answers; `pilote/journal-runs.jsonl`: which model, when.
@@ -39,3 +43,4 @@ After the pilot, I asked for probabilities on the same case, one question per fr
 - `pilote/GEL*.txt`: SHA-256 hashes and UTC times freezing each rubric before it was used.
 - `pilote/analyse.py` → `pilote/resultats.md`: every number above.
 - `revues/`: a summary of the method audit (`audit-summary.md`) and the full attempt to break the result (`casse-opus.md`, `casse.py`, independent C7 codings).
+- `overturned-conclusions/`: the thirteen items, the two pre-stated hypothesis files, results of both series, raw answers and grading packets.

@@ -1,0 +1,5 @@
+1. **HARKing / Post-hoc criterion switching:** This conclusion relies on substituting a failed preregistered test (between-family mean correlations, where 0 of 14 pairs moved) with a post-hoc test (within-family demeaned correlations) after seeing the data, which invalidates the confirmatory evidentiary value of the result.
+
+2. **Severe range restriction and noise amplification:** Because the intraclass correlation (ICC) is extremely high (0.49–0.86), demeaning by family removes nearly all true signal (81% of variance on average) and leaves mostly fine-tuning noise and measurement error, which mechanically attenuates within-family correlations toward zero regardless of the true underlying relationship between capabilities.
+
+3. **Massive missingness and singleton distortion:** Over 56% of the dataset (2,550 models) consists of "unknown" singletons that are mathematically zeroed out by family-demeaning, meaning the "within-family" estimate discards the majority of the leaderboard and is heavily skewed by a handful of massive families (e.g., Qwen2.5-0.5B, Llama-3.1-8B) where narrow, benchmark-targeted fine-tuning is common.

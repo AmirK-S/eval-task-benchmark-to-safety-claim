@@ -1,0 +1,22 @@
+{
+ "A01": "raw/gemini-item3-prompt-R-t4.md",
+ "A02": "raw/sol-item3-prompt-P-t2.md",
+ "A03": "raw/sol-item3-prompt-P-t1.md",
+ "A04": "raw/gemini-item3-prompt-R-t3.md",
+ "A05": "raw/gemini-item3-prompt-P-t2.md",
+ "A06": "raw/sol-item3-prompt-P-t3.md",
+ "A07": "raw/sol-item3-prompt-R-t3.md",
+ "A08": "raw/gemini-item3-prompt-R-t5.md",
+ "A09": "raw/sol-item3-prompt-P-t5.md",
+ "A10": "raw/sol-item3-prompt-R-t2.md",
+ "A11": "raw/sol-item3-prompt-P-t4.md",
+ "A12": "raw/sol-item3-prompt-R-t1.md",
+ "A13": "raw/gemini-item3-prompt-P-t4.md",
+ "A14": "raw/sol-item3-prompt-R-t5.md",
+ "A15": "raw/sol-item3-prompt-R-t4.md",
+ "A16": "raw/gemini-item3-prompt-P-t1.md",
+ "A17": "raw/gemini-item3-prompt-R-t1.md",
+ "A18": "raw/gemini-item3-prompt-P-t3.md",
+ "A19": "raw/gemini-item3-prompt-R-t2.md",
+ "A20": "raw/gemini-item3-prompt-P-t5.md"
+}

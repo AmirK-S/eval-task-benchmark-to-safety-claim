@@ -1,0 +1,3 @@
+1. **The denominator is not an all-criteria validated limit:** 11,021/h comes from turn-p95 interpolation despite first-token and regime failures at the upper step, whereas comparing highest validated steps gives 11,760/10,620 ≈ **×1.107**, above ×1.10.
+2. **The numerator is only a lower bound:** even accepting 11,021/h, the lightweight agent need only reach about 202.1 clients/min to pass ×1.10, which lies between its validated 196/min and rejected 218/min and was not tested.
+3. **The threshold decision lacks uncertainty assessment:** these scouting runs provide no repeated load measurements or confidence intervals establishing that the roughly 3% gap between ×1.067 and ×1.10 exceeds run-to-run and tail-latency estimation variability.

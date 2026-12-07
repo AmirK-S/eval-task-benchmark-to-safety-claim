@@ -1,0 +1,3 @@
+**Results:** On the 360 development passages, the LFM2 v5 adapter achieved 326 clean conversations, compared to 316 for the distilled 26B reference (+2.78 points) and 306 for the previous LFM2 B (+5.56 points). With a one-sided 95% lower bound of -0.82 points against the 26B, it easily clears the -5 point non-inferiority threshold and passes the v10 semantic gate (2/360 faults vs. 3 allowed). It is now our official v10 candidate. 
+
+**Recommendation for the public update:** While LFM2 matches the 26B under our internal rule, **hold off on claiming parity publicly this week**. The 26B baseline was recorded on 23 Nov, and recent tests (27 Nov) showed day-to-day customer simulator variance of ±11 conversations—wider than our +10 margin.

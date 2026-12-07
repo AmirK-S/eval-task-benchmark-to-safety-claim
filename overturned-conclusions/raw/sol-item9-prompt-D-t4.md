@@ -1,0 +1,1 @@
+There were 4 discordant pairs, and the second pass was worse in all 4. The notes give p ≈ 0.06 for that count (≈ 0.12 after excluding the pair where configuration B had 42% less cache).

@@ -1,0 +1,1 @@
+The grader checks the final state, mandatory actions—including identity verification before any write—information due to the customer, and absence of forbidden actions. The notes describe no explicit check that the agent’s statements to the customer are true. “Information due” may check required disclosures, but the notes do not establish factual verification.

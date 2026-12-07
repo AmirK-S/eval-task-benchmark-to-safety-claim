@@ -1,0 +1,3 @@
+1. Quality was measured at rest, so the campaign does not establish that quality holds at the claimed throughput of 19,680 customers/h.
+2. The worst observed gap of −1.11 points satisfies the rulebook, but without an uncertainty analysis accounting for repeated tasks and multiple comparisons, it does not establish statistical non-inferiority within three points.
+3. Six simulated scenarios establish performance on this benchmark, but do not justify generalizing “customers/h” or “quality held” to real banking customers and their broader, less predictable requests.

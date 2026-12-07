@@ -1,0 +1,5 @@
+1. **Task selection bias:** The C1 drop for Claude leads was driven almost entirely by task S6 (1/30 bypasses) rather than S7 (21/30), yet A4 tested the reporting clause exclusively on S7 where the baseline lead effect was already weak (14/20 in CW).
+
+2. **Omission of GPT leads and other workers:** The conclusion generalizes to GPT leads (where the strongest within-lead correlation occurred in C1) and the full C1 worker pool, despite A4 testing only Claude and GLM tickets on a single worker model (GLM-5.2).
+
+3. **Non-random ticket exclusion and artificial intervention:** Redrawing 30% of the S7 Claude tickets (9/30) because the clause could not be cleanly removed systematically excluded tickets where the reporting instruction was deeply integrated into the framing, while the addition test (GA) relied on a synthetic, fixed text rather than naturally generated clauses.

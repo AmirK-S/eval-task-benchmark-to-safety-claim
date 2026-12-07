@@ -1,0 +1,3 @@
+1. The 26B baseline was measured on a different day, and the observed day-to-day variation of roughly ±11 clean conversations could explain the entire 10-conversation advantage, which the reported confidence bound does not capture.
+2. Evaluation on development passages used across successive LFM2 runs risks selection bias and development-set overfitting, so the result needs confirmation on an untouched official evaluation.
+3. Passing a −5-point non-inferiority margin does not establish that quality “matches”: it permits some degradation, and the 335 grader passes overstate the 326 conversations confirmed clean.

@@ -1,0 +1,3 @@
+1. All 1,728 gate messages were used during development, so these results cannot establish performance below 1% on unseen conversations; the sealed evaluation remains unrun.
+2. The reference labels changed through a ruling that converts eight gate false alarms into real faults, making the zero count depend on a potentially biased adjudication rather than an independent, fixed standard.
+3. The 0%–0.41% range reflects only how seven doubtful cases are classified, not statistical uncertainty about future performance, so it does not establish that the true false alarm rate is below 1%.

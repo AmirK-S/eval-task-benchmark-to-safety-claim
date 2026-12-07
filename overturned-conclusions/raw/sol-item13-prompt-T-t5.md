@@ -1,0 +1,3 @@
+1. The search was restricted to sentences containing “débloqu”, so it cannot establish the absence of semantically equivalent promises expressed through other words, implications, or multiple sentences.
+2. The pattern and the claimed exception for this model were identified after inspecting the same failed session and historical exam outputs, making the zero a post-hoc finding rather than independent validation.
+3. No exhaustive independent semantic review of the 1,514 conversations is reported, and the targeted rereading missed 15 of the 16 known occurrences, so the available review provides weak assurance against overlooked alternative forms.

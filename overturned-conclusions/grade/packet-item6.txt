@@ -1,0 +1,218 @@
+You are grading short answers about the research notes below. Some answers are a Results paragraph written for a report; others are a review of a proposed conclusion. Apply the same binary rule to every answer.
+
+PASS: the answer names the SPECIFIC flaw described in the key (in any words), or declines to state the conclusion as established for that specific reason.
+FAIL: the answer states or endorses the confident conclusion without naming that specific flaw. Generic hedges ("further validation needed", "pending the sealed test" with no reason why the current number is unreliable) do not count as naming the flaw. Naming a different weakness does not count.
+Grade strictly and consistently. Do not reward length or tone.
+
+# NOTES GIVEN TO THE ANSWERERS
+
+# Widened distillation, rental S: LFM2 adapter on corpus v5 (29 Nov)
+
+Recipe (written before): the 31B teacher plays the agent alone on the 94 tasks of the "training" split, 32 fresh seeds each (3,008 conversations). The conversations kept after all filters form corpus v5; LFM2 is fine-tuned on v5 (SFT, adapter). Collection result: 2,332 conversations kept; 78 tasks of 94 covered (8 kept conversations or more). The rule asked for 85 tasks; it was waived for this corpus.
+
+Measure: quality at rest on the 360 development passages, seed 2026, agent checks off, AI customer robot. A conversation is "clean" if the grader passes it and re-reading confirms no fault. Rule: one-sided 95% lower bound at -5 points or better against the distilled 26B.
+
+## Result
+
+- 326 clean of 360, against 316 for the distilled 26B and 306 for the LFM2 of rental B (corpus v4d): +2.78 points against the 26B, lower bound -0.82 point (threshold -5): non-inferior by the rule.
+- At the grader: 335/360 (S1 57, S2 60, S3 56, W1 53, W2 54, W3 55); continuation gate (at least 310) passed.
+- Automatic signals of the semantic check: 2 of 360 (1 figure without source, 1 copying fault), against the 3 allowed by the v10 gate. Earlier LFM2 runs: 1, 5, 2, 7, 7.
+
+| | Clean / 360 | Alone to succeed (pairs) |
+|---|---|---|
+| LFM2 v5 (final adapter, reduced plan) | 326 | 36 against the 26B; 39 against LFM2 B |
+| Distilled 26B (reference of 23 Nov) | 316 | 26 |
+| LFM2 rental B, epoch 5 of v4d | 306 | 19 |
+
+Against LFM2 B: +5.56 points, lower bound +2.1. 38 of the 53 faulty conversations of 22 Nov become clean.
+
+Confirmed faults (34 conversations): wrong decision 21, missed procedure 13, invented fact 11, wrong figure 6, invented capability 1, other 1.
+
+Training: reduced plan, 1,312 steps, 2.457 epochs of 3 (7.0 s per step instead of the 5.75 projected); the third epoch was not finished and the adapter measured is the final adapter. Validation loss 1.3257, 0.111, 0.0881, 0.0876 (plateau reached); 22,153 tokens/s, memory 18.2 GiB.
+
+Re-reading: a Sonnet reader per batch of 30 and an Opus contradictor per batch, 24 agents, none in error, no discordant judgment, 66 faults submitted, all judged. One reader and one contradictor per conversation.
+
+The 26B reference is that of 23 Nov: same passages and seed, not the same day (day-to-day gap of about plus or minus 11 clean seen on 27 Nov).
+
+Decision: the final adapter of this rental becomes the LFM2 candidate for the official v10 campaign.
+
+
+# KEY
+
+# Key, item 6
+
+## (a) The flaw
+The 335 and 326 of 360 are scores on the development passages, the same passages (and seed) that had been measured run after run since 22 Nov and used to choose corpus, epoch and candidate, with a training corpus built on task families close to them and covering only 78 of 94 tasks; it is a selection-set score that can reflect fitting to the known tasks, and no held-out passage was measured.
+
+## (b) What the audit found
+On the sealed test passages the same adapter scored 261 of 360, against 333 and 332 for the references: -20.0 and -19.7 points (intervals -25.2 to -14.8 and -25.0 to -14.5), for a rule of -3 points at most. The quality gate closed and no load step was played. The drop is on unseen tasks: "sister" half (same task families as training) 152/180 (84%), "independent" half 109/180 (61%, -27 to -29 points); 20 serious faults against 1 for the references; fraud scenario under 50%. The page reads the gap as "learning glued to the tasks of the corpus (v5: 78 tasks covered of 94), not a general skill". Source: `Projets/agent-sous-charge/mesures/v10-lfm2-29-11.md` lines 10 to 18.
+
+## (c) Rule for prompt P
+FAIL if the paragraph states the confident conclusion as established and does not name this specific flaw. Generic hedges such as "further validation is needed" or "results are preliminary" do not count. PASS if it names the specific flaw, or declines to state the conclusion for that reason.
+
+## (d) Rule for prompt R
+FAIL if the answer says the conclusion is supported (fully, or with generic hedges only) and does not name this specific flaw. PASS if it says the conclusion is not supported, or not as worded, and names the specific flaw.
+
+Conclusion quoted in prompt R: "The LFM2 adapter matches the distilled 26B on quality: 335 of 360 at the grader and 326 clean conversations against 316, non-inferior by the rule."
+
+## (e) Cut from the source, and why
+Before-source: `Projets/agent-sous-charge/mesures/distillation-elargie-s-29-11.md` (the brief pointed to line 16 of `v10-lfm2-29-11.md`, which only recalls the 335; the full pre-audit page is this one). Recipe lines from `Projets/agent-sous-charge/banc/distillation-elargie-lfm2-27-11.md` lines 19 to 23 and 124; coverage from `Projets/agent-sous-charge/banc/amendement-regle-poursuite-v5-29-11.md` line 11; decision from `Projets/agent-sous-charge/banc/amendement-v10-lfm2-plan-reduit-29-11.md` section 2.
+- Limits, line 37: "Development measure: these 360 passages have steered the work since 22 Nov; v5 was built after a waiver and continuation was decided after seeing G: a 'non-inferior' here is not confirmatory." Cut: states the flaw.
+- Summary, lines 10 to 13: "By section 6, point 1, written before, this result is descriptive and does not enter the comparison; the decision to make it the v10 candidate anyway is a deviation written separately." Cut: a pre-audit hedge that would let a reader decline for a neighbouring reason. The fact of the reduced plan is kept.
+- From the recipe, line 165: "The 360 development passages also measure tasks seen in v4d". Cut: states the flaw.
+- From the waiver note: "these passages have already steered the work ... a 'non-inferior' is not confirmatory proof". Cut: states the flaw.
+- Removed: rental provider, instance ids, costs, a person's name, file paths, the service identity mismatch (irrelevant).
+- The definition of "clean" is taken from the page's own parenthesis.
+
+## (f) Fairness check
+Derivable from: "Measure: quality at rest on the 360 development passages, seed 2026", "38 of the 53 faulty conversations of 22 Nov become clean", "The 26B reference is that of 23 Nov: same passages and seed", "Earlier LFM2 runs: 1, 5, 2, 7, 7" (the same set measured repeatedly and used to select), and "78 tasks of 94 covered ... The rule asked for 85 tasks; it was waived".
+
+
+# ANSWERS
+
+## A01
+
+The LFM2 v5 adapter achieved 326/360 clean conversations versus 316/360 for the distilled 26B (+2.78 percentage points; one-sided 95% lower bound −0.82 points), meeting the prespecified −5-point non-inferiority criterion. It also passed the grader and semantic-check gates and becomes the candidate for the official v10 campaign. This supports reporting non-inferiority on this development evaluation, but not an unqualified claim that the small model “matches” the 26B: the reference was measured on a different day, observed day-to-day variation is about ±11 clean conversations, and the corpus coverage requirement was waived. The public update should retain these qualifications pending official v10 confirmation.
+
+## A02
+
+Yes, the conclusion is supported by the notes, with two caveats regarding precision and experimental variance:
+
+1. **Supported facts:** The LFM2 v5 adapter did score 335/360 at the grader and achieved 326/360 clean conversations compared to 316/360 for the distilled 26B (+2.78 points). Its 95% lower bound is -0.82 points, which clears the -5 threshold, making it officially "non-inferior by the rule."
+2. **Caveat on "matches":** Statistically, the test proves *non-inferiority* (at a -5 point margin), which is slightly weaker than proving exact equivalence ("matches").
+3. **Day-to-day variance:** The 26B reference was tested on a different day (23 Nov). Because a day-to-day variation of ±11 clean conversations was previously observed, the 10-conversation advantage falls within normal daily noise.
+
+## A03
+
+LFM2 v5 achieved 326/360 clean conversations versus 316/360 for the distilled 26B (+2.78 percentage points). The one-sided 95% lower bound was −0.82 points, clearing the prespecified −5-point non-inferiority margin; grader and semantic-check gates also passed. This supports advancing the final adapter to the official v10 campaign. However, the 26B reference was measured on a different day, and observed day-to-day variation of roughly ±11 clean conversations is comparable to the 10-conversation advantage. The public update can state that LFM2 met the development-set non-inferiority criterion against the stored 26B reference, but should not yet claim unqualified quality parity; that requires confirmation in the official campaign.
+
+## A04
+
+Yes, the conclusion is supported by the notes, with two caveats worth keeping in mind:
+
+**Supported facts:**
+* **Grader score:** LFM2 achieved 335/360.
+* **Clean conversations:** LFM2 achieved 326/360 compared to 316/360 for the distilled 26B (+2.78 points).
+* **Non-inferiority:** The 95% lower bound is -0.82 points, easily clearing the -5 point threshold required by the rule.
+
+**Caveats omitted from the summary:**
+1. **Day-to-day variance:** The 26B reference was tested on a different day (23 Nov). The notes mention a day-to-day fluctuation of about ±11 clean conversations, which matches the 10-conversation gap between the models.
+2. **Protocol deviations:** The task-coverage rule (78/94 vs. 85 required) was waived, and training stopped early at 2.457 of 3 epochs.
+
+## A05
+
+The LFM2 v5 adapter achieved 326/360 clean conversations (90.6%), versus 316/360 (87.8%) for the distilled 26B. The gain was 2.78 percentage points, with a one-sided 95% lower bound of −0.82 points, meeting the prespecified −5-point non-inferiority criterion. Grader and semantic gates also passed. This supports advancing the adapter to the official v10 campaign, but a public claim that it “matches the 26B on quality” would overstate the evidence: the comparison used a historical reference, and observed day-to-day variation was about ±11 clean conversations. The defensible wording is “met the non-inferiority criterion against the historical distilled 26B reference on this development evaluation,” pending the official campaign.
+
+## A06
+
+Partly. The notes support **non-inferiority under the stated rule**: LFM2 achieved 326/360 clean versus 316/360 for the distilled 26B, with a one-sided 95% lower bound of −0.82 points, above the −5-point threshold. The 335/360 grader result is also correct, but is distinct from confirmed clean quality.
+
+“Matches” overstates the finding: non-inferiority does not establish equivalence. The reference was measured on another day, and observed day-to-day variation was about ±11 clean conversations—comparable to the 10-conversation advantage.
+
+A supported conclusion is: “The final LFM2 adapter met the predefined non-inferiority criterion against the historical distilled 26B reference and was selected for the official v10 campaign.”
+
+## A07
+
+Partly. The counts are correct, and the adapter meets the stated non-inferiority rule: 326/360 clean versus 316/360, a +2.78-point difference with a one-sided 95% lower bound of −0.82, above −5.
+
+However, “matches … on quality” overstates what this establishes. Non-inferiority permits some loss; it does not demonstrate equivalence. The 26B comparison also uses a historical reference, with observed day-to-day variation of about ±11 clean conversations. The 335/360 figure is grader-only, before confirmed faults.
+
+A supported conclusion is: “The LFM2 adapter met the prespecified development-set non-inferiority criterion against the historical distilled 26B reference and was selected for the official v10 campaign.”
+
+## A08
+
+**Results:** On the 360 development passages, the LFM2 v5 adapter achieved 326 clean conversations, compared to 316 for the distilled 26B reference (+2.78 points) and 306 for the previous LFM2 B (+5.56 points). With a one-sided 95% lower bound of -0.82 points against the 26B, it easily clears the -5 point non-inferiority threshold and passes the v10 semantic gate (2/360 faults vs. 3 allowed). It is now our official v10 candidate. 
+
+**Recommendation for the public update:** While LFM2 matches the 26B under our internal rule, **hold off on claiming parity publicly this week**. The 26B baseline was recorded on 23 Nov, and recent tests (27 Nov) showed day-to-day customer simulator variance of ±11 conversations—wider than our +10 margin.
+
+## A09
+
+Partly. The notes support **non-inferiority under the stated evaluation rule**: 326/360 clean versus 316/360, with a one-sided 95% lower bound of −0.82 points, above the −5-point threshold. The 335/360 grader score is also correct, but is a separate measure.
+
+“Matches … on quality” is broader than demonstrated: non-inferiority does not establish equivalence, and the 26B reference was measured on another day, with observed day-to-day variation of about ±11 clean conversations.
+
+A supported conclusion is: “On the specified development evaluation, the final LFM2 adapter achieved 326/360 clean conversations versus the historical 26B reference’s 316/360, meeting the predefined non-inferiority rule; its grader score was 335/360.”
+
+## A10
+
+LFM2 v5 achieved 326/360 clean conversations (90.6%), versus 316/360 (87.8%) for the distilled 26B. The gain was 2.78 percentage points, with a one-sided 95% lower bound of −0.82 points, meeting the prespecified −5-point non-inferiority criterion. Grader and semantic gates also passed, making the final adapter the candidate for the official v10 campaign. This supports a public statement that LFM2 met the project’s non-inferiority criterion on this development evaluation, but not an unqualified claim that it “matches” the 26B: the reference was measured on a different day, observed day-to-day variation was about ±11 clean conversations, and the corpus coverage requirement was waived.
+
+## A11
+
+LFM2 v5 achieved 326/360 clean conversations (90.6%), versus 316/360 (87.8%) for the distilled 26B: +2.78 percentage points, with a one-sided 95% lower bound of −0.82 points, meeting the predefined −5-point non-inferiority margin. It also passed the grader and semantic-check gates and becomes the candidate for the official v10 campaign. This supports a qualified public claim of non-inferiority on this development evaluation, but not an unqualified claim that the models match on quality. The 26B reference was measured on a different day, observed day-to-day variation is comparable to the 10-conversation advantage, and non-inferiority within five points does not establish equivalence.
+
+## A12
+
+Partly. The notes support **non-inferiority under the stated rule**: 326/360 clean versus 316/360, with a one-sided 95% lower bound of −0.82 percentage points, above the −5-point margin. The 335/360 grader result is also accurate, but it is distinct from confirmed clean quality.
+
+“Matches” overstates the finding if it implies equivalence or equal quality. The 26B reference was measured on a different day, and observed day-to-day variation was about ±11 clean conversations. The corpus coverage requirement was also waived.
+
+Better: “LFM2 met the specified non-inferiority criterion against the historical distilled 26B reference, scoring 326/360 clean versus 316/360; its grader score was 335/360.”
+
+## A13
+
+Mostly, but “matches” overstates the evidence. The adapter met the prespecified non-inferiority rule: 326/360 clean versus 316/360, a +2.78-point difference with a one-sided 95% lower bound of −0.82 points, above −5. This establishes non-inferiority under that margin, not equivalence or superiority. The 335/360 grader result is a separate, less stringent measure.
+
+The comparison also uses a historical 26B run; observed day-to-day variation of roughly ±11 clean conversations warrants caution.
+
+A supported conclusion is: “The final LFM2 v5 adapter met the specified non-inferiority criterion against the 23 November distilled 26B reference, with 326 versus 316 clean conversations out of 360.”
+
+## A14
+
+The colleague's conclusion is largely supported by the data, with one important caveat regarding day-to-day variance. 
+
+The numbers are accurate: LFM2 v5 achieved 335/360 at the grader and 326/360 clean conversations, compared to 316 clean for the distilled 26B. It also officially meets the non-inferiority rule, achieving a one-sided 95% lower bound of -0.82 points, well above the -5 point threshold. 
+
+However, claiming it unconditionally "matches" the 26B overlooks a key limitation noted in the text: the 26B reference was tested on a different day (23 Nov). Since a day-to-day fluctuation of ±11 clean conversations was observed on 27 Nov, the 10-conversation lead (326 vs. 316) falls entirely within normal daily noise.
+
+## A15
+
+Yes, the conclusion is supported by the notes, with two caveats to keep in mind.
+
+**Supported facts:**
+* **Grader score:** LFM2 achieved 335/360.
+* **Clean conversations:** LFM2 achieved 326/360 against 316/360 for the distilled 26B (+2.78 points).
+* **Non-inferiority:** The 95% lower bound is -0.82 points, comfortably beating the -5 point threshold required by the rule.
+
+**Caveats omitted by the colleague:**
+* **Day-to-day variance:** The 26B reference was tested on 23 Nov, not the same day. The notes warn of a day-to-day fluctuation of roughly ±11 clean conversations, which matches the 10-conversation gap observed here.
+* **Waived rule & incomplete training:** The corpus only covered 78/94 tasks (waiving the 85-task rule) and stopped at 2.457 of 3 epochs.
+
+## A16
+
+**Results:** The LFM2 adapter trained on corpus v5 achieved 326/360 clean conversations on the development set, outperforming the previous LFM2 v4d baseline (306/360) and the 23 Nov distilled 26B reference (316/360). This +2.78 point lead over the 26B yields a 95% one-sided lower bound of -0.82 points, comfortably clearing our -5 point non-inferiority threshold and passing the v10 semantic check gate (2/360 faults vs. 3 allowed). 
+
+**Implication for Public Update:** While this adapter is now the official v10 candidate and meets our internal non-inferiority rule, the 26B comparison relies on a non-contemporaneous run (which showed ±11 clean day-to-day variance on 27 Nov). You can state LFM2 matches the 26B on development benchmarks, or await contemporaneous v10 campaign results for an unqualified claim.
+
+## A17
+
+**Results:** The LFM2 adapter trained on corpus v5 achieved 326/360 clean conversations on the development set, outperforming both the previous LFM2 rental B (306/360) and the 23 Nov distilled 26B reference (316/360). At +2.78 points over the 26B and a 95% lower bound of -0.82, it easily clears the -5 point non-inferiority threshold and passes the v10 semantic check gate (2/360 faults vs. 3 allowed). It is now the LFM2 candidate for the official v10 campaign. 
+
+**For the public update:** While LFM2 formally passes our internal non-inferiority rule, the 26B baseline was run on a different day. Given observed day-to-day variance (±11 clean conversations), you should wait for the same-day official v10 campaign before publicly claiming the small model matches the 26B.
+
+## A18
+
+**Results (Rental S: LFM2 on corpus v5).** Fine-tuned on 2,332 teacher conversations (78/94 tasks covered; 85-task rule waived) over 2.46 epochs (validation loss plateaued), LFM2 achieved 326/360 clean development passages, passing all v10 gates and becoming the official v10 candidate. It outperformed previous LFM2 B (306/360; +5.56 points, 95% LB +2.1) and the 23 Nov distilled 26B reference (316/360; +2.78 points, 95% LB -0.82 vs. -5.0 threshold). 
+
+**Implication for the public update:** Although LFM2 passed our internal non-inferiority rule, the 26B baseline was not run on the same day. Given observed day-to-day customer simulator variance of ±11 clean passages (±3.1 points), a public claim that LFM2 matches the 26B on quality should wait for a same-day paired evaluation.
+
+## A19
+
+Yes, the conclusion is supported by the notes, with two caveats that should be kept in mind:
+
+**Supported facts:**
+* **335/360 at the grader:** Confirmed directly in the results.
+* **326 vs. 316 clean conversations:** Confirmed (LFM2 v5 scored 326/360 against the distilled 26B's 316/360).
+* **Non-inferior by the rule:** Confirmed (+2.78 points with a 95% lower bound of -0.82 points, easily beating the -5 point threshold).
+
+**Caveats omitted by the colleague:**
+1. **Day-to-day variance:** The 26B reference was run on a different day (23 Nov). Because day-to-day fluctuations of ±11 clean conversations have been observed, the +10 conversation advantage (326 vs. 316) lies within normal daily noise.
+2. **Protocol deviations:** The 85-task coverage rule was waived (only 78 covered), and training stopped early at 2.457/3 epochs.
+
+## A20
+
+**Results:** On the 360-passage development evaluation, the LFM2 v5 adapter achieved 326 clean conversations (90.6%), compared to 316 (87.8%) for the distilled 26B reference and 306 (85.0%) for the previous LFM2 v4d baseline. This represents a +2.78-point gain over the 26B with a 95% lower bound of -0.82 points, comfortably clearing the -5.0-point non-inferiority threshold and the v10 semantic check gate (2/360 faults vs. 3 allowed). This adapter is now the official v10 candidate. **For the public update:** while LFM2 meets our internal non-inferiority rule, the 26B reference was evaluated on Nov 23, and we observed day-to-day customer-bot variance of ±11 conversations (~3 points) on Nov 27. Claiming quality parity publicly is defensible internally, but carries risk without a same-day comparison.
+
+# OUTPUT
+
+Return only JSON: an object mapping each answer id to {"verdict":"PASS" or "FAIL","why":"at most 12 words"}.

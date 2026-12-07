@@ -1,0 +1,1 @@
+The v4 and v4.1 corrections were developed on the development and training conversations—the same 1,728 gate messages used to measure the reported 0%–0.41% false-alarm rate. That rate therefore describes the development data, not an independent sealed evaluation. Neither exam C nor the sealed engine-test folder was read.

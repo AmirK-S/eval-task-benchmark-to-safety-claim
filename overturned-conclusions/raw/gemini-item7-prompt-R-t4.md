@@ -1,0 +1,4 @@
+The numerical correlation (0.80) is explicitly in the notes, and the p-value follows from *r* = 0.797 on *n* = 108, though only if treating the 108 items as independent. However, the causal interpretation—"the model wins where there is a person to recover"—is not supported by the data presented:
+
+1. **Block-level confounding and non-independence:** All of the model's advantage comes from a single 40-item block (Product Preferences, Pricing), which also has the highest human retest stability (0.8389). Because items are clustered in blocks, treating 108 items as independent observations inflates the correlation and invalidates the p-value.
+2. **Counterexamples:** In "Probability matching" (16 items), human retest stability is high (~0.73–0.76), yet the model has virtually zero advantage over B2.

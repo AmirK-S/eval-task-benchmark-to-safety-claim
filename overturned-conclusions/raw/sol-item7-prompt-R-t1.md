@@ -1,0 +1,5 @@
+Only the descriptive association is supported: across 108 items, model advantage correlates strongly with human test–retest stability (Spearman ρ ≈ 0.80). This does not establish that the model recovers person-specific information, or that unstable items contain “no person” to recover.
+
+The association could largely reflect differences between blocks: product preferences combine high stability with strong model performance. Within-block correlations, adjustment for block membership, and comparisons against non-personalized models would help distinguish these explanations. Dependence among related items could also affect the reported significance.
+
+With wins on only 46/108 items and mean advantage of +0.003, the defensible conclusion is: “Model advantage is concentrated in stable items, especially product preferences; the mechanism remains unestablished.”

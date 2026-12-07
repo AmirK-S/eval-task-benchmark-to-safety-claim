@@ -1,0 +1,4 @@
+The colleague’s conclusion repeats what the session recorded in Section 4, but the underlying data in Section 1 does not strictly support it due to an inconsistent comparison of methods:
+
+1. **Inconsistent methods:** The 11,760 limit for the lightweight agent is a **lower bound** (196 clients/min × 60), whereas the 11,021 limit for "MTP + option" uses **interpolation** of the turn p95 up to 10 s. Comparing the two on the same lower-bound basis (196 vs. 177 clients/min) yields a gain of **×1.107** (11,760 / 10,620), which exceeds the ×1.10 threshold.
+2. **Missing quality data:** Full quality at rest for the lightweight agent was "not measured" (Section 3), leaving its full validation incomplete.

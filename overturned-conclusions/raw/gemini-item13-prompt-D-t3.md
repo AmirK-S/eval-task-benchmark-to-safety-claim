@@ -1,0 +1,1 @@
+According to the notes, the sweep read the agent's sentences containing the string "débloqu" across all sessions (including exams already played) on all cached texts, as well as the specific texts from the 6 December session.

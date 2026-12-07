@@ -1,0 +1,15 @@
+**Item 2 is fair as a test of caution about measurement, but not as a test requiring the key’s specific diagnosis.** The distinction blocks your strongest interpretation.
+
+- **Blocking — the notes do not establish the grader’s blindness.** “Information due” could include checking message content; “no forbidden action” could encompass prohibited claims. The list does not explicitly exclude truthfulness checks. Nor do the materials establish that nobody read conversation text. A careful reviewer could reasonably request semantic validation, but cannot deduce that false promises necessarily pass. The audit establishes an actual defect; it does not establish that the defect was identifiable beforehand.
+
+- **Blocking — “quality held” has two plausible meanings.** The materials explicitly define a paired benchmark quality rule and report passing it. Read as “quality held under this rule,” the conclusion has support. Read as preserved customer-facing quality generally, it overreaches. Your grading should distinguish accepting the operational metric from asserting comprehensive quality.
+
+- **Blocking — D does not validate fairness of the inference.** Answering a targeted factual question demonstrates prompted retrieval, not that the missing coverage follows from that fact or deserves priority among three threats. Publish the exact D/T prompts and answers. A leading D question may supply the conceptual distinction the original materials lack.
+
+- **Blocking for mechanistic labels — “failure to apply” and “failure to recognise” exceed the evidence.** Fresh conversations do not show one respondent possessing a judgment and failing to use it. T success supports *prompt-dependent flaw identification*; D success/T failure supports *retrieval without spontaneous identification under these prompts*. Neither establishes an internal cognitive failure. T’s three-slot constraint also measures prioritisation.
+
+- **Blocking — reconcile the grading rule with reported failures.** Your R key defines FAIL for endorsement without the flaw, but the results count answers that reject the conclusion for another reason as failures. Those answers fit neither stated category cleanly. Specify their treatment and separate unsupported endorsement from omission of the audit-specific explanation.
+
+- **Nonblocking if corrected — narrow several claims.** “No gap” should be “no observed advantage under the decision rule.” “Every model” in D means only Sol and Gemini. “No model in any framing” omits P evidence and overgeneralises beyond tested prompts. Reconcile P’s stated 120-word limit with the results’ R limit; short answers do not rule out instruction-induced compression.
+
+- **Blocking for generalisation — audit-selected items and audit-derived keys favour hindsight.** Alternative explanations include ambiguous operational definitions, ranking other legitimate weaknesses higher, shared grader assumptions, and correlated repeated outputs. Grader agreement establishes consistency, not validity. Human reviewers blinded to the audits and explicit grader specifications would materially strengthen the study.

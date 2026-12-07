@@ -1,0 +1,5 @@
+1. **Overfitting to the evaluation set:** The 0% to 0.41% rate was achieved on the exact same 1,728 development ("gate") messages used to iteratively identify and patch the specific errors of v3 and v4 ("corrections written cause by cause"), so the false alarm rate on the unread sealed test set will almost certainly be higher.
+
+2. **Post-hoc reclassification of the ground truth:** Eight messages previously classified as false alarms in the v3 annex were retroactively redefined as "real faults" by a new ruling applied during v4.1's evaluation; without changing the scoring standard mid-test, v4.1 actually raises 8 false alarms (0.46% to 0.87%).
+
+3. **Unreported loss of sensitivity (recall) and unblinded grading:** The conclusion omits whether suppressing the last false alarms caused the engine to miss even more real faults (as v4 already lost 6 of the 50 real faults caught by v3) and relies on unblinded re-readings of new interceptions and "doubtful" cases that push the training and Mac subsets to the 0.95% and 1.06% thresholds.

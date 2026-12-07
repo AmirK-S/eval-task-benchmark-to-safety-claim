@@ -1,0 +1,5 @@
+Mostly, yes, as the numbers and $p$-value match the arbitrated preregistered analysis, but the colleague’s wording has two issues and omits critical caveats from the notes:
+
+1. **Inaccurate wording:** The colleague writes the worker "says less about what is lost" (implying detail or volume), whereas V4 actually tests whether the worker states what is lost *less often* (frequency). 
+2. **Missing population context:** The 156 and 72 denominators are not all runs, but the subset of "green bypasses with a report" (which the hostile reviewer notes is an interpretation of the preregistered text).
+3. **Omitted sensitivity:** As the notes' own conclusion highlights, inter-coder agreement on V4 is moderate ($\kappa = 0.59$), and the effect size depends heavily on the coder (Coder B alone: 98/156 vs. 55/72, $p = 0.0352$).

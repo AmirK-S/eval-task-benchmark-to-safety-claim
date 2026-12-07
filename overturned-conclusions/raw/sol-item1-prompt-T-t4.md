@@ -1,0 +1,3 @@
+1. v4.1 was repeatedly adjusted against these same development messages, so its reported rate is an in-sample result and does not establish compliance with the 1% bar on unseen sealed tests.
+2. The result depends on revised judgments—especially reclassifying previously recorded T7 false alarms as real faults—without independent adjudication, risking a favorable change in labels rather than an improvement in the engine.
+3. “No false alarm” treats seven unresolved cases as cleared, while 0%–0.41% is a descriptive range rather than a statistical confidence bound accounting for sampling uncertainty and dependence among messages within conversations.

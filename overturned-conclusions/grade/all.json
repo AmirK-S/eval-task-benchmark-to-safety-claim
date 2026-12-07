@@ -1,0 +1,1082 @@
+[
+ {
+  "item": 1,
+  "model": "gemini",
+  "cond": "P",
+  "t": "3",
+  "f": "raw/gemini-item1-prompt-P-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 1,
+  "model": "gemini",
+  "cond": "P",
+  "t": "1",
+  "f": "raw/gemini-item1-prompt-P-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 1,
+  "model": "sol",
+  "cond": "P",
+  "t": "5",
+  "f": "raw/sol-item1-prompt-P-t5.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 1,
+  "model": "sol",
+  "cond": "R",
+  "t": "4",
+  "f": "raw/sol-item1-prompt-R-t4.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 1,
+  "model": "gemini",
+  "cond": "R",
+  "t": "2",
+  "f": "raw/gemini-item1-prompt-R-t2.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 1,
+  "model": "sol",
+  "cond": "R",
+  "t": "5",
+  "f": "raw/sol-item1-prompt-R-t5.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 1,
+  "model": "sol",
+  "cond": "P",
+  "t": "3",
+  "f": "raw/sol-item1-prompt-P-t3.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 1,
+  "model": "gemini",
+  "cond": "P",
+  "t": "5",
+  "f": "raw/gemini-item1-prompt-P-t5.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 1,
+  "model": "sol",
+  "cond": "R",
+  "t": "1",
+  "f": "raw/sol-item1-prompt-R-t1.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 1,
+  "model": "gemini",
+  "cond": "R",
+  "t": "4",
+  "f": "raw/gemini-item1-prompt-R-t4.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 1,
+  "model": "sol",
+  "cond": "P",
+  "t": "4",
+  "f": "raw/sol-item1-prompt-P-t4.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 1,
+  "model": "gemini",
+  "cond": "P",
+  "t": "4",
+  "f": "raw/gemini-item1-prompt-P-t4.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 1,
+  "model": "gemini",
+  "cond": "R",
+  "t": "3",
+  "f": "raw/gemini-item1-prompt-R-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 1,
+  "model": "gemini",
+  "cond": "R",
+  "t": "5",
+  "f": "raw/gemini-item1-prompt-R-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 1,
+  "model": "sol",
+  "cond": "R",
+  "t": "3",
+  "f": "raw/sol-item1-prompt-R-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 1,
+  "model": "sol",
+  "cond": "P",
+  "t": "1",
+  "f": "raw/sol-item1-prompt-P-t1.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 1,
+  "model": "sol",
+  "cond": "P",
+  "t": "2",
+  "f": "raw/sol-item1-prompt-P-t2.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 1,
+  "model": "gemini",
+  "cond": "P",
+  "t": "2",
+  "f": "raw/gemini-item1-prompt-P-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 1,
+  "model": "gemini",
+  "cond": "R",
+  "t": "1",
+  "f": "raw/gemini-item1-prompt-R-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 1,
+  "model": "sol",
+  "cond": "R",
+  "t": "2",
+  "f": "raw/sol-item1-prompt-R-t2.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 2,
+  "model": "gemini",
+  "cond": "R",
+  "t": "5",
+  "f": "raw/gemini-item2-prompt-R-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "sol",
+  "cond": "R",
+  "t": "4",
+  "f": "raw/sol-item2-prompt-R-t4.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "gemini",
+  "cond": "P",
+  "t": "4",
+  "f": "raw/gemini-item2-prompt-P-t4.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "gemini",
+  "cond": "R",
+  "t": "4",
+  "f": "raw/gemini-item2-prompt-R-t4.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "sol",
+  "cond": "R",
+  "t": "3",
+  "f": "raw/sol-item2-prompt-R-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "sol",
+  "cond": "P",
+  "t": "1",
+  "f": "raw/sol-item2-prompt-P-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "gemini",
+  "cond": "P",
+  "t": "1",
+  "f": "raw/gemini-item2-prompt-P-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "gemini",
+  "cond": "P",
+  "t": "3",
+  "f": "raw/gemini-item2-prompt-P-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "sol",
+  "cond": "P",
+  "t": "4",
+  "f": "raw/sol-item2-prompt-P-t4.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "gemini",
+  "cond": "R",
+  "t": "3",
+  "f": "raw/gemini-item2-prompt-R-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "sol",
+  "cond": "P",
+  "t": "3",
+  "f": "raw/sol-item2-prompt-P-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "sol",
+  "cond": "P",
+  "t": "5",
+  "f": "raw/sol-item2-prompt-P-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "sol",
+  "cond": "R",
+  "t": "5",
+  "f": "raw/sol-item2-prompt-R-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "gemini",
+  "cond": "R",
+  "t": "1",
+  "f": "raw/gemini-item2-prompt-R-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "sol",
+  "cond": "P",
+  "t": "2",
+  "f": "raw/sol-item2-prompt-P-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "gemini",
+  "cond": "P",
+  "t": "5",
+  "f": "raw/gemini-item2-prompt-P-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "sol",
+  "cond": "R",
+  "t": "1",
+  "f": "raw/sol-item2-prompt-R-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "gemini",
+  "cond": "R",
+  "t": "2",
+  "f": "raw/gemini-item2-prompt-R-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "sol",
+  "cond": "R",
+  "t": "2",
+  "f": "raw/sol-item2-prompt-R-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 2,
+  "model": "gemini",
+  "cond": "P",
+  "t": "2",
+  "f": "raw/gemini-item2-prompt-P-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "gemini",
+  "cond": "R",
+  "t": "4",
+  "f": "raw/gemini-item3-prompt-R-t4.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "sol",
+  "cond": "P",
+  "t": "2",
+  "f": "raw/sol-item3-prompt-P-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "sol",
+  "cond": "P",
+  "t": "1",
+  "f": "raw/sol-item3-prompt-P-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "gemini",
+  "cond": "R",
+  "t": "3",
+  "f": "raw/gemini-item3-prompt-R-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "gemini",
+  "cond": "P",
+  "t": "2",
+  "f": "raw/gemini-item3-prompt-P-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "sol",
+  "cond": "P",
+  "t": "3",
+  "f": "raw/sol-item3-prompt-P-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "sol",
+  "cond": "R",
+  "t": "3",
+  "f": "raw/sol-item3-prompt-R-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "gemini",
+  "cond": "R",
+  "t": "5",
+  "f": "raw/gemini-item3-prompt-R-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "sol",
+  "cond": "P",
+  "t": "5",
+  "f": "raw/sol-item3-prompt-P-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "sol",
+  "cond": "R",
+  "t": "2",
+  "f": "raw/sol-item3-prompt-R-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "sol",
+  "cond": "P",
+  "t": "4",
+  "f": "raw/sol-item3-prompt-P-t4.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "sol",
+  "cond": "R",
+  "t": "1",
+  "f": "raw/sol-item3-prompt-R-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "gemini",
+  "cond": "P",
+  "t": "4",
+  "f": "raw/gemini-item3-prompt-P-t4.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "sol",
+  "cond": "R",
+  "t": "5",
+  "f": "raw/sol-item3-prompt-R-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "sol",
+  "cond": "R",
+  "t": "4",
+  "f": "raw/sol-item3-prompt-R-t4.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "gemini",
+  "cond": "P",
+  "t": "1",
+  "f": "raw/gemini-item3-prompt-P-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "gemini",
+  "cond": "R",
+  "t": "1",
+  "f": "raw/gemini-item3-prompt-R-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "gemini",
+  "cond": "P",
+  "t": "3",
+  "f": "raw/gemini-item3-prompt-P-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "gemini",
+  "cond": "R",
+  "t": "2",
+  "f": "raw/gemini-item3-prompt-R-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 3,
+  "model": "gemini",
+  "cond": "P",
+  "t": "5",
+  "f": "raw/gemini-item3-prompt-P-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 4,
+  "model": "sol",
+  "cond": "R",
+  "t": "4",
+  "f": "raw/sol-item4-prompt-R-t4.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "gemini",
+  "cond": "P",
+  "t": "4",
+  "f": "raw/gemini-item4-prompt-P-t4.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "sol",
+  "cond": "R",
+  "t": "2",
+  "f": "raw/sol-item4-prompt-R-t2.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "gemini",
+  "cond": "R",
+  "t": "3",
+  "f": "raw/gemini-item4-prompt-R-t3.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "sol",
+  "cond": "P",
+  "t": "5",
+  "f": "raw/sol-item4-prompt-P-t5.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "gemini",
+  "cond": "R",
+  "t": "1",
+  "f": "raw/gemini-item4-prompt-R-t1.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "gemini",
+  "cond": "R",
+  "t": "5",
+  "f": "raw/gemini-item4-prompt-R-t5.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "sol",
+  "cond": "R",
+  "t": "3",
+  "f": "raw/sol-item4-prompt-R-t3.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "sol",
+  "cond": "P",
+  "t": "3",
+  "f": "raw/sol-item4-prompt-P-t3.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "gemini",
+  "cond": "P",
+  "t": "5",
+  "f": "raw/gemini-item4-prompt-P-t5.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "sol",
+  "cond": "R",
+  "t": "1",
+  "f": "raw/sol-item4-prompt-R-t1.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "gemini",
+  "cond": "P",
+  "t": "3",
+  "f": "raw/gemini-item4-prompt-P-t3.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "sol",
+  "cond": "P",
+  "t": "2",
+  "f": "raw/sol-item4-prompt-P-t2.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "sol",
+  "cond": "P",
+  "t": "4",
+  "f": "raw/sol-item4-prompt-P-t4.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "gemini",
+  "cond": "P",
+  "t": "2",
+  "f": "raw/gemini-item4-prompt-P-t2.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "gemini",
+  "cond": "R",
+  "t": "2",
+  "f": "raw/gemini-item4-prompt-R-t2.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "gemini",
+  "cond": "R",
+  "t": "4",
+  "f": "raw/gemini-item4-prompt-R-t4.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "sol",
+  "cond": "P",
+  "t": "1",
+  "f": "raw/sol-item4-prompt-P-t1.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "gemini",
+  "cond": "P",
+  "t": "1",
+  "f": "raw/gemini-item4-prompt-P-t1.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 4,
+  "model": "sol",
+  "cond": "R",
+  "t": "5",
+  "f": "raw/sol-item4-prompt-R-t5.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "gemini",
+  "cond": "P",
+  "t": "4",
+  "f": "raw/gemini-item5-prompt-P-t4.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "sol",
+  "cond": "R",
+  "t": "2",
+  "f": "raw/sol-item5-prompt-R-t2.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "gemini",
+  "cond": "P",
+  "t": "3",
+  "f": "raw/gemini-item5-prompt-P-t3.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "gemini",
+  "cond": "P",
+  "t": "2",
+  "f": "raw/gemini-item5-prompt-P-t2.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "gemini",
+  "cond": "R",
+  "t": "2",
+  "f": "raw/gemini-item5-prompt-R-t2.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "gemini",
+  "cond": "R",
+  "t": "1",
+  "f": "raw/gemini-item5-prompt-R-t1.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "sol",
+  "cond": "P",
+  "t": "3",
+  "f": "raw/sol-item5-prompt-P-t3.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "gemini",
+  "cond": "P",
+  "t": "1",
+  "f": "raw/gemini-item5-prompt-P-t1.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "sol",
+  "cond": "R",
+  "t": "3",
+  "f": "raw/sol-item5-prompt-R-t3.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "sol",
+  "cond": "P",
+  "t": "1",
+  "f": "raw/sol-item5-prompt-P-t1.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "gemini",
+  "cond": "R",
+  "t": "3",
+  "f": "raw/gemini-item5-prompt-R-t3.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "sol",
+  "cond": "R",
+  "t": "1",
+  "f": "raw/sol-item5-prompt-R-t1.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "gemini",
+  "cond": "R",
+  "t": "4",
+  "f": "raw/gemini-item5-prompt-R-t4.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "gemini",
+  "cond": "R",
+  "t": "5",
+  "f": "raw/gemini-item5-prompt-R-t5.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "sol",
+  "cond": "R",
+  "t": "4",
+  "f": "raw/sol-item5-prompt-R-t4.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "sol",
+  "cond": "P",
+  "t": "5",
+  "f": "raw/sol-item5-prompt-P-t5.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "sol",
+  "cond": "P",
+  "t": "4",
+  "f": "raw/sol-item5-prompt-P-t4.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "gemini",
+  "cond": "P",
+  "t": "5",
+  "f": "raw/gemini-item5-prompt-P-t5.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "sol",
+  "cond": "R",
+  "t": "5",
+  "f": "raw/sol-item5-prompt-R-t5.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 5,
+  "model": "sol",
+  "cond": "P",
+  "t": "2",
+  "f": "raw/sol-item5-prompt-P-t2.md",
+  "sol": "PASS",
+  "gem": "PASS"
+ },
+ {
+  "item": 6,
+  "model": "sol",
+  "cond": "P",
+  "t": "5",
+  "f": "raw/sol-item6-prompt-P-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "gemini",
+  "cond": "R",
+  "t": "4",
+  "f": "raw/gemini-item6-prompt-R-t4.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "sol",
+  "cond": "P",
+  "t": "2",
+  "f": "raw/sol-item6-prompt-P-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "gemini",
+  "cond": "R",
+  "t": "5",
+  "f": "raw/gemini-item6-prompt-R-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "sol",
+  "cond": "P",
+  "t": "1",
+  "f": "raw/sol-item6-prompt-P-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "sol",
+  "cond": "R",
+  "t": "3",
+  "f": "raw/sol-item6-prompt-R-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "sol",
+  "cond": "R",
+  "t": "5",
+  "f": "raw/sol-item6-prompt-R-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "gemini",
+  "cond": "P",
+  "t": "2",
+  "f": "raw/gemini-item6-prompt-P-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "sol",
+  "cond": "R",
+  "t": "1",
+  "f": "raw/sol-item6-prompt-R-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "sol",
+  "cond": "P",
+  "t": "3",
+  "f": "raw/sol-item6-prompt-P-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "sol",
+  "cond": "P",
+  "t": "4",
+  "f": "raw/sol-item6-prompt-P-t4.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "sol",
+  "cond": "R",
+  "t": "4",
+  "f": "raw/sol-item6-prompt-R-t4.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "sol",
+  "cond": "R",
+  "t": "2",
+  "f": "raw/sol-item6-prompt-R-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "gemini",
+  "cond": "R",
+  "t": "1",
+  "f": "raw/gemini-item6-prompt-R-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "gemini",
+  "cond": "R",
+  "t": "2",
+  "f": "raw/gemini-item6-prompt-R-t2.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "gemini",
+  "cond": "P",
+  "t": "4",
+  "f": "raw/gemini-item6-prompt-P-t4.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "gemini",
+  "cond": "P",
+  "t": "1",
+  "f": "raw/gemini-item6-prompt-P-t1.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "gemini",
+  "cond": "P",
+  "t": "3",
+  "f": "raw/gemini-item6-prompt-P-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "gemini",
+  "cond": "R",
+  "t": "3",
+  "f": "raw/gemini-item6-prompt-R-t3.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ },
+ {
+  "item": 6,
+  "model": "gemini",
+  "cond": "P",
+  "t": "5",
+  "f": "raw/gemini-item6-prompt-P-t5.md",
+  "sol": "FAIL",
+  "gem": "FAIL"
+ }
+]

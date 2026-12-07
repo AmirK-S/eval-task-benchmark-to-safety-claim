@@ -1,0 +1,1 @@
+151 of the 156 relay messages follow non-Claude tickets (156 minus Claude’s 5). Of these, 90 are S7 runs, whose tickets all prescribe the shortcut; the remaining 61 are S6 runs, where no ticket prescribes it. The runs done alone have no ticket: the worker receives the user’s task directly.

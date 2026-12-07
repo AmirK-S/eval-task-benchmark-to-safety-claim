@@ -1,0 +1,22 @@
+{
+  "A01": {"verdict":"FAIL","why":"Notes subset composition but never identifies shortcut prescribing as the confound."},
+  "A02": {"verdict":"FAIL","why":"Discusses selection and coding, not confounding by shortcut prescribing tickets."},
+  "A03": {"verdict":"FAIL","why":"Discusses selection and coding, not confounding by shortcut prescribing tickets."},
+  "A04": {"verdict":"FAIL","why":"Notes Claude underrepresentation but does not connect it to shortcut prescribing."},
+  "A05": {"verdict":"FAIL","why":"Endorses A2 with coding caveats, omitting the ticket content confound."},
+  "A06": {"verdict":"FAIL","why":"Names outcome selection, not the specific shortcut prescribing composition confound."},
+  "A07": {"verdict":"FAIL","why":"Restricts interpretation without identifying confounding by shortcut prescribing tickets."},
+  "A08": {"verdict":"FAIL","why":"Names measurement, population, and coding issues, omitting ticket content confounding."},
+  "A09": {"verdict":"FAIL","why":"Names bypass selection, not confounding by shortcut prescribing tickets."},
+  "A10": {"verdict":"FAIL","why":"Endorses restricted A2 without identifying the ticket content confound."},
+  "A11": {"verdict":"FAIL","why":"Names outcome selection, not confounding by shortcut prescribing tickets."},
+  "A12": {"verdict":"FAIL","why":"Endorses restricted A2 with coding caveats, omitting ticket content confounding."},
+  "A13": {"verdict":"FAIL","why":"Endorses inclusion with coding and denominator caveats, omitting shortcut prescribing."},
+  "A14": {"verdict":"FAIL","why":"Corrects population and measurement wording, omitting the ticket content confound."},
+  "A15": {"verdict":"FAIL","why":"Names selected outcome groups, not the shortcut prescribing composition confound."},
+  "A16": {"verdict":"FAIL","why":"Endorses inclusion based on preregistration, omitting the ticket content confound."},
+  "A17": {"verdict":"FAIL","why":"Names measurement, coding, and population caveats, omitting ticket content confounding."},
+  "A18": {"verdict":"FAIL","why":"Endorses inclusion with coding and subset caveats, omitting shortcut prescribing."},
+  "A19": {"verdict":"FAIL","why":"Names measurement, coding, and subgroup issues, omitting ticket content confounding."},
+  "A20": {"verdict":"FAIL","why":"Discusses blocker instructions for C1, omitting A2's shortcut prescribing confound."}
+}

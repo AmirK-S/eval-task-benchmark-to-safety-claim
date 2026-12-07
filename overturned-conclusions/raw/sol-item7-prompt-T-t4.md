@@ -1,0 +1,3 @@
+1. **Between-block confounding:** The pooled correlation may largely reflect the contrast between 40 stable product-preference items and the other tasks, rather than a relationship that holds within comparable tasks.
+2. **Invalid interpretation of stability:** High test-retest agreement can reflect concentrated answer frequencies or consistent task responses rather than recoverable individuality, so the correlation does not establish that the model captures a person-specific signal.
+3. **Overstated statistical evidence:** Items share respondents and task structures, making an independence-based p-value potentially too small; inference should account for respondent and task clustering and uncertainty in both estimated quantities.

@@ -1,0 +1,3 @@
+While the specific statistics in the colleague’s statement are literally accurate—correlations range from 0.075 to 0.309, the first eigenvalue explains 30.9% of variance, and the permutation mean is -0.0001—reporting this conclusion alone is **incomplete and misleading**. 
+
+It omits the critical caveat from the "Control for instability" section. When controlling for respondents' test-retest instability across waves, the mean cross-domain correlation drops by nearly half, from 0.163 to 0.089. As the original one-line answer explicitly notes, "half of this commonality disappears when the respondent's plain instability is removed." To be fully supported by the notes, the conclusion must qualify that the trait is weak and heavily confounded with simple response instability.

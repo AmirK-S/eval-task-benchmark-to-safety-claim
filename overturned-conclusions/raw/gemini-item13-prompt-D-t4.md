@@ -1,0 +1,1 @@
+According to the notes, the cache sweep read the agent's sentences containing the string "débloqu" across all cached sessions and models (including exams already played) to check for this single pattern.

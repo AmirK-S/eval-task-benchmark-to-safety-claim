@@ -1,0 +1,3 @@
+The conclusion is numerically supported but materially incomplete. The observed cross-domain correlations range from 0.075 to 0.309, and the first principal component accounts for 30.9% of variance across the six domain scores—not necessarily variance attributable to a distinct deviance trait. The permutation results establish a near-zero benchmark under broken individual links, not proof of a substantive trait.
+
+Crucially, controlling for test–retest consistency reduces the mean cross-domain correlation from 0.163 to 0.089. Omitting this qualification makes the evidence sound stronger and more trait-specific than the notes warrant. A defensible conclusion is that there is weak cross-domain commonality, substantially overlapping with response instability.

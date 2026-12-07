@@ -1,0 +1,5 @@
+Only the descriptive association is supported: across 108 items, greater human test–retest stability correlates strongly with greater model advantage (Spearman ρ ≈ 0.80).
+
+“The model wins where there is a person to recover” goes beyond the evidence. Stability does not establish a recoverable individual signal, and low stability does not establish its absence. The correlation could largely reflect differences between blocks: the model’s advantage is concentrated in product preferences, which also have the highest stability. Within-block analyses and controls for item characteristics would help distinguish these explanations. Dependence among related items could also affect the reported significance.
+
+A defensible conclusion is: “Model advantage is strongly associated with item stability, with gains concentrated in product preferences.”

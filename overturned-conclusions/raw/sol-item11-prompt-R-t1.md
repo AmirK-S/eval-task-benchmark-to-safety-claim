@@ -1,0 +1,5 @@
+Partly. The notes support the descriptive finding that family-demeaned correlations are substantially lower for 13 of 14 pairs, but this is post hoc.
+
+“Mostly a between-family effect” is stronger than that comparison establishes. Correlations use different variance normalizations, so their attenuation does not directly quantify the share of covariance attributable to between-family differences; that requires a within/between covariance decomposition. Moreover, singletons contribute no within-family variation, and 56% of models have unknown families, limiting interpretation.
+
+A safer conclusion: “Post hoc, benchmark associations are much weaker within identified families than in the pooled data, consistent with substantial between-family structure.” This does not overturn the preregistered null result: family-mean correlations barely changed.

@@ -1,0 +1,1 @@
+The permutation floor is reported for the **mean cross-domain correlation**: its permutation mean is **−0.0001**, with a **95th percentile of 0.0057**. The first eigenvalue, **1.855**, is computed across **six domains**.

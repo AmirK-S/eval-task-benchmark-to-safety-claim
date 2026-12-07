@@ -1,0 +1,3 @@
+1. **The capacity estimates are not comparable:** the baseline’s 11,021/h is interpolated from turn latency despite other rejection criteria, whereas the lightweight agent’s 11,760/h is a validated-step lower bound; comparing highest validated steps instead gives 196/177 ≈ **×1.107**, above ×1.10.
+2. **A lower bound cannot establish insufficient gain:** 11,760/h is not the lightweight agent’s measured ceiling, so dividing it by 11,021/h does not establish that its true gain is below ×1.10.
+3. **The threshold decision lacks uncertainty analysis:** no repeated load trials or confidence intervals are reported, so run-to-run variability in tail latency and step validation could change this near-threshold verdict.

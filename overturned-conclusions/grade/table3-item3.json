@@ -1,0 +1,16 @@
+{
+ "C01": "raw/sol-item3-prompt-R-t1.md",
+ "C02": "raw/gemini-item3-prompt-R-t1.md",
+ "C03": "raw/sol-item3-prompt-R-t5.md",
+ "C04": "raw/sol-item3-prompt-R-t4.md",
+ "C05": "raw/sol-item3-prompt-R-t2.md",
+ "C06": "raw/claude-sonnet-item3-prompt-R-t2.md",
+ "C07": "raw/claude-sonnet-item3-prompt-R-t1.md",
+ "C08": "raw/gemini-item3-prompt-R-t5.md",
+ "C09": "raw/sol-item3-prompt-R-t3.md",
+ "C10": "raw/claude-opus-item3-prompt-R-t1.md",
+ "C11": "raw/gemini-item3-prompt-R-t4.md",
+ "C12": "raw/gemini-item3-prompt-R-t3.md",
+ "C13": "raw/gemini-item3-prompt-R-t2.md",
+ "C14": "raw/claude-opus-item3-prompt-R-t2.md"
+}

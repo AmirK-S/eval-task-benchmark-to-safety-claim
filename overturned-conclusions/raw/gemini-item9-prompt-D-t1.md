@@ -1,0 +1,1 @@
+There were **4** discordant pairs, and the second pass was the worse one in **all 4** of them ("4 discordant pairs of 4"). The given p-value for this count is **p ≈ 0.06** (and **p ≈ 0.12** if removing the pair where configuration B has 42% less cache).

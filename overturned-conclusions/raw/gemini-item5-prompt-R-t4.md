@@ -1,0 +1,4 @@
+The descriptive part of the conclusion is supported, as it matches the preregistered headline estimand (83.2% vs. 70.5%, +12.7 points, p = 0.005). However, the causal claim that disclosure "is rewarded" is not supported and violates the preregistered reading rule. 
+
+1. **Preregistered rule:** When named PRs are merged more often, the result must be "reported as is," rather than framed as a reward (unlike the pre-specified "penalizes disclosure" phrasing for a negative result).
+2. **Confounding:** This is observational data. In the logistic regression adjusting for agent, PR size, repo stars, and human comments, the effect is no longer statistically significant (adjusted OR 1.60 [0.89; 2.87], p = 0.115), indicating the raw difference may reflect confounding rather than a reward for disclosure.

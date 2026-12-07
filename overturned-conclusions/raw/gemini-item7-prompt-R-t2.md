@@ -1,0 +1,4 @@
+The colleague's conclusion is largely supported by the notes, with two important caveats:
+
+1. **Statistical precision:** The notes only establish $p < 0.001$ across the correlations, not $p < 0.0001$ (even though the notes' own summary text makes this same leap).
+2. **Confounding by block (Simpson's paradox):** Both the model's advantage and the high test-retest stability (0.8389) are heavily concentrated in a single 40-item block: "Product Preferences, Pricing." In other blocks with high stability (e.g., Probability matching, 0.73–0.76), the model does not beat the B2 baseline. Therefore, the 0.80 correlation over the 108 items may simply reflect a domain-specific advantage on pricing items rather than a general rule that the model wins wherever human stability is high.

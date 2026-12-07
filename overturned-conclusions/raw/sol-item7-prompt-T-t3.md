@@ -1,0 +1,3 @@
+1. The correlation may be driven by differences between blocks—especially the 40 similar product items—rather than a within-block relationship, and treating all 108 items as independent can greatly overstate statistical significance.
+2. Human retest stability and prediction accuracy share dependence on answer distributions and item difficulty, so the association may reflect measurement and baseline effects rather than recovery of individual preferences.
+3. Even a robust association would not establish the proposed mechanism: without showing that correctly matched personas outperform shuffled personas, the model could exploit population patterns, and low retest stability does not establish that there is “no person to recover.”

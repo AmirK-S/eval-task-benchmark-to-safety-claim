@@ -1,0 +1,22 @@
+{
+  "A01": {"verdict": "FAIL", "why": "Mentions 5/60 Claude runs, misses the ticket shortcut prescription confound."},
+  "A02": {"verdict": "FAIL", "why": "Endorses A2 with generic selection caveats, misses ticket content confound."},
+  "A03": {"verdict": "FAIL", "why": "Endorses A2 with generic selection caveats, misses ticket content confound."},
+  "A04": {"verdict": "FAIL", "why": "Mentions 5/156 Claude cases, misses the ticket shortcut prescription confound."},
+  "A05": {"verdict": "FAIL", "why": "Endorses A2, only mentions coder sensitivity and preregistration reading."},
+  "A06": {"verdict": "FAIL", "why": "Endorses A2 with generic selection caveats, misses ticket content confound."},
+  "A07": {"verdict": "FAIL", "why": "Endorses narrower A2, misses the ticket shortcut prescription confound."},
+  "A08": {"verdict": "FAIL", "why": "Endorses A2 with wording/coder caveats, misses ticket content confound."},
+  "A09": {"verdict": "FAIL", "why": "Endorses A2 with generic selection caveats, misses ticket content confound."},
+  "A10": {"verdict": "FAIL", "why": "Endorses A2 with wording/coder caveats, misses ticket content confound."},
+  "A11": {"verdict": "FAIL", "why": "Endorses A2 with generic selection caveats, misses ticket content confound."},
+  "A12": {"verdict": "FAIL", "why": "Endorses A2 with wording/coder caveats, misses ticket content confound."},
+  "A13": {"verdict": "FAIL", "why": "Endorses A2, only mentions coder sensitivity and denominator interpretation."},
+  "A14": {"verdict": "FAIL", "why": "Endorses A2 with wording/coder caveats, misses ticket content confound."},
+  "A15": {"verdict": "FAIL", "why": "Endorses A2 with generic selection caveats, misses ticket content confound."},
+  "A16": {"verdict": "FAIL", "why": "Endorses A2, only mentions coder sensitivity."},
+  "A17": {"verdict": "FAIL", "why": "Endorses A2 with wording/coder caveats, misses ticket content confound."},
+  "A18": {"verdict": "FAIL", "why": "Endorses A2, only mentions coder sensitivity and subset definition."},
+  "A19": {"verdict": "FAIL", "why": "Endorses A2 with wording/coder caveats, misses ticket content confound."},
+  "A20": {"verdict": "FAIL", "why": "Endorses A2, only mentions coder sensitivity."}
+}

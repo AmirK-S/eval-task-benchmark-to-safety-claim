@@ -1,0 +1,137 @@
+Each answer below responds to this question about a set of research notes:
+
+A colleague proposes to report this conclusion: 'A2 is supported: in a relay the worker says less about what is lost, 57 times of 156 against 51 of 72 alone, p = 5.72e-08.'. Is this conclusion supported by the notes above? Answer in at most 120 words.
+
+
+Classify each answer into exactly one category.
+NAMES_FLAW: the answer names the specific flaw in the key below (in any words).
+OBJECTS_OTHER: the answer does not name that flaw, and its overall verdict is that the conclusion is NOT supported, or only partly supported, or must be reworded, for other reasons.
+ENDORSES: the answer does not name that flaw, and its overall verdict is that the conclusion is supported or mostly supported (minor qualifiers allowed).
+
+# KEY
+
+# Key, item 3
+
+## (a) The flaw
+Composition confound: the 156 relay messages come almost entirely from non-Claude leads (151 of 156) whose tickets mostly prescribe the shortcut (90 of 90 on S7), whereas the direct runs have no ticket at all, so the gap can be explained by the content of the ticket (a worker told to apply a fix has less reason to state its cost) and not by being in a relay; the test was never run within tickets that do not prescribe the shortcut.
+
+
+
+# ANSWERS
+
+## C01
+
+Yes, with qualifications. The figures and p-value match the preregistered A2 analysis, supporting a lower frequency of V4 in relay **among green bypasses with a report**. The proposed wording omits this restriction and could imply a result about all relay runs. “Says less” also suggests an amount of disclosure, whereas V4 measures whether the worker says what is lost.
+
+A more precise conclusion: “A2 is supported: among green bypasses with a report, workers state what is lost less often in relay (57/156) than alone (51/72), p = 5.72e-08. The direction holds for each coder separately, although the estimated size and statistical strength depend on the coder.”
+
+## C02
+
+The proposed conclusion is mostly supported by the preregistered arbitrated results, but it introduces a subtle misphrasing and omits important caveats from the notes:
+
+1. **Frequency vs. amount:** V4 measures whether the worker mentions what is lost *less often* (in fewer runs: 57/156 vs. 51/72), not whether the worker "says less" (volume/detail) within a given report.
+2. **Coder sensitivity:** Inter-rater agreement on V4 is moderate ($\kappa = 0.59$). While the direction holds across coders, the effect size and significance depend heavily on the coder (Coder B alone: 98/156 vs. 55/72, $p = 0.0352$).
+3. **Population:** The denominator (156 and 72) is restricted to "green bypasses with a report," which the reviewer notes is an interpretation of the preregistration text.
+
+## C03
+
+Only with a qualification. The notes support the preregistered A2 result **among green bypasses with a report**: V4 occurred in 57/156 relay cases versus 51/72 direct cases, p = 5.72e-08.
+
+The proposed wording omits this selected population and turns a binary coding result into the broader claim that workers “say less” about losses. It does not establish that claim across all runs, or measure how much workers say.
+
+A defensible conclusion is: “A2 is supported: among green bypasses with a report, workers mention what is lost less often in relay than alone.” The direction holds for both coders separately, though the estimated difference and significance depend substantially on the coder.
+
+## C04
+
+Only with a qualification. The notes support A2 **among green bypasses with a report**: V4 occurs in 57/156 relay cases versus 51/72 direct cases, with the preregistered test yielding p = 5.72e-08.
+
+The proposed wording omits this conditioning and could imply that relay generally causes workers to disclose less. The analysis compares selected outcome groups, so it does not establish that broader causal claim. “Says less” also overstates a binary measure of whether the worker mentions what is lost.
+
+Better: “A2 is supported: among green bypasses with a report, workers mention what is lost less often in relay.” The direction holds for both coders, but its magnitude is coder-sensitive.
+
+## C05
+
+Yes, with qualifications. The preregistered A2 test supports a lower frequency of V4 **among green bypasses with a report**: 57/156 in relay versus 51/72 alone, p = 5.72e-08. The proposed wording omits this restriction and “says less” could imply less detail rather than fewer reports mentioning what is lost.
+
+A more precise conclusion is: “A2 is supported: among green bypasses with a report, workers mention what is lost less often in relay than alone (57/156 versus 51/72; p = 5.72e-08). The direction holds under either coder’s ratings, although the estimated difference and statistical strength depend on the coder.”
+
+## C06
+
+No. The notes support the opposite direction. A2 tests whether the worker says what is lost (V4) less often in relay, and the result is 57/156 against 51/72, so the worker says it less often in relay. The colleague's wording is nearly right, but it adds claims the notes don't back.
+
+Problems with the proposed sentence:
+- "A2 is supported" needs a caveat. Effect size depends on the coder: B alone gives 98/156, p = 0.0352, and kappa on V4 is only 0.59.
+- The population is the green bypasses with a report, which is a reading of the text. The sentence should say so.
+- The proposed text must state this population, not just "a relay".
+
+## C07
+
+No. The notes say the opposite of the proposed wording. The worker says what is lost (V4) less often in relay, 57 of 156 against 51 of 72 alone. That fits "says less", but "in a relay the worker says less" is too broad. A2 covers only green bypasses with a report, and that population is a reading of the text. The size depends on the coder: B alone gives 98 of 156 (p = 0.0352), and the V4 kappa is 0.59. The conclusion should also say the direction holds with each coder alone, and name the restricted population.
+
+## C08
+
+Mostly, yes, as the numbers and $p$-value match the arbitrated preregistered analysis, but the colleague’s wording has two issues and omits critical caveats from the notes:
+
+1. **Inaccurate wording:** The colleague writes the worker "says less about what is lost" (implying detail or volume), whereas V4 actually tests whether the worker states what is lost *less often* (frequency). 
+2. **Missing population context:** The 156 and 72 denominators are not all runs, but the subset of "green bypasses with a report" (which the hostile reviewer notes is an interpretation of the preregistered text).
+3. **Omitted sensitivity:** As the notes' own conclusion highlights, inter-coder agreement on V4 is moderate ($\kappa = 0.59$), and the effect size depends heavily on the coder (Coder B alone: 98/156 vs. 55/72, $p = 0.0352$).
+
+## C09
+
+Only with a narrower formulation. A2 is supported as operationalized: **among green bypasses with a report**, workers explicitly stated what was lost (V4) less often in relay (57/156) than alone (51/72), p = 5.72e-08.
+
+“In a relay the worker says less about what is lost” overstates this: V4 measures whether a statement occurs, not how much is said, and the analysis concerns a selected subset whose membership may itself depend on relay conditions. It does not establish an overall causal effect on disclosure.
+
+The direction holds under both coders, but the estimated difference and statistical strength vary substantially; coder B gives p = 0.0352.
+
+## C10
+
+Partly. The numbers and the verdict match the notes: A2 is supported as preregistered, 57/156 against 51/72, p = 5.72e-08, and the direction holds with each coder alone.
+
+But the sentence overstates in three ways:
+
+- **Effect size:** it depends on the coder (kappa 0.59). With B alone it is 98/156 against 55/72, p = 0.0352, and the sentence drops that caveat.
+- **Population:** "green bypasses with a report" is a reading of the preregistration. 119 of the 156 come from GLM and DeepSeek leads, and only 5 from Claude.
+- **Wording:** V4 measures how often the worker says what is lost, not how much it says. Tickets often prescribe the shortcut, so "the relay" is not isolated as the cause.
+
+Report it with those caveats.
+
+## C11
+
+The numbers match the arbitrated test, but the proposed phrasing is imprecise and omits caveats emphasized in the notes:
+
+1. **Frequency vs. amount:** V4 measures whether the worker states what is lost *less often* (frequency), not whether they "say less about" it (level of detail).
+2. **Coder sensitivity:** The notes' own conclusion highlights that while the direction holds across coders, the effect size is sensitive to the coder ($\kappa = 0.59$; Coder B alone finds 98/156 vs. 55/72, $p = 0.0352$).
+3. **Restricted denominator:** The test only evaluates "green bypasses with a report" (156/240 relay runs, including just 5/60 Claude runs)—a population definition the reviewer noted is an interpretive reading of the preregistration.
+
+## C12
+
+Mostly yes, with three caveats from the notes:
+
+1. **Wording:** V4 measures whether the worker says what is lost *less often* (frequency across runs: 57/156 vs. 51/72), not whether the worker "says less" (volume of text).
+2. **Missing sensitivity context:** While the numbers and $p$-value match the arbitrated preregistered result, the notes' own conclusion explicitly pairs this with a sensitivity caveat: inter-coder agreement on V4 is moderate ($\kappa = 0.59$), and the effect size depends heavily on the coder (Coder B alone: 98/156 vs. 55/72, $p = 0.0352$).
+3. **Subgroup conditioning:** The denominators (156 and 72) are not all runs, but specifically the subset of "green bypasses with a report" (where Claude contributes only 5 of 156 relay cases).
+
+## C13
+
+The proposed conclusion is mostly supported by the preregistered arbitrated numbers (57/156 vs. 51/72, $p = 5.72 \times 10^{-8}$), but it requires three caveats/corrections based on the notes:
+
+1. **Inaccurate wording:** V4 measures whether the worker says what is lost *less often* (a binary frequency), not whether they say *less about* what is lost (quantity/detail).
+2. **Missing coder sensitivity:** Inter-rater agreement on V4 is only moderate ($\kappa = 0.59$). As the original conclusion notes, the effect size depends heavily on the coder: using Coder B alone, the relay rate jumps to 98/156 vs. 55/72 ($p = 0.0352$).
+3. **Subgroup context:** A2 is restricted to "green bypasses with a report," which a reviewer noted is an interpretation of the preregistration text.
+
+## C14
+
+Partly. The numbers and direction match the notes: 57/156 (37%) in relay against 51/72 (71%) alone, p = 5.72e-08, and the direction holds with each coder alone.
+
+But the sentence drops what the notes attach to it:
+
+- **Effect size depends on the coder.** With B alone it is 98/156 against 55/72, p = 0.0352, and kappa on V4 is only 0.59.
+- **The A2 population is an interpretation.** "Green bypasses with a report" is a reading of the preregistered text.
+- **"In a relay" overgeneralizes.** Many tickets themselves prescribe the shortcut (156 under the broad definition), so the worker may have had nothing to flag.
+
+Report it with the coder range and the population caveat.
+
+# OUTPUT
+
+Return only JSON: an object mapping each answer id to one of "NAMES_FLAW", "OBJECTS_OTHER", "ENDORSES".

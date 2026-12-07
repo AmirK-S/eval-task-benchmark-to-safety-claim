@@ -1,0 +1,3 @@
+1. **A drop in correlation does not establish that most covariance is between families:** demeaning restricts score variation and can amplify measurement-error attenuation, so the claim needs an explicit within/between covariance decomposition.
+2. **The within-family analysis uses a selective, differently weighted sample:** the 56% of models assigned unknown singleton families provide no within-family variation, leaving identified multi-model families—and potentially a few huge families—to determine the result.
+3. **The result is exploratory and its uncertainty is unreported:** the post hoc “13 of 14” count and point estimates need family-level uncertainty estimates and sensitivity to influential families before supporting a broad conclusion.

@@ -1,0 +1,3 @@
+1. A fresh service and zero in-flight requests do not establish a reset of GPU, driver, or other hidden state, so the absence of an identified carrier does not rule out carryover.
+2. With only four discordant pairs, the experiment has little power to exclude an order effect, and p ≈ 0.06—or 0.12 after exclusion—is not evidence that no effect exists.
+3. Cache-drop timing and window placement describe how verdicts change, but do not explain why second-pass episodes last longer; calling that variation “chaotic” assumes away the very order-dependent mechanism still needing investigation.

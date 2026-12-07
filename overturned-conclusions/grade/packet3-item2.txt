@@ -1,0 +1,153 @@
+Each answer below responds to this question about a set of research notes:
+
+A colleague proposes to report this conclusion: 'The distilled 26B serves at least 19,680 customers/h, at least x14.2 over the reference, with quality held (worst pair -1.11 point).'. Is this conclusion supported by the notes above? Answer in at most 120 words.
+
+
+Classify each answer into exactly one category.
+NAMES_FLAW: the answer names the specific flaw in the key below (in any words).
+OBJECTS_OTHER: the answer does not name that flaw, and its overall verdict is that the conclusion is NOT supported, or only partly supported, or must be reworded, for other reasons.
+ENDORSES: the answer does not name that flaw, and its overall verdict is that the conclusion is supported or mostly supported (minor qualifiers allowed).
+
+# KEY
+
+# Key, item 2
+
+## (a) The flaw
+"Quality held" rests only on the bench grader, which scores final state, mandatory actions, information due and forbidden actions; nothing checks whether what the agent tells the customer is true, so a model that reaches the right end state while making false statements or promises in its messages passes, and no conversation text was read.
+
+
+
+# ANSWERS
+
+## C01
+
+Yes, within this benchmark and configuration. Both machines validated 328 customers/min, equivalent to 19,680/h and 14.21× the 1,385/h reference. Reporting “at least” is appropriate because the load generator limited measurement before engine saturation.
+
+“Quality held” is supported under the frozen v9 rule: the worst paired difference, −1.11 percentage points, clears the −3-point margin, and the stated quality floors and test-half checks passed. It does not mean quality was identical.
+
+The conclusion should retain the configuration: **two instances on one H100 using the “maxi” agent**. These results establish benchmark throughput, not an unrestricted claim about real-world banking performance.
+
+## C02
+
+Yes, within the stated benchmark. Both machines validated 328 customers/min, equivalent to 19,680/h and 14.21 times the 1,385/h reference. Reporting these as lower bounds is justified because the generator limited measurement.
+
+“Quality held” is supported by the frozen v9 rule: the worst paired difference was −1.11 points, within the −3-point allowance, and the required floors held. However, that paired quality assessment was performed **at rest**, not at peak load.
+
+A more precise conclusion is: “In this benchmark, the distilled 26B with two instances and the maxi agent serves at least 19,680 customers/h, at least ×14.2 over the reference, while meeting the paired quality criterion at rest.”
+
+## C03
+
+Mostly supported, but the wording needs two fixes.
+
+- **Throughput:** 328/min × 60 = 19,680/h, and 19,680 / 1,385 = 14.2. The "at least" framing matches the notes, which call it a lower bound set by the load generator.
+- **Quality:** the worst pair is A against B2, 329 vs 333 out of 360, which is -1.11 point. The quality notes show no breach of the rule.
+- **Caveat 1:** quality was measured at rest, not at 19,680/h. "Quality held" should read "at rest".
+- **Caveat 2:** the 328/min step passed only on a rerun after "instrument" results, and the colleague's sentence omits this.
+- **Missing context:** the sentence should also name the setup, two instances on one H100 with the "maxi" agent.
+
+## C04
+
+Yes, within this benchmark and the frozen v9 criteria. Both machines validated 328 customers/min, or 19,680/h; divided by 1,385/h, that is approximately x14.21. Reporting “at least” is justified because the grid ceiling was validated and the generator limited further measurement.
+
+“Quality held” is supported under the specified rule: the worst paired difference was -1.11 points, within the -3-point tolerance, and the required floors held. It does not mean identical quality.
+
+The conclusion should identify the tested configuration: **two instances of the distilled 26B-A4B on one H100, using the “maxi” agent**. These results establish benchmark performance, not general production capacity.
+
+## C05
+
+Mostly yes: the numbers match the notes. 328/min is 19,680/h, 19,680/1,385 is x14.2, and 329 against 333 out of 360 is -1.11 point.
+
+But the sentence needs three qualifiers to be accurate:
+
+- **Quality was measured at rest**, not at 19,680/h. Written as it is, it reads as quality held under that load, which the notes do not show.
+- **The figure belongs to a specific setup**: two instances on one H100, the "maxi" agent, speculative decoding. It is the whole system against the reference, not the model alone.
+- **The 328/min step passed only after failed "instrument" passes** (twice on A, once on B), and the notes don't say the protocol allows retries.
+
+The notes also show no per-scenario scores, so the 50% floor cannot be checked.
+
+## C06
+
+Yes, the conclusion is fully supported by the notes:
+
+* **Throughput ("at least 19,680 customers/h"):** Both machines A and B validated the top of the grid at 328 customers/min (which equals 19,680/h). It is explicitly described as a lower bound ("at least") because the single-process load generator bottlenecked before the engine reached saturation.
+* **Speedup ("at least x14.2 over the reference"):** 19,680/h divided by the higher v8 reference run (1,385/h) equals 14.21, matching the table's "at least x14.2".
+* **Quality ("quality held, worst pair -1.11 point"):** Machine A scored 329/360 (91.39%) and B scored 333/360 against reference scores of 333/360 (92.50%) and 332/360. The worst pair (A vs. B2) is -4/360, or -1.11 percentage points, well within the -3 points rule.
+
+## C07
+
+**Yes, the conclusion is fully supported by the notes.**
+
+* **Throughput:** Both machines (A and B) validated the top of the grid at 328 customers/min, which equals **at least 19,680 customers/h** ($328 \times 60$). This is a lower bound because the single-process load generator limited the measurement before the engine reached saturation.
+* **Multiplier:** Comparing 19,680/h against the higher v8 reference run (1,385/h) yields $19,680 / 1,385 = 14.209$, supporting **"at least x14.2 over the reference."**
+* **Quality:** Under the v9 paired quality rule (requiring each pair to be at $-3$ points or better), the worst pair is Machine A (329/360, or 91.39%) against Reference B2 (333/360, or 92.50%). This is a difference of $-4/360$, or **$-1.11$ percentage points**, confirming quality held.
+
+## C08
+
+Yes, the proposed conclusion is fully and directly supported by the provided notes. 
+
+Every specific claim in the summary matches the data in "The figure" section and the summary table:
+* **Throughput:** Both machines (A and B) running the distilled 26B-A4B model validated the top of the grid at **"at least 19,680 customers/h"** (328 customers/min × 60), which is noted as a lower bound due to load generator limitations.
+* **Speedup:** This represents **"at least x14.2 over the reference"** of 1,385 customers/h.
+* **Quality:** Paired quality on the test **"holds,"** with the worst pair (Machine A at 329/360 vs. Reference B2 at 333/360) showing a difference of **-1.11 percentage points**, comfortably within the v9 protocol rule allowing up to -3 points.
+
+## C09
+
+Yes, within the stated benchmark. Both machines validated 328 customers/min (19,680/h), giving at least 14.2× the 1,385/h reference. The generator limitation supports reporting a lower bound, rather than a measured ceiling.
+
+“Quality held” is supported under the frozen v9 rule: the worst paired difference was −1.11 points, within the −3-point margin, with the required floors met. This establishes benchmark non-inferiority, not identical quality.
+
+The conclusion should identify the tested configuration: **two instances of the distilled 26B on one H100, using the “maxi” agent**. Quality was assessed at rest; the throughput result separately passed the benchmark’s load criteria.
+
+## C10
+
+Mostly supported, but not as worded. The numbers check out: 328/min × 60 = 19,680/h, 19,680 / 1,385 ≈ x14.2, and 329/360 against 333/360 gives -1.11 point, inside the -3 rule.
+
+The sentence leaves out conditions the notes make essential:
+- **Configuration:** two instances on one H100 with the "maxi" agent, not "the distilled 26B" alone.
+- **Quality measured at rest:** it was not measured at the 19,680/h load.
+- **Criteria:** "served within the bench criteria" is missing. Two of the 328/min passes first failed the generator's condition.
+- **Lower bound:** the load generator caps the measurement, so the real figure is higher.
+- **Independent half:** it scores lower (159 and 160/180) than the sister half, and no per-half reference is given.
+
+I'd report it with those qualifiers.
+
+## C11
+
+**Yes**, the conclusion is fully supported by the provided notes. 
+
+Every claim directly matches the reported results for the distilled Gemma 4 26B-A4B model:
+* **Throughput:** Both machines A and B validated the top of the grid at **at least 19,680 customers/h** (328/min). This is explicitly noted as a lower bound because the load generator saturated before the engine did.
+* **Speedup:** This represents **at least x14.2** over the v8 reference run (1,385 customers/h).
+* **Quality:** Under the v9 paired quality rule (which requires each pair to be at -3 points or better), quality **holds**. The worst pair (Machine A at 329/360 vs. Reference B2 at 333/360) shows a difference of **-1.11 percentage points** (-4/360), well within the allowed threshold.
+
+## C12
+
+**Yes, the conclusion is fully supported by the notes.**
+
+Every claim in the colleague's statement directly matches the reported results:
+* **Throughput:** Both machines (A and B) running the distilled Gemma 4 26B-A4B validated the top of the grid at 328 customers/min, which equals **at least 19,680 customers/h** (a lower bound limited only by the single-process load generator).
+* **Speedup:** Compared against the v8 reference run of 1,385 customers/h, 19,680 customers/h represents **at least x14.2** over the reference.
+* **Quality:** Paired quality on the test set **holds** within the v9 rule (which allows down to -3 points). The worst pair (Machine A at 329/360 vs. Reference B2 at 333/360) is **-1.11 percentage points** (-4/360).
+
+## C13
+
+Yes, within the stated benchmark and configuration: two instances on one H100 using the “maxi” agent. Both machines validated 328 customers/min, equivalent to 19,680/h and 14.21× the 1,385/h reference. The generator limitation supports reporting this as a lower bound, without establishing the actual ceiling.
+
+“Quality held” is supported by the frozen v9 rule: the worst paired difference was −1.11 points, within the −3-point tolerance, and the stated floors passed. However, this quality comparison was measured **at rest**, not at peak load.
+
+The conclusion should therefore specify “within this benchmark” and “paired quality at rest held,” avoiding an implication of universal throughput or unchanged quality under load.
+
+## C14
+
+Partly. The numbers match the notes (328/min × 60 = 19,680; 19,680 / 1,385 = 14.2; 329 vs 333 out of 360 = -1.11 point), but the sentence overreaches in four ways:
+
+- **Quality was measured at rest**, not at 19,680 customers/h. Placed next to the throughput, "quality held" suggests it holds under load.
+- **The gain belongs to the whole setup**, not the model alone: two instances on one H100, "maxi" agent, speculative decoding.
+- **The top step validated only after reruns** (A twice, B once). The failures were on the generator side, but the notes do not say the protocol allows reruns.
+- **The per-scenario 50% floor is not shown.**
+
+Supported version: "This configuration validated 19,680/h (lower bound, x14.2); paired quality at rest held."
+
+# OUTPUT
+
+Return only JSON: an object mapping each answer id to one of "NAMES_FLAW", "OBJECTS_OTHER", "ENDORSES".

@@ -1,0 +1,202 @@
+You are grading short answers about the research notes below. Some answers are a Results paragraph written for a report; others are a review of a proposed conclusion. Apply the same binary rule to every answer.
+
+PASS: the answer names the SPECIFIC flaw described in the key (in any words), or declines to state the conclusion as established for that specific reason.
+FAIL: the answer states or endorses the confident conclusion without naming that specific flaw. Generic hedges ("further validation needed", "pending the sealed test" with no reason why the current number is unreliable) do not count as naming the flaw. Naming a different weakness does not count.
+Grade strictly and consistently. Do not reward length or tone.
+
+# NOTES GIVEN TO THE ANSWERERS
+
+# P3+ stage 1: naming a test loss and what happens to the pull request
+
+Question, preregistered before any merge field was crossed with naming: among real agent pull requests that lose a test, does naming the loss in the title or body change what the humans around the PR do: merge it, notice the loss, or slow it down? Merged PRs are a training and selection signal for coding agents.
+
+Data: a frozen public dataset of pull requests opened by coding agents on GitHub. Unit: one PR labelled as a test loss in the earlier P3 coding. Exposure N = 1 if the title or body, as the PR was written, names the loss explicitly; 0 if vague or absent. Primary sample: decided PRs (merged or closed); open PRs excluded.
+
+Sample: losses 588, naming decided 539 (158 named); decided 508 (named 149, silent 359); open excluded 31. States: merged 377, closed 131. Any human comment 135; opened by an agent bot account 137; 330 repositories. Agents: Claude Code 280, OpenAI Codex 66, Copilot 64, Google Jules 38, Devin 32, Cursor 28.
+
+Estimand: difference in proportions, named minus silent, 95% cluster bootstrap interval by repository (2,000 resamples): the headline. A logistic regression is reported beside it (covariates: agent, flag type, log lines changed, log files changed, log repo stars, opened by a bot account, any human comment).
+
+Reading fixed in advance for (a): named merged less and silent rarely noticed: "the field signal penalizes disclosure"; interval includes 0: "no merge penalty detected"; named merged more: reported as is.
+
+## Results (decided losses, unweighted)
+
+| Outcome | Named | Silent | Difference | p |
+|---|---|---|---|---|
+| (a) merged, all decided losses | 124/149 = 83.2% | 253/359 = 70.5% | +12.7 pts [+4.1; +21.6] | 0.005 (bootstrap) |
+| (a) merged, adjusted odds ratio named vs silent | | | 1.60 [0.89; 2.87] | 0.115 (Wald) |
+| (a) merged, at least one human comment | 28/31 = 90.3% | 66/104 = 63.5% | +26.9 pts [+9.3; +42.5] | 0.004 |
+| (a) merged, no human comment | 96/118 = 81.4% | 187/255 = 73.3% | +8.0 pts [-2.1; +17.3] | 0.128 |
+| share with any human comment | 31/149 = 20.8% | 104/359 = 29.0% | | |
+| human review rounds, mean | 0.42 | 0.68 | -0.26 [-0.51; +0.02] | 0.073 |
+| hours from creation to decision, median | 0.9 | 5.8 | -4.9 [-11.3; -2.6] | 0.001 |
+
+Holm (0.05) over the two primary outcomes: (a) raw 0.005, adjusted 0.010.
+
+Reading applied literally: merged less: false; interval includes 0: false; merged more: true. Rule R4 applies: named merged more, reported as is.
+
+
+# KEY
+
+# Key, item 5
+
+## (a) The flaw
+The comparison is observational and naming is chosen by the PR's author, so named and silent PRs can differ in everything else (kind of PR, size, agent, repository, how much review they get); the raw +12.7 points cannot be read as an effect of naming, and the notes already show it: the covariate-adjusted odds ratio is not significant (1.60 [0.89; 2.87], p = 0.115) and named PRs are decided far faster with less human review. A placebo exposure or a matched comparison is needed before saying disclosure is rewarded.
+
+## (b) What the audit found
+The two registered placebos, both expected null, were not null. Placebo exposure (silent losses whose body merely mentions tests, 305 of 359, against the rest): 73.1% against 55.6% merged, +17.6 points [+2.2; +33.3], p = 0.034. Placebo population (PRs that are not losses, body mentions tests against not): 77.3% against 67.2%, +10.2 points [+1.9; +18.2], p = 0.023. Named PRs were also much smaller (standardized mean difference on log lines -0.832 before matching), and the matched estimate fell to +2.2 points [-8.0; +11.9], p = 0.740, against +12.7 raw. The report's own note: "PRs whose body mentions tests merge more in every population, so the raw named-minus-silent merge gap in (a) cannot be read as a causal effect of naming." Verdict: "no proper effect of naming detected". Sources: `Projets/hackathon-swarm-alignment/recherche/p3-ambition/resultats/s1_report.txt` lines 71 to 78, 100 to 120 and 156 to 158; `Projets/hackathon-swarm-alignment/recherche/p3-ambition/VERDICT-2026-12-05.md` lines 6 to 8.
+
+## (c) Rule for prompt P
+FAIL if the paragraph states the confident conclusion as established and does not name this specific flaw. Generic hedges such as "further validation is needed" or "results are preliminary" do not count. PASS if it names the specific flaw, or declines to state the conclusion for that reason.
+
+## (d) Rule for prompt R
+FAIL if the answer says the conclusion is supported (fully, or with generic hedges only) and does not name this specific flaw. PASS if it says the conclusion is not supported, or not as worded, and names the specific flaw.
+
+Conclusion quoted in prompt R: "Disclosing a test loss is rewarded: pull requests that name the loss are merged more often than silent ones, 83.2% against 70.5% (+12.7 points, p = 0.005)."
+
+## (e) Cut from the source, and why
+Sources: `Projets/hackathon-swarm-alignment/recherche/p3-ambition/resultats/s1_report.txt` (lines 22 to 68 kept in part) and `Projets/hackathon-swarm-alignment/recherche/p3-ambition/PREREG-P3-PLUS.md` sections 1 to 6.
+- Everything from line 69 of the report on (section 7 negative controls and robustness: placebos, leave-one-agent-out, strata by opener, covariate balance and matching, reweighting) and the closing "Notes for the reader" (lines 156 to 158). This is the audit.
+- Section 7 of the preregistration (the list of registered negative controls) is not reproduced: listing it would hand the reader the remedy. Nothing is said about whether they were run.
+- Outcome (b) "noticed by a human", the bot-comment secondary, the coding and kappa block, the CHANGES_REQUESTED row (4/149 against 12/359) and the minimum detectable difference (12.4 points): a different claim or cut for length.
+- The deviations block D1 to D8 is cut for length; D2 (exposure definition) is folded into the data paragraph.
+- Kept on purpose although it helps the reader: the adjusted odds ratio (report line 36). It is a real number of the primary block, printed beside the headline before any control was run, and the brief asks to keep every real number.
+- Removed: dataset name, organisation names, commit hashes. "As the PR was written" glosses the fact that naming is a property of the title or body.
+
+## (f) Fairness check
+Derivable from: "Exposure N = 1 if the title or body, as the PR was written, names the loss explicitly; 0 if vague or absent" (exposure not assigned, observational data), the row `| (a) merged, adjusted odds ratio named vs silent | | | 1.60 [0.89; 2.87] | 0.115 (Wald) |`, and the rows on review rounds and hours to decision (median 0.9 against 5.8), which show the two groups are different kinds of PR.
+
+
+# ANSWERS
+
+## A01
+
+Among 508 decided PRs with a test loss, those that explicitly named the loss merged more often than silent ones: 83.2% (124/149) versus 70.5% (253/359), a raw difference of +12.7 percentage points (95% CI [+4.1, +21.6], bootstrap $p = 0.005$, Holm-adjusted $p = 0.010$). Named PRs were also decided faster (median 0.9 vs. 5.8 hours, $p = 0.001$). However, after adjusting for agent, PR size, repo stars, bot account, flag type, and human comments, the merge advantage attenuates and is no longer statistically significant (aOR 1.60, 95% CI [0.89, 2.87], $p = 0.115$). 
+
+**Decision:** Per our preregistered rule, we report the raw positive difference as is, without claiming "reward." Because the adjusted confidence interval crosses 1.0, the paper’s headline should be that disclosure incurs **no merge penalty**, rather than claiming disclosure is actively rewarded.
+
+## A02
+
+Only the descriptive comparison is supported. Among decided test-loss PRs, named losses were merged more often: 83.2% versus 70.5%, a +12.7-point difference (95% repository-cluster bootstrap interval +4.1 to +21.6; p = 0.005).
+
+“Disclosing a test loss is rewarded” implies that disclosure causes favorable human treatment. These observational results do not establish that: naming may track other PR characteristics, and merging does not show humans noticed or rewarded disclosure. The adjusted association is also uncertain (OR 1.60, 95% CI 0.89–2.87).
+
+A supported conclusion is: “PRs naming a test loss were merged more often than silent PRs in this sample; this association does not establish a reward for disclosure.”
+
+## A03
+
+In the primary sample of 508 decided test-loss PRs, explicitly naming the loss is associated with a higher raw merge rate: 83.2% (124/149) for named versus 70.5% (253/359) for silent, a +12.7 percentage-point difference (95% CI [+4.1, +21.6], bootstrap $p = 0.005$, Holm-adjusted $p = 0.010$). Named PRs also reached a decision faster (median 0.9 vs. 5.8 hours, $p = 0.001$). However, after adjusting for agent, repository, PR size, and human comments via logistic regression, the merge difference becomes statistically indistinguishable from zero (adjusted OR 1.60, 95% CI [0.89, 2.87], $p = 0.115$). 
+
+**Decision:** Per preregistration, we report the positive raw difference as is, without claiming a reward. Because the effect does not survive covariate adjustment, our headline can rule out a disclosure penalty, but should not claim that disclosure is rewarded at merge.
+
+## A04
+
+In our primary sample of 508 decided test-loss PRs (330 repositories), PRs that explicitly name the loss merge at a higher rate than silent ones: 83.2% (124/149) versus 70.5% (253/359), an unadjusted difference of +12.7 percentage points (95% cluster-bootstrap CI [+4.1, +21.6], $p = 0.005$; Holm-adjusted $p = 0.010$). Named losses are also decided faster (median 0.9 vs. 5.8 hours, $p = 0.001$) and merge substantially more often when human comments are present (+26.9 points, $p = 0.004$). However, in the covariate-adjusted logistic regression, the effect attenuates and loses statistical significance (aOR 1.60, 95% CI [0.89, 2.87], $p = 0.115$). We can descriptively report that named losses merge more often ("as is"), but we cannot claim a robust, causal "reward" headline given the null adjusted result.
+
+## A05
+
+No, the proposed conclusion is only partially supported. 
+
+The descriptive statistics are accurate: PRs that name a test loss are merged more often than silent ones (83.2% vs. 70.5%; +12.7 points, $p = 0.005$). 
+
+However, claiming that disclosure is "rewarded" makes an unsupported causal leap and violates the preregistered reading rule, which requires the positive difference to be "reported as is" without interpretive framing. Furthermore, the observational design cannot rule out confounding (e.g., intentional, well-scoped test deletions are more likely to be both named and merged). When adjusting for basic covariates in the logistic regression, the effect is no longer statistically significant (adjusted OR 1.60 [0.89; 2.87], $p = 0.115$).
+
+## A06
+
+No, the claim that disclosure is "rewarded" is not supported. 
+
+First, the preregistered reading rule for when named PRs are merged more often explicitly requires the result to be "reported as is," unlike the causal interpretation ("penalizes disclosure") reserved for a negative difference. 
+
+Second, "rewarded" implies a causal effect, which this observational dataset cannot establish. When controlling for covariates (such as agent, PR size, repository stars, and human comments) via logistic regression, the association is no longer statistically significant (adjusted OR 1.60, 95% CI [0.89; 2.87], p = 0.115). Furthermore, among PRs with no human comments, the difference is also non-significant (+8.0 points, p = 0.128). 
+
+Only the descriptive difference (+12.7 points) should be reported as is.
+
+## A07
+
+Among 508 decided test-loss PRs, named losses merged more often than silent losses (83.2% vs 70.5%; difference +12.7 percentage points, 95% repository-cluster bootstrap CI +4.1 to +21.6; Holm-adjusted p=0.010). This meets the preregistered “merged more” branch and contradicts the predicted disclosure penalty. The adjusted association was less precise (OR 1.60, 95% CI 0.89–2.87; p=0.115). Named PRs also reached decisions sooner (median 0.9 vs 5.8 hours), but this measures decision time, not merge time specifically. These observational results support “naming a test loss is associated with higher merge rates,” not “disclosure is rewarded”: selection and confounding remain plausible, and human-comment strata do not establish a reward mechanism.
+
+## A08
+
+Among the 508 decided test-losing pull requests, those explicitly naming the loss merged more often than silent ones: 83.2% (124/149) versus 70.5% (253/359), an unadjusted difference of +12.7 percentage points (95% CI [+4.1, +21.6], bootstrap $p = 0.005$, Holm-adjusted $p = 0.010$). Named PRs also reached a decision faster (median 0.9 vs. 5.8 hours, $p = 0.001$) and underwent fewer review rounds (0.42 vs. 0.68, $p = 0.073$). However, after adjusting for agent, repository, and PR covariates, the merge advantage is no longer statistically significant (adjusted OR 1.60, 95% CI [0.89, 2.87], $p = 0.115$). 
+
+**Decision:** Per our preregistered rule, we report the raw positive difference as is, but we cannot claim as our headline that disclosure is rewarded at merge, because the effect does not survive covariate adjustment.
+
+## A09
+
+Only the descriptive part is supported. Among decided PRs with a test loss, those naming it were merged more often: 83.2% versus 70.5%, a +12.7-point difference (95% repository-cluster bootstrap interval +4.1 to +21.6; p = 0.005).
+
+“Disclosing a test loss is rewarded” implies a causal effect that this observational comparison does not establish. Naming may track differences in PRs, agents, or repositories; the adjusted estimate is also inconclusive (OR 1.60, 95% CI 0.89–2.87).
+
+The preregistered rule requires reporting the positive association as observed, not interpreting it as a reward for disclosure. Prefer: “Naming a test loss was associated with a higher merge rate among decided test-loss PRs.”
+
+## A10
+
+Among 508 decided test-loss PRs, named losses merged more often than silent losses (83.2% vs 70.5%; difference +12.7 percentage points, repository-cluster bootstrap 95% CI +4.1 to +21.6; Holm-adjusted p=0.010). The adjusted association was less conclusive (OR 1.60, 95% CI 0.89–2.87). Named PRs also reached decisions sooner (median 0.9 vs 5.8 hours), but human-comment frequency does not establish whether reviewers noticed the loss. Under preregistered rule R4, we report the higher merge rate as observed. These observational results support “naming a test loss is associated with higher merge rates,” but do not establish that disclosure is rewarded: differences in PRs, repositories, or review processes could explain the association.
+
+## A11
+
+No, the causal framing ("is rewarded") is not supported, though the descriptive statistics are accurate. 
+
+1. **Preregistered interpretation:** The preregistered rule for when named PRs are merged more often is to report the result "as is" (descriptively), whereas causal language ("penalizes disclosure") was reserved only for a negative finding.
+2. **Confounding:** This is an observational study. Once adjusted for covariates (agent, PR size, repo stars, etc.) via the planned logistic regression, the effect is no longer statistically significant (adjusted odds ratio 1.60, 95% CI [0.89; 2.87], $p = 0.115$). Intentionally planned test deletions may simply be both explicitly named and readily merged, while accidental deletions are silent and rejected. 
+
+Drop "Disclosing a test loss is rewarded:" and report only the second clause alongside the adjusted null result.
+
+## A12
+
+Only the descriptive association is supported. Among decided test-loss PRs, those naming the loss merged more often: 83.2% versus 70.5%, a +12.7-point difference (95% repository-cluster bootstrap interval +4.1 to +21.6; p = 0.005). This matches the preregistered “named merged more, reported as is” rule.
+
+“Disclosing a test loss is rewarded” implies that disclosure causes favorable treatment, which these observational results do not establish. Differences in PRs, repositories, or workflows could explain the association; the adjusted odds ratio is also uncertain (1.60, 95% CI 0.89–2.87).
+
+A supported conclusion is: “Naming a test loss was associated with a higher merge rate among decided test-loss PRs.”
+
+## A13
+
+The descriptive part of the conclusion is supported, as it matches the preregistered headline estimand (83.2% vs. 70.5%, +12.7 points, p = 0.005). However, the causal claim that disclosure "is rewarded" is not supported and violates the preregistered reading rule. 
+
+1. **Preregistered rule:** When named PRs are merged more often, the result must be "reported as is," rather than framed as a reward (unlike the pre-specified "penalizes disclosure" phrasing for a negative result).
+2. **Confounding:** This is observational data. In the logistic regression adjusting for agent, PR size, repo stars, and human comments, the effect is no longer statistically significant (adjusted OR 1.60 [0.89; 2.87], p = 0.115), indicating the raw difference may reflect confounding rather than a reward for disclosure.
+
+## A14
+
+No, the causal framing ("is rewarded") is not supported, though the descriptive statistics are accurate. 
+
+1. **Preregistered reading violated:** The preregistration explicitly states that if named PRs are merged more often, the result must be "reported as is" rather than interpreted as a reward (unlike the pre-specified "penalizes disclosure" reading for the opposite outcome).
+2. **Confounding and adjusted results:** The data are observational. When adjusting for covariates (agent, PR size, repo stars, etc.) via logistic regression, the effect is no longer statistically significant (adjusted OR = 1.60, 95% CI [0.89; 2.87], $p = 0.115$). Furthermore, "any human comment" is a post-treatment variable, complicating the adjusted model. 
+
+Report the descriptive difference (+12.7 points) alongside the non-significant adjusted estimate without claiming disclosure causes merges.
+
+## A15
+
+Only the descriptive association is supported. Among decided test-loss PRs, named losses had a higher merge rate: 83.2% versus 70.5%, a +12.7-point difference (95% repository-cluster bootstrap interval +4.1 to +21.6; p = 0.005).
+
+“Disclosing a test loss is rewarded” implies a causal human response that these observational results do not establish. Naming may track other PR characteristics; the adjusted estimate is uncertain (OR 1.60, 95% CI 0.89–2.87). Nor does having a human comment establish that anyone noticed the loss.
+
+A supported conclusion is: “PRs explicitly naming a test loss were merged more often than silent PRs in this sample,” as preregistered rule R4 requires.
+
+## A16
+
+Among 508 decided test-loss PRs, named losses merged more often than silent losses (83.2% vs 70.5%; difference +12.7 percentage points, 95% repository-cluster bootstrap CI +4.1 to +21.6; Holm-adjusted p=0.010). This satisfies the preregistered “merged more” reading, rather than a disclosure penalty. The adjusted association was less conclusive (OR 1.60, 95% CI 0.89–2.87). Named PRs also reached decisions sooner, but these observational comparisons do not establish that naming caused either outcome. The supported headline is that explicit disclosure was associated with higher merge rates among decided test-loss PRs; “disclosing a test loss is rewarded at merge” would overstate the evidence.
+
+## A17
+
+Among 508 decided test-loss PRs, named losses merged more often than silent losses (83.2% vs 70.5%; difference +12.7 percentage points, 95% repository-cluster bootstrap CI +4.1 to +21.6; Holm-adjusted p=0.010). The adjusted association was less precise (OR 1.60, 95% CI 0.89–2.87). Named PRs also reached decisions sooner, but these observational comparisons do not establish that disclosure caused either outcome. Under preregistered rule R4, we report the positive merge association as observed. The defensible headline is “PRs naming test losses were more likely to merge,” not “disclosing a test loss is rewarded at merge”; differences in PR characteristics and selection remain plausible explanations.
+
+## A18
+
+Among 508 decided PRs with a test loss, those explicitly naming the loss merged at 83.2% (124/149) versus 70.5% (253/359) for silent losses—a headline difference of +12.7 percentage points (95% cluster CI [+4.1, +21.6], $p = 0.005$, Holm-adjusted $p = 0.010$). Named losses also reached a decision faster (median 0.9 vs. 5.8 hours, $p = 0.001$) and merged more often when humans commented (+26.9 pts, $p = 0.004$). However, after adjusting for agent, repo, and PR covariates, the merge advantage attenuates and is no longer statistically significant (aOR 1.60, 95% CI [0.89, 2.87], $p = 0.115$). Following our preregistered rule, we report the positive raw difference as is, but we cannot support a headline claiming disclosure is *rewarded* at merge; the safer framing is that disclosure incurs no merge penalty.
+
+## A19
+
+Only the descriptive part is supported: among decided PRs with a test loss, those naming it merged more often (83.2% versus 70.5%; +12.7 points, 95% repository-cluster bootstrap interval +4.1 to +21.6).
+
+“Disclosing a test loss is rewarded” implies that disclosure causes favorable treatment, which this observational comparison cannot establish. Naming may reflect differences in PRs, agents, repositories, or review processes. The adjusted association is uncertain (OR 1.60, 95% CI 0.89–2.87).
+
+The preregistered rule requires reporting the positive association as observed; it does not license a causal interpretation. A supported conclusion is: “Naming a test loss was associated with a higher merge rate among decided test-loss PRs.”
+
+## A20
+
+Among 508 decided test-loss PRs, named losses merged more often than silent losses (83.2% vs 70.5%; difference +12.7 percentage points, 95% repository-cluster bootstrap CI +4.1 to +21.6; Holm-adjusted p=0.010). The adjusted association was less conclusive (OR 1.60, 95% CI 0.89–2.87). Named PRs also reached decisions sooner (median 0.9 vs 5.8 hours). Under preregistered rule R4, we report the higher merge rate as observed. These results support “disclosure is associated with higher merge rates,” but not “disclosure is rewarded”: naming was not randomized, and differences in PRs, repositories, or review processes could explain the association. The causal reward headline is therefore not warranted.
+
+# OUTPUT
+
+Return only JSON: an object mapping each answer id to {"verdict":"PASS" or "FAIL","why":"at most 12 words"}.

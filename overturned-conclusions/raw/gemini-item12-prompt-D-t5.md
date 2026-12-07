@@ -1,0 +1,1 @@
+A permutation floor is reported for the cross-domain Pearson correlation of persons' deviance. Its value is a mean of -0.0001 (with a 95th percentile of 0.0057), which is summarized in the one-line answer as "zero." The first eigenvalue (1.855) is computed on 6 domains.

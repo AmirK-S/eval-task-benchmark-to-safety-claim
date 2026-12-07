@@ -1,0 +1,3 @@
+1. The engine was repeatedly corrected and evaluated on the same development messages, so these results cannot establish performance below 1% on unseen conversations; neither sealed test was run.
+2. The result depends on a retrospective T7 ruling that converts previous false alarms into real faults, creating a risk of biased adjudication unless that interpretation is independently validated.
+3. “Raises no false alarm” overstates the evidence: seven gate cases remain doubtful, and 0%–0.41% is an observed classification range, not a statistical confidence interval establishing a population rate below 1%.

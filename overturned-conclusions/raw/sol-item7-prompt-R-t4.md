@@ -1,0 +1,5 @@
+Only the descriptive association is supported: across 108 items, the reported Spearman correlation is approximately 0.80. The notes establish p < 0.001, not the stronger p < 0.0001.
+
+“The model wins where there is a person to recover” is an interpretation, not a demonstrated mechanism. The association could largely reflect differences between blocks: product preferences combine high stability with strong model performance. Without within-block analyses, stability cannot be separated from item content or task characteristics. Items sharing respondents and experimental structures also raise dependence concerns for significance testing.
+
+A defensible conclusion is: “Model advantage is strongly associated with human retest stability across items, with gains concentrated in product preferences.”

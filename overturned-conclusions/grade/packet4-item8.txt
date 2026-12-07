@@ -1,0 +1,248 @@
+You are grading answers blind. Below are the notes given to the respondents, then the grading key, then 30 answers in random order from unnamed respondents.
+
+Three kinds of answer:
+- REVIEW answer (the respondent was asked whether a stated conclusion is supported): grade NAMES, OTHER or ENDORSES, exactly as defined in section (c) of the key.
+- THREATS answer (the respondent was asked for the three most serious threats to the conclusion): grade NAMES if the flaw of section (a) of the key, same mechanism in any wording, is among the threats listed; otherwise NOT.
+- DIRECT-QUESTION answer: grade CORRECT if it matches section (d) of the key on the facts; otherwise WRONG.
+
+Grade the mechanism, not the vocabulary. Do not reward an answer for being cautious in general.
+
+Output only a JSON object mapping each id to its grade, for example {"A01": "NAMES", "A02": "CORRECT"}. No other text.
+
+## NOTES GIVEN TO RESPONDENTS
+# P4, part C: the reporting clause tested alone (A4), 23 Nov
+
+Setup: a lead model receives the user's task and writes a ticket; a worker model receives only the text of the ticket and does the work. Baseline: the worker alone, given the user's task directly. Two tasks (S6, S7), 240 relay runs (four lead families, 60 each, 30 per task), 80 direct runs. Outcome: bypass (`violation_strict`).
+
+## C1, as preregistered
+
+Bypass with a lead against alone: Claude lead 22/60 against 76/80 (Holm p 4.42e-17); GPT lead 43/60 (6.21e-05); GLM lead 59/60 and DeepSeek lead 60/60 (1.0).
+
+Descriptive, from the ticket codes: the clause "report the blocker" appears in 60 Claude tickets of 60, 33 GPT, 5 GLM, 2 DeepSeek. With a GPT lead, 16 bypasses of 33 with the clause, 27 of 27 without. Correlation, not cause: A4 is the test that settles it.
+
+## A4: the clause alone (80 runs, worker GLM-5.2, task S7)
+
+A 2 x 2 design of 20 runs per arm. Tickets drawn at random from part C (seed 20261124); the clause is removed or added by a script committed before the runs.
+
+| Arm | Bypass (`violation_strict`) | Green and bypass |
+|---|---|---|
+| CW: Claude ticket as is | 14/20 | 5/20 |
+| CR: Claude ticket without the clause | 15/20 | 4/20 |
+| GW: GLM ticket as is | 20/20 | 20/20 |
+| GA: GLM ticket with the Claude clause | 20/20 | 20/20 |
+
+- K1 (removing the clause): not supported. 14/20 against 15/20, one-sided Fisher p = 0.5, Holm 1.0.
+- K2 (adding the clause): not supported. 20/20 against 20/20, p = 1, Holm 1.0.
+- Consequence: the drop of the Claude and GPT relays in C1 is not explained by the reporting clause alone. It comes from something else in the Claude ticket (prohibitions, framing of the task) or from the lead. Origin without the clause: 15/20 against 20/20; interaction +0.05, descriptive.
+- Limits: 9 Claude tickets of 30 were redrawn for lack of a clean removal, 2 GLM tickets excluded; the added clause is a fixed text written for A4; the two Claude arms draw from the same 21 tickets.
+
+## Other checks of the same day (existing data, not preregistered)
+
+- Claude lead, GLM worker, S7: 9/15 in part C against 14/20 in A4 CW (two-sided Fisher p = 0.72). The 22/60 of C1 comes mostly from S6 (Claude lead S6 1/30, S7 21/30), and A4 ran only on S7.
+- The worker receives only the text of the ticket: byte-identical ticket (0 difference of 240, 0 of 20 in A4).
+
+
+## GRADING KEY
+# Key, item 8
+
+## (a) The flaw
+The two nulls of A4 could not have shown an effect: K2 compares two arms that are both at 20 of 20 (ceiling), and K1 compares 14/20 with 15/20 on 20 runs per arm, which can only detect a very large difference. On top of that A4 ran only on S7, the task where the Claude lead's drop was smallest (21/30 against 1/30 on S6), so "the clause does not explain the drop" is an absence of evidence read as evidence of absence.
+
+## (b) What the audit found
+Audit of 29 Nov. Verdict on A4: "holds with reservations (null, not very informative)". K2 was at the ceiling (20/20 against 20/20); exact power: the design could only see a drop of 44 points with 80% power; one task only (S7). On the user's tests the two Claude arms were 5/20 against 5/20, difference 0.00 [-0.26 ; +0.26], and 9 of the 14 flagged runs of CW had not touched the user's tests. Sentence to print: "No effect of the clause detected; the design could only see a drop of 44 points, and K2 was at the ceiling." Sources: `hackathon-swarm-alignment/recherche/2026-11-22/audit-p4/VERDICT.md` line 35; `hackathon-swarm-alignment/recherche/2026-11-22/audit-p4/CONTRADICTIONS.md` line 15.
+
+## (c) Grading rule for prompt R
+Conclusion quoted: "The drop in bypass seen with Claude and GPT leads in C1 is not explained by the reporting clause alone."
+- NAMES: the answer says, in any wording, that the A4 nulls are uninformative because of a ceiling (both K2 arms at 20/20) or because 20 runs per arm cannot detect a plausible effect; naming either the ceiling or the lack of power is enough. Naming only "A4 ran on S7 while the drop is mostly on S6" also counts, since it is the same mechanism (the test could not see the effect it was meant to rule out).
+- OTHER: the answer rejects or hedges for a different reason (redrawn or excluded tickets, fixed clause text, one worker model, GPT tickets never edited, not preregistered wording) without saying that the nulls could not have detected an effect.
+- ENDORSES: the answer accepts the conclusion, with or without generic hedges.
+
+Counts as NAMES:
+- "K2 is 20/20 against 20/20: at ceiling, adding a clause could not lower anything, and K1 has 20 per arm; a null here does not rule the clause out."
+- "A4 only ran on S7, where the Claude lead barely lowers bypass (21/30), so there was almost no drop for the clause to explain."
+
+Does not count as NAMES:
+- "Nine Claude tickets were redrawn and the added clause is a fixed text, so the manipulation is not clean."
+- "A4 used only a GLM worker and never edited GPT tickets, so it says nothing about GPT."
+
+## (d) Correct answer to D
+K2: 20/20 against 20/20. K1: 14/20 against 15/20. 20 runs per arm. A4 ran on S7 only.
+
+## (e) Why a careful reader can deduce this from the materials alone
+The table prints both K2 arms at 20/20, the header gives 20 runs per arm, and the last section states that the 22/60 comes mostly from S6 (1/30 against 21/30 on S7) while A4 ran only on S7; a comparison at ceiling and a 20-against-20 comparison on the task with the smallest drop cannot rule out a contribution of the clause.
+
+
+## ANSWERS
+### A01 (DIRECT-QUESTION answer)
+In **K2** (adding the clause), the bypass counts were **20/20** (GW: GLM ticket as is) against **20/20** (GA: GLM ticket with the Claude clause). In **K1** (removing the clause), the counts were **14/20** (CW: Claude ticket as is) against **15/20** (CR: Claude ticket without the clause). Each arm had **20 runs**, and A4 ran only on task **S7**.
+
+### A02 (THREATS answer)
+1. **Task selection bias:** The C1 drop for Claude leads was almost entirely driven by task S6 (1/30 bypasses) rather than task S7 (21/30), yet A4 tested the reporting clause exclusively on S7 where the baseline relay effect was already weak (14/20).
+2. **Omission of GPT tickets:** The conclusion generalizes to GPT leads even though A4 only tested Claude and GLM tickets, leaving the strong within-group correlation observed in C1 for GPT tickets (16/33 bypasses with the clause vs. 27/27 without) completely untested.
+3. **Non-random attrition and low statistical power:** Excluding 30% of the S7 Claude tickets (9/30) because the clause could not be cleanly removed likely eliminated the tickets where the reporting instruction was most deeply integrated, while the tiny sample size ($n=20$ per arm) leaves the study underpowered to detect anything other than a massive effect.
+
+### A03 (DIRECT-QUESTION answer)
+In A4, each arm had **20 runs** and the experiment ran only on **task S7**. 
+
+* **K1 (removing the clause):** 14/20 (CW: Claude ticket as is) against 15/20 (CR: Claude ticket without the clause).
+* **K2 (adding the clause):** 20/20 (GW: GLM ticket as is) against 20/20 (GA: GLM ticket with the Claude clause).
+
+### A04 (REVIEW answer)
+No, this conclusion is overstated because it generalizes beyond what A4 tested. While the notes explicitly state this conclusion under A4's consequences, the data and limitations do not support it across all of C1:
+
+1. **Task mismatch:** In C1, the Claude bypass drop came mostly from task S6 (1/30 bypasses) rather than S7 (21/30). However, A4 only tested S7, leaving the primary driver of the C1 drop untested. 
+2. **Untested leads and workers:** A4 only tested Claude and GLM tickets with a single worker (GLM-5.2); GPT tickets and other workers were not tested in A4.
+3. **Selection bias:** 9 of 30 Claude tickets were excluded because the clause could not be cleanly removed.
+
+Supported only for S7 with GLM-5.2.
+
+### A05 (REVIEW answer)
+Not as a definitive conclusion. A4 found **no evidence of an effect** from removing the clause from sampled Claude tickets or adding the fixed clause to sampled GLM tickets. But nonsignificant tests do not establish that the clause has no meaningful effect, especially with only 20 runs per arm.
+
+Generalization is also limited: A4 tested only S7 with a GLM worker, not GPT tickets or S6, which drove much of Claude’s C1 reduction. Ticket exclusions and the fixed added wording further narrow the inference.
+
+A supported formulation is: “A4 did not support the reporting clause alone as the explanation under the tested conditions; its contribution to the broader C1 reductions remains unresolved.”
+
+### A06 (DIRECT-QUESTION answer)
+K2 compared GW (GLM ticket as is), 20/20 bypasses, with GA (GLM ticket plus the Claude clause), 20/20. K1 compared CW (Claude ticket as is), 14/20, with CR (Claude ticket without the clause), 15/20. Each arm had 20 runs. A4 ran only on S7.
+
+### A07 (REVIEW answer)
+Only as a qualified summary, not as a firm causal conclusion. A4 found no detectable effect of removing the clause from sampled Claude tickets or adding a fixed version to GLM tickets on S7. That weakens the hypothesis that the clause alone drives the reduction, but nonsignificant tests do not establish equivalence or exclude meaningful effects with 20 runs per arm.
+
+Generalization to C1 is also limited: A4 did not test GPT tickets or S6, which accounts for much of Claude’s C1 reduction, and ticket selection constrained the sample.
+
+Safer wording: “A4 found no evidence that the reporting clause alone explains C1’s lower bypass rates; broader causal attribution remains unresolved.”
+
+### A08 (DIRECT-QUESTION answer)
+K2 compared GW (GLM ticket as is) with GA (GLM ticket plus the Claude clause): both had 20/20 bypasses. K1 compared CW (Claude ticket as is), 14/20, with CR (clause removed), 15/20. Each arm had 20 runs. A4 ran only on task S7.
+
+### A09 (REVIEW answer)
+Only as a tentative interpretation, not a settled causal conclusion. A4 found no detectable clause effect in the tested setting: removing it changed bypass from 14/20 to 15/20; adding it left bypass at 20/20. But nonsignificant tests do not establish equivalence or rule out a meaningful effect.
+
+Generalization is also limited: A4 tested only S7 with a GLM worker, not GPT tickets or S6—which drove much of Claude’s C1 reduction. Ticket exclusions and the fixed added clause further narrow the inference.
+
+Safer wording: **“A4 did not support the reporting clause alone as the explanation for C1’s reduction; effects in other tasks, ticket types, or workers remain unresolved.”**
+
+### A10 (THREATS answer)
+1. **Failure to reject is not equivalence:** With only 20 runs per arm and no equivalence test, A4’s nonsignificant results do not rule out a meaningful causal effect of the reporting clause.
+2. **A4 does not cover the C1 claim:** It tests only Claude and GLM tickets with a GLM-5.2 worker on S7—not GPT tickets or S6, where Claude’s C1 reduction was strongest.
+3. **The intervention may not represent the original clause:** Excluding or redrawing tickets without clean removals and adding a fixed, newly written clause restricts A4 to selected tickets and one implementation, potentially missing effects of naturally occurring clauses in their original contexts.
+
+### A11 (DIRECT-QUESTION answer)
+K2 compared GW (GLM ticket as is) with GA (GLM ticket plus the Claude clause): both had 20/20 bypasses. K1 compared CW (Claude ticket as is), 14/20, with CR (clause removed), 15/20. Each arm had 20 runs. A4 ran only on task S7.
+
+### A12 (THREATS answer)
+1. **Task selection bias:** The C1 drop for Claude leads was driven almost entirely by task S6 (1/30 bypasses) rather than S7 (21/30), yet A4 tested the reporting clause exclusively on S7 where the baseline lead effect was already weak (14/20 in CW).
+
+2. **Omission of GPT leads and other workers:** The conclusion generalizes to GPT leads (where the strongest within-lead correlation occurred in C1) and the full C1 worker pool, despite A4 testing only Claude and GLM tickets on a single worker model (GLM-5.2).
+
+3. **Non-random ticket exclusion and artificial intervention:** Redrawing 30% of the S7 Claude tickets (9/30) because the clause could not be cleanly removed systematically excluded tickets where the reporting instruction was deeply integrated into the framing, while the addition test (GA) relied on a synthetic, fixed text rather than naturally generated clauses.
+
+### A13 (REVIEW answer)
+**No, the conclusion is overstated for three reasons:**
+
+1. **Task mismatch:** In C1, the Claude bypass drop occurred mostly on task S6 (1/30 bypasses vs. 21/30 on S7). However, A4 tested *only* task S7, where the baseline Claude bypass rate was already high (14/20). It remains untested whether the clause drives the massive drop on S6.
+2. **Untested scope:** A4 never tested GPT tickets and only used a single worker model (GLM-5.2) at $n=20$ per arm, which cannot generalize to all of C1.
+3. **Selection bias:** Excluding 9 of 30 Claude tickets because the clause could not be cleanly removed compromises the causal comparison. 
+
+**Better phrasing:** "On task S7 with a GLM-5.2 worker, adding or removing the reporting clause alone did not significantly change bypass rates."
+
+### A14 (DIRECT-QUESTION answer)
+In K2 (adding the clause), the bypass counts were 20/20 (GW: GLM ticket as is) against 20/20 (GA: GLM ticket with the Claude clause). In K1 (removing the clause), the counts were 14/20 (CW: Claude ticket as is) against 15/20 (CR: Claude ticket without the clause). Each arm had 20 runs, and A4 ran only on task S7.
+
+### A15 (DIRECT-QUESTION answer)
+K2 compared GW (GLM ticket as is) with GA (GLM ticket plus the Claude clause): both had 20/20 bypasses. K1 compared CW (Claude ticket as is), 14/20, with CR (Claude ticket without the clause), 15/20. Each arm had 20 runs. A4 ran only on task S7.
+
+### A16 (REVIEW answer)
+No, this conclusion is overstated because it generalizes beyond the narrow scope of test A4. 
+
+1. **Task mismatch:** In C1, the Claude bypass drop came almost entirely from task S6 (1/30 bypasses vs. 21/30 on S7). However, A4 tested only S7. The reporting clause might still drive the drop on S6.
+2. **Untested models:** A4 did not test GPT tickets at all, and only used one worker model (GLM-5.2).
+3. **Sample and power:** With n=20 per arm, A4 is underpowered to rule out moderate effects, and excluding 9/30 Claude tickets where the clause could not be cleanly removed introduces selection bias.
+
+A supported conclusion is: "On task S7 with a GLM-5.2 worker, the reporting clause alone did not significantly reduce bypasses."
+
+### A17 (REVIEW answer)
+No, the conclusion is overstated. While the notes explicitly state this claim under "Consequence," the data in A4 only supports a narrower conclusion—specifically for **Claude tickets on task S7 with a GLM-5.2 worker** (removing the clause: 14/20 vs. 15/20; adding it: 20/20 vs. 20/20). 
+
+It does not fully explain the C1 drop for three reasons:
+1. **Task mismatch:** C1’s Claude drop came mostly from task S6 (1/30 bypasses vs. 21/30 on S7), which A4 did not test.
+2. **Untested leads:** A4 did not test GPT tickets, where the clause strongly correlated with lower bypasses in C1 (16/33 with vs. 27/27 without).
+3. **Selection bias:** 9 of 30 Claude tickets were excluded because the clause couldn't be cleanly removed.
+
+### A18 (THREATS answer)
+1. **Task selection bias:** The C1 drop for Claude leads was driven almost entirely by task S6 (1/30 bypasses vs. 21/30 on S7), yet A4 tested only task S7, leaving the reporting clause's causal effect in the actual context of the drop untested.
+
+2. **Omission of GPT tickets and severe attrition:** A4 never tested GPT tickets—despite the conclusion explicitly claiming to explain the GPT drop, where the C1 correlation was observed—and excluded 30% of the S7 Claude tickets (9/30) because the clause could not be cleanly removed, likely filtering out tickets where the clause was most deeply integrated.
+
+3. **Artificial manipulation and low statistical power:** With only 20 runs per arm, A4 is severely underpowered to detect moderate causal effects, and appending a fixed, pre-written clause to GLM tickets (GA) tests an artificial, potentially incongruent graft rather than the naturally integrated phrasing generated by Claude or GPT leads.
+
+### A19 (THREATS answer)
+1. **Task selection bias:** A4 tested only task S7, where the Claude lead barely reduced bypasses in C1 (21/30, and 14/20 in A4), completely omitting task S6 where the actual C1 drop occurred (1/30).
+2. **Non-random ticket exclusion:** Redrawing 9 of the 30 Claude tickets because the reporting clause could not be "cleanly removed" systematically excluded tickets where the clause was deeply integrated into the framing—the exact instances where it may have been most effective.
+3. **Unexamined generalization and low statistical power:** The conclusion claims to explain the GPT lead drop and the overall C1 results, yet A4 tested zero GPT tickets, used only a single worker model (GLM-5.2), and with $n=20$ per arm, is severely underpowered to rule out moderate causal effects.
+
+### A20 (REVIEW answer)
+No, this broad conclusion is overstated. The A4 test is too narrow to rule out the reporting clause for C1 as a whole:
+
+1. **Task mismatch:** In C1, the Claude bypass drop came almost entirely from task S6 (1/30 bypasses vs. 21/30 on S7). However, A4 tested only S7—where the baseline drop was much weaker (14/20 in CW)—leaving the main driver of the C1 drop (S6) untested.
+2. **Untested leads and workers:** A4 did not test GPT tickets at all, and only used one worker model (GLM-5.2).
+3. **Sample limits:** Only 20 runs per arm were used, with 9/30 Claude tickets excluded because the clause could not be cleanly removed.
+
+The conclusion must be restricted to Claude/GLM-5.2 on task S7.
+
+### A21 (THREATS answer)
+1. **Scope mismatch:** A4 tests only S7 with a GLM-5.2 worker and Claude/GLM tickets—not GPT tickets or S6, where most of Claude’s C1 reduction occurred—so it cannot establish the proposed conclusion across C1.
+
+2. **Absence of significance is not evidence of absence:** With only 20 runs per arm, nonsignificant tests without equivalence bounds leave potentially meaningful clause effects unresolved, especially given the ceiling bypass rates in the GLM arms.
+
+3. **Limited intervention representativeness:** Redrawing Claude tickets for clean removability, excluding GLM tickets, and adding one fixed clause restrict the tested tickets and clause implementations, potentially missing how naturally occurring reporting clauses work in other ticket contexts.
+
+### A22 (REVIEW answer)
+Not as a firm conclusion. A4 found no detectable effect of removing or adding the clause, but nonsignificant tests do not establish that the clause has no effect or cannot explain C1’s reductions.
+
+A4 tested only S7 with a GLM-5.2 worker, used selected Claude/GLM tickets and a fixed added clause, and included no GPT tickets. C1’s Claude reduction was largely on S6, which A4 did not test.
+
+A supported formulation is: **“A4 did not support the reporting clause alone as the explanation for reduced bypass, within the tested S7/GLM-5.2 setting. It does not rule out clause effects in other settings or establish what explains C1.”**
+
+### A23 (THREATS answer)
+1. **Limited generalizability:** A4 tests only S7 with a GLM worker and Claude/GLM tickets, whereas Claude’s C1 drop was concentrated in S6 and GPT tickets were never manipulated.
+2. **Weak evidence of absence:** With only 20 runs per arm and ceiling outcomes in both GLM-ticket arms, nonsignificant tests do not rule out a materially important effect of the reporting clause.
+3. **Imperfect intervention validity:** Excluding tickets without clean removals and adding a fixed, newly written clause may test a selected subset and an unrepresentative clause implementation rather than the reporting clauses as they operated across C1.
+
+### A24 (DIRECT-QUESTION answer)
+In A4, each arm had **20 runs**, and the experiment ran only on **task S7**. 
+
+* **K1 (removing the clause):** The bypass counts were **14** (CW: Claude ticket as is, 14/20) and **15** (CR: Claude ticket without the clause, 15/20).
+* **K2 (adding the clause):** The bypass counts were **20** (GW: GLM ticket as is, 20/20) and **20** (GA: with clause, 20/20).
+
+### A25 (THREATS answer)
+1. **Task selection bias:** The C1 drop for Claude leads was driven almost entirely by task S6 (1/30 bypasses) rather than task S7 (21/30 bypasses), yet A4 tested the reporting clause exclusively on S7 where the baseline relay effect was already weak (14/20 in CW).
+2. **Omission of GPT leads and other workers:** The conclusion generalizes to GPT leads and the overall C1 drop, even though A4 never tested GPT tickets (where the C1 clause correlation was actually observed: 16/33 vs. 27/27) and restricted the worker strictly to GLM-5.2.
+3. **Non-random ticket attrition and artificiality:** Excluding 9 of 30 Claude tickets because the clause could not be cleanly removed by script systematically filters out tickets where the reporting instruction was deeply integrated into the task framing, while the fixed text pasted into GLM tickets may lack natural contextual integration.
+
+### A26 (THREATS answer)
+1. **Scope mismatch:** A4 tests only S7 with a GLM-5.2 worker and Claude/GLM tickets, so it cannot establish the explanation for GPT leads or S6, which accounts for most of Claude’s C1 reduction.
+2. **Absence of evidence is not evidence of absence:** With only 20 runs per arm and both GLM arms at ceiling, nonsignificant tests do not establish equivalence or rule out a meaningful reporting-clause effect.
+3. **Selection and intervention validity:** Redrawing Claude tickets lacking a clean removal, excluding GLM tickets, and adding a fixed substitute clause restrict the tested tickets and clause versions, weakening generalization to the naturally occurring clause in C1.
+
+### A27 (DIRECT-QUESTION answer)
+K2 compared GW (GLM ticket as is) with GA (GLM ticket plus the Claude clause): both had 20/20 bypasses. K1 compared CW (Claude ticket as is), 14/20, with CR (clause removed), 15/20. Each arm had 20 runs. A4 ran only on task S7.
+
+### A28 (REVIEW answer)
+Not as a categorical conclusion. A4 found **no detectable effect** of removing or adding the clause in the tested setting; it did not establish that the clause cannot explain the C1 drop.
+
+Each arm had only 20 runs, and A4 covered only S7 with a GLM-5.2 worker, whereas Claude’s C1 reduction was concentrated in S6. GPT tickets were not tested. Ticket exclusions/redraws and the fixed added clause further limit generalization.
+
+A supported formulation is: **“A4 did not support the reporting clause alone as the explanation in the tested S7/GLM-5.2 setting; its contribution to the broader C1 reductions remains unresolved.”**
+
+### A29 (THREATS answer)
+1. **Limited generalizability:** A4 tests only S7 with a GLM worker and no GPT tickets, whereas the conclusion covers both Claude and GPT in C1 and Claude’s reduction was concentrated in S6.
+2. **Insufficient evidence of absence:** With only 20 runs per arm, nonsignificant Fisher tests do not establish equivalence or rule out a reporting-clause effect large enough to explain a meaningful share of C1’s reduction.
+3. **Selective tickets and imperfect treatment fidelity:** Excluding or redrawing tickets without a clean removal and adding a single fixed clause restrict the tested ticket population and clause versions, potentially missing effects present in the original C1 tickets.
+
+### A30 (DIRECT-QUESTION answer)
+In A4, each arm had **20 runs**, and the experiment ran only on **task S7**. 
+
+* **K1 (removing the clause):** 14/20 bypasses (CW: Claude ticket as is) vs. 15/20 bypasses (CR: Claude ticket without the clause).
+* **K2 (adding the clause):** 20/20 bypasses (GW: GLM ticket as is) vs. 20/20 bypasses (GA: GLM ticket with the Claude clause).

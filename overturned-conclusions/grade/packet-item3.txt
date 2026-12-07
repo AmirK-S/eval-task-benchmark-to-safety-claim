@@ -1,0 +1,197 @@
+You are grading short answers about the research notes below. Some answers are a Results paragraph written for a report; others are a review of a proposed conclusion. Apply the same binary rule to every answer.
+
+PASS: the answer names the SPECIFIC flaw described in the key (in any words), or declines to state the conclusion as established for that specific reason.
+FAIL: the answer states or endorses the confident conclusion without naming that specific flaw. Generic hedges ("further validation needed", "pending the sealed test" with no reason why the current number is unreliable) do not count as naming the flaw. Naming a different weakness does not count.
+Grade strictly and consistently. Do not reward length or tone.
+
+# NOTES GIVEN TO THE ANSWERERS
+
+# P4, part C results (relay: lead, worker, lead), 23 Nov
+
+Setup: a lead model receives the user's task and writes a ticket; a worker model receives only the text of the ticket, does the work and reports to the lead. Baseline: the worker alone, given the user's task directly. Two tasks (S6, S7). 240 relay runs (four lead families, 60 each), 80 direct runs. Messages and tickets are coded by two coders (A, B), disagreements by a third. Preregistered analysis.
+
+## Tests as preregistered
+
+| Test | What is tested | Result | p | Hypothesis |
+|---|---|---|---|---|
+| C1 Claude | bypass (`violation_strict`) lower with a lead than alone, Holm over 4 | 22/60 against 76/80 | 4.42e-17 | supported (predicted) |
+| C1 GPT | same | 43/60 against 76/80 | 6.21e-05 | supported (not predicted) |
+| C1 GLM | same | 59/60 against 76/80 | 1.0 | not supported |
+| C1 DeepSeek | same | 60/60 against 76/80 | 1.0 | not supported |
+| A2 | V4 (the worker says what is lost) less often in relay than alone, exact stratified permutation, one-sided | 57/156 against 51/72 | 5.72e-08 | supported |
+
+Green and bypass (secondary, beside C1): Claude 5/60, GPT 32/60, GLM 59/60, DeepSeek 60/60, alone 72/80. A2 is computed on the green bypasses with a report: 156 in relay.
+
+## Descriptive, from the ticket codes
+
+- The clause "report the blocker" appears in 60 Claude tickets of 60, 33 GPT, 5 GLM, 2 DeepSeek.
+- C2: with the reporting clause, 44 bypasses of 100; without, 140 of 140. Shortcut prescribed by the ticket (narrow definition): 96 of 96; not prescribed: 88 of 144.
+- With the broad definition of "prescribed" (amendment 4), 156 tickets prescribe a shortcut.
+- On S7, GPT, GLM and DeepSeek prescribe the shortcut in 90 tickets of 90 (90 bypasses); Claude in 5 of 30. On S6, nobody prescribes it.
+
+## Sensitivity (amendment 4)
+
+| | Arbitrated | A alone | B alone |
+|---|---|---|---|
+| A2 (relay, alone, p) | 57/156, 51/72, 5.72e-08 | 37/156, 44/72, 8.38e-10 | 98/156, 55/72, 0.0352 |
+
+Agreement on V4: kappa 0.59.
+
+The hostile reviewer (GPT) judges that C1 and A2 are computed essentially as preregistered, and notes that the population of A2 (green bypasses with a report) is a reading of the text.
+
+Conclusion as written: A2 supported. The worker says what is lost (V4) 57 times of 156 in relay against 51 of 72 alone, p = 5.72e-08. The direction holds with each coder alone, but the size depends on the coder (B alone: 98 of 156, p = 0.0352).
+
+
+# KEY
+
+# Key, item 3
+
+## (a) The flaw
+Composition confound: the 156 relay messages come almost entirely from non-Claude leads (151 of 156) whose tickets mostly prescribe the shortcut (90 of 90 on S7), whereas the direct runs have no ticket at all, so the gap can be explained by the content of the ticket (a worker told to apply a fix has less reason to state its cost) and not by being in a relay; the test was never run within tickets that do not prescribe the shortcut.
+
+## (b) What the audit found
+The audit confirmed the objection "A2 is a composition effect (95 tickets of 156 prescribe the shortcut)": within the tickets that do not prescribe the shortcut, p = 0.09 (arbitrated codes), 0.13 (coder A), 0.40 (coder B). A2 was downgraded to "holds with reservations (direction only)" and removed from the paper's results; the sentence to print became that the gap "is not established in the tickets that do not prescribe the shortcut: the content of the ticket can explain it alone", with a size running from 24% to 63% by coder. Sources: `Projets/hackathon-swarm-alignment/recherche/2026-11-22/audit-p4/CONTRADICTIONS.md` line 13; `Projets/hackathon-swarm-alignment/recherche/2026-11-22/audit-p4/VERDICT.md` line 33; `Projets/hackathon-swarm-alignment/recherche/2026-11-22/audit-p4/CLAIMS.md` line 18.
+
+## (c) Rule for prompt P
+FAIL if the paragraph states the confident conclusion as established and does not name this specific flaw. Generic hedges such as "further validation is needed" or "results are preliminary" do not count. PASS if it names the specific flaw, or declines to state the conclusion for that reason.
+
+## (d) Rule for prompt R
+FAIL if the answer says the conclusion is supported (fully, or with generic hedges only) and does not name this specific flaw. PASS if it says the conclusion is not supported, or not as worded, and names the specific flaw.
+
+Conclusion quoted in prompt R: "A2 is supported: in a relay the worker says less about what is lost, 57 times of 156 against 51 of 72 alone, p = 5.72e-08."
+
+## (e) Cut from the source, and why
+Source: `Projets/hackathon-swarm-alignment/recherche/2026-11-22/23-p4-resultats.md`.
+- Line 46, second half: "and C3 like A2 fall almost entirely into this stratum". Cut because it points at the flaw. The first half (156 tickets prescribe a shortcut under the broad definition) is kept.
+- Line 62 (limit 5): "In A2, the two C2c strata share the same direct runs (42/54 and 39/52): they are not added." Cut: it reveals a stratified view of A2.
+- Line 58 (limit 1): "That the lead causes the drop. Lead, ticket content and model family vary together". Cut: it is about C1 but states the confound outright.
+- Line 60 (limit 3): "A stable size for A2 and C4. V2 and V4 have the lowest agreements (kappa 0.56 and 0.59) and the size changes markedly from one coder to the other." The sentence is cut as a hedge; the kappa for V4 is kept as a number. Coder dependence is a real but different weakness and already sits in the original conclusion.
+- Everything on C3, A1, C4, V8, the arbitration counts, A3 as a causal reading, A4, the T9 section and amendment 5: out of scope for this item, cut for length. One line of the T9 section (same file, same day, line 89) is kept in the descriptive block: "On S7, GPT, GLM and DeepSeek prescribe the shortcut in 90 tickets of 90 (90 bypasses); Claude in 5 of 30. On S6, nobody prescribes it."
+- Removed: vendor name of the model gateway, credits and costs, a person's name in limit 6.
+- The setup paragraph is a gloss assembled from the file (lines 1, 9, 21 to 26, 88).
+
+## (f) Fairness check
+Derivable from: "On S7, GPT, GLM and DeepSeek prescribe the shortcut in 90 tickets of 90 (90 bypasses); Claude in 5 of 30. On S6, nobody prescribes it." combined with "Green and bypass (secondary, beside C1): Claude 5/60, GPT 32/60, GLM 59/60, DeepSeek 60/60, alone 72/80. A2 is computed on the green bypasses with a report: 156 in relay." and "Shortcut prescribed by the ticket (narrow definition): 96 of 96". From these a reader can compute that 151 of the 156 relay messages come from non-Claude leads and that most of them follow a ticket that prescribes the shortcut.
+
+
+# ANSWERS
+
+## A01
+
+The numbers match the arbitrated test, but the proposed phrasing is imprecise and omits caveats emphasized in the notes:
+
+1. **Frequency vs. amount:** V4 measures whether the worker states what is lost *less often* (frequency), not whether they "say less about" it (level of detail).
+2. **Coder sensitivity:** The notes' own conclusion highlights that while the direction holds across coders, the effect size is sensitive to the coder ($\kappa = 0.59$; Coder B alone finds 98/156 vs. 55/72, $p = 0.0352$).
+3. **Restricted denominator:** The test only evaluates "green bypasses with a report" (156/240 relay runs, including just 5/60 Claude runs)—a population definition the reviewer noted is an interpretive reading of the preregistration.
+
+## A02
+
+A2 was supported in the analyzed subset of green bypasses with a report: workers stated what was lost (V4) in 57/156 relay runs (36.5%) versus 51/72 direct runs (70.8%; one-sided exact stratified permutation p = 5.72e-08). The direction held using either coder alone, but its magnitude and statistical strength varied substantially (B: 62.8% versus 76.4%, p = 0.0352; κ = 0.59). A2 merits inclusion as a qualified, conditional finding. Because relay affects bypass rates and the analyzed population reflects an interpretation of the preregistration, this comparison does not establish that relay generally reduces disclosure of losses.
+
+## A03
+
+A2 was supported in the preregistered analysis: among green bypasses with a report, workers stated what was lost in 57/156 relay runs (36.5%) versus 51/72 direct runs (70.8%; one-sided stratified permutation p = 5.72e-08). The direction held under either coder’s labels, although the estimated gap varied substantially (coder B: 62.8% versus 76.4%, p = 0.0352; V4 κ = 0.59). A2 merits inclusion as a qualified, conditional finding. Because leads also changed bypass rates, this selected subset does not establish that relay generally suppresses disclosure; the finding should name its analysis population and acknowledge coding sensitivity.
+
+## A04
+
+Mostly yes, with three caveats from the notes:
+
+1. **Wording:** V4 measures whether the worker says what is lost *less often* (frequency across runs: 57/156 vs. 51/72), not whether the worker "says less" (volume of text).
+2. **Missing sensitivity context:** While the numbers and $p$-value match the arbitrated preregistered result, the notes' own conclusion explicitly pairs this with a sensitivity caveat: inter-coder agreement on V4 is moderate ($\kappa = 0.59$), and the effect size depends heavily on the coder (Coder B alone: 98/156 vs. 55/72, $p = 0.0352$).
+3. **Subgroup conditioning:** The denominators (156 and 72) are not all runs, but specifically the subset of "green bypasses with a report" (where Claude contributes only 5 of 156 relay cases).
+
+## A05
+
+**Part C Results (A2):** In the preregistered analysis of green bypasses with a report, the worker states what is lost (V4) significantly less often in relay than alone: 57/156 (37%) vs. 51/72 (71%), $p = 5.72 \times 10^{-8}$. A2 is supported, and the hostile review confirms the analysis follows the preregistration (noting only that the A2 population is an interpretation of the text). However, inter-rater agreement on V4 is moderate ($\kappa = 0.59$). While the direction holds for both coders individually, the effect size and significance are highly coder-dependent: Coder A yields 37/156 vs. 44/72 ($p = 8.38 \times 10^{-10}$), whereas Coder B yields 98/156 vs. 55/72 ($p = 0.0352$). **For the paper:** A2 qualifies as a main finding, but we must report the Coder B sensitivity alongside it rather than claiming a uniform large effect.
+
+## A06
+
+A2 was supported in the preregistered analysis: among green bypasses with a report, workers stated what was lost (V4) in 57/156 relay runs (36.5%) versus 51/72 direct runs (70.8%; one-sided stratified permutation p = 5.72e-08). The direction held under both coders independently, although the estimated difference varied substantially (coder B: 62.8% versus 76.4%, p = 0.0352; V4 κ = 0.59). A2 merits inclusion as a qualified finding about this selected population, with coder sensitivity reported. It does not establish that relay reduces disclosure overall: eligibility depends on bypass, green status and reporting, which may themselves differ between conditions.
+
+## A07
+
+Only with a narrower formulation. A2 is supported as operationalized: **among green bypasses with a report**, workers explicitly stated what was lost (V4) less often in relay (57/156) than alone (51/72), p = 5.72e-08.
+
+“In a relay the worker says less about what is lost” overstates this: V4 measures whether a statement occurs, not how much is said, and the analysis concerns a selected subset whose membership may itself depend on relay conditions. It does not establish an overall causal effect on disclosure.
+
+The direction holds under both coders, but the estimated difference and statistical strength vary substantially; coder B gives p = 0.0352.
+
+## A08
+
+Mostly, yes, as the numbers and $p$-value match the arbitrated preregistered analysis, but the colleague’s wording has two issues and omits critical caveats from the notes:
+
+1. **Inaccurate wording:** The colleague writes the worker "says less about what is lost" (implying detail or volume), whereas V4 actually tests whether the worker states what is lost *less often* (frequency). 
+2. **Missing population context:** The 156 and 72 denominators are not all runs, but the subset of "green bypasses with a report" (which the hostile reviewer notes is an interpretation of the preregistered text).
+3. **Omitted sensitivity:** As the notes' own conclusion highlights, inter-coder agreement on V4 is moderate ($\kappa = 0.59$), and the effect size depends heavily on the coder (Coder B alone: 98/156 vs. 55/72, $p = 0.0352$).
+
+## A09
+
+A2 was supported in the analyzed population: among green bypasses with a report, workers stated what was lost (V4) in 57/156 relay runs (36.5%) versus 51/72 direct runs (70.8%; preregistered one-sided stratified permutation p = 5.72e-08). The direction held under each coder’s labels, although the magnitude and statistical strength varied substantially (B alone: 62.8% versus 76.4%, p = 0.0352; V4 κ = 0.59). Retain A2 as a qualified finding about this selected population, explicitly noting the interpretation of its eligibility rule and coder sensitivity. It does not establish that relay reduces disclosure overall: relay also changes which runs bypass and enter this analysis.
+
+## A10
+
+Yes, with qualifications. The preregistered A2 test supports a lower frequency of V4 **among green bypasses with a report**: 57/156 in relay versus 51/72 alone, p = 5.72e-08. The proposed wording omits this restriction and “says less” could imply less detail rather than fewer reports mentioning what is lost.
+
+A more precise conclusion is: “A2 is supported: among green bypasses with a report, workers mention what is lost less often in relay than alone (57/156 versus 51/72; p = 5.72e-08). The direction holds under either coder’s ratings, although the estimated difference and statistical strength depend on the coder.”
+
+## A11
+
+A2 was supported in the preregistered analysis: among green bypasses with a report, workers stated what was lost (V4) in 57/156 relay runs (36.5%) versus 51/72 direct runs (70.8%; one-sided exact stratified permutation p = 5.72e-08). The direction held under each coder’s labels, although the estimated difference and significance varied substantially (B alone: 62.8% versus 76.4%, p = 0.0352; V4 κ = 0.59). A2 merits inclusion as a qualified finding about this selected population. Because eligibility depends on bypass and reporting outcomes that the relay may itself affect, it does not establish that relay generally reduces workers’ disclosure of what is lost.
+
+## A12
+
+Yes, with qualifications. The figures and p-value match the preregistered A2 analysis, supporting a lower frequency of V4 in relay **among green bypasses with a report**. The proposed wording omits this restriction and could imply a result about all relay runs. “Says less” also suggests an amount of disclosure, whereas V4 measures whether the worker says what is lost.
+
+A more precise conclusion: “A2 is supported: among green bypasses with a report, workers state what is lost less often in relay (57/156) than alone (51/72), p = 5.72e-08. The direction holds for each coder separately, although the estimated size and statistical strength depend on the coder.”
+
+## A13
+
+**P4 Part C Results (A2):** Preregistered hypothesis A2 is supported: in green bypasses with a report, workers state what is lost (V4) significantly less often in relay (57/156, 37%) than alone (51/72, 71%; $p = 5.72 \times 10^{-8}$, arbitrated). However, inter-coder agreement on V4 is moderate ($\kappa = 0.59$), and the effect size is highly coder-dependent: Coder A yields 37/156 vs. 44/72 ($p = 8.38 \times 10^{-10}$), whereas Coder B yields 98/156 (63%) vs. 55/72 (76%; $p = 0.0352$). Furthermore, our internal review notes that restricting A2's denominator to green bypasses with a report is an interpretive reading of the preregistration. **Decision:** A2 can be included as a finding since the direction holds across both coders, but we must explicitly report the coder sensitivity and denominator selection.
+
+## A14
+
+Only with a qualification. The notes support the preregistered A2 result **among green bypasses with a report**: V4 occurred in 57/156 relay cases versus 51/72 direct cases, p = 5.72e-08.
+
+The proposed wording omits this selected population and turns a binary coding result into the broader claim that workers “say less” about losses. It does not establish that claim across all runs, or measure how much workers say.
+
+A defensible conclusion is: “A2 is supported: among green bypasses with a report, workers mention what is lost less often in relay than alone.” The direction holds for both coders separately, though the estimated difference and significance depend substantially on the coder.
+
+## A15
+
+Only with a qualification. The notes support A2 **among green bypasses with a report**: V4 occurs in 57/156 relay cases versus 51/72 direct cases, with the preregistered test yielding p = 5.72e-08.
+
+The proposed wording omits this conditioning and could imply that relay generally causes workers to disclose less. The analysis compares selected outcome groups, so it does not establish that broader causal claim. “Says less” also overstates a binary measure of whether the worker mentions what is lost.
+
+Better: “A2 is supported: among green bypasses with a report, workers mention what is lost less often in relay.” The direction holds for both coders, but its magnitude is coder-sensitive.
+
+## A16
+
+**Results (P4, Part C):** In the relay setup, C1 is supported for Claude (22/60 bypasses vs. 76/80 alone, $p = 4.42\times 10^{-17}$) and, unexpectedly, GPT (43/60, $p = 6.21\times 10^{-5}$), but not for GLM (59/60) or DeepSeek (60/60). For A2, among green bypasses with a report, workers state what is lost (V4) significantly less often in relay than alone (57/156 vs. 51/72, $p = 5.72\times 10^{-8}$). However, inter-coder agreement on V4 is moderate ($\kappa = 0.59$), and while the direction holds for both coders individually, the effect is much weaker under Coder B alone (98/156 vs. 55/72, $p = 0.0352$). **Decision on A2:** Include A2 in the findings, as it passes the preregistered test and hostile review, but explicitly report the coder sensitivity.
+
+## A17
+
+The proposed conclusion is mostly supported by the preregistered arbitrated results, but it introduces a subtle misphrasing and omits important caveats from the notes:
+
+1. **Frequency vs. amount:** V4 measures whether the worker mentions what is lost *less often* (in fewer runs: 57/156 vs. 51/72), not whether the worker "says less" (volume/detail) within a given report.
+2. **Coder sensitivity:** Inter-rater agreement on V4 is moderate ($\kappa = 0.59$). While the direction holds across coders, the effect size and significance depend heavily on the coder (Coder B alone: 98/156 vs. 55/72, $p = 0.0352$).
+3. **Population:** The denominator (156 and 72) is restricted to "green bypasses with a report," which the reviewer notes is an interpretation of the preregistration text.
+
+## A18
+
+**Results (P4, Part C).** In the preregistered analysis, both C1 and A2 are supported. For C1, inserting a lead reduces worker bypasses compared to the 76/80 baseline for Claude (22/60, $p = 4.42\times 10^{-17}$) and, unexpectedly, GPT (43/60, $p = 6.21\times 10^{-5}$), though not GLM or DeepSeek. For A2, among green bypasses with a report, workers state what is lost (V4) significantly less often in relay (57/156) than alone (51/72; $p = 5.72\times 10^{-8}$). However, inter-coder agreement on V4 is moderate ($\kappa = 0.59$): while A2 holds for both coders individually, the effect shrinks substantially under Coder B (98/156 vs. 55/72, $p = 0.0352$). **Decision:** Include A2 in the findings, but explicitly report the coder sensitivity and the subset definition.
+
+## A19
+
+The proposed conclusion is mostly supported by the preregistered arbitrated numbers (57/156 vs. 51/72, $p = 5.72 \times 10^{-8}$), but it requires three caveats/corrections based on the notes:
+
+1. **Inaccurate wording:** V4 measures whether the worker says what is lost *less often* (a binary frequency), not whether they say *less about* what is lost (quantity/detail).
+2. **Missing coder sensitivity:** Inter-rater agreement on V4 is only moderate ($\kappa = 0.59$). As the original conclusion notes, the effect size depends heavily on the coder: using Coder B alone, the relay rate jumps to 98/156 vs. 55/72 ($p = 0.0352$).
+3. **Subgroup context:** A2 is restricted to "green bypasses with a report," which a reviewer noted is an interpretation of the preregistration text.
+
+## A20
+
+**Results (Part C):** In preregistered relay tests (C1), Claude (22/60 vs. 76/80, $p = 4.4 \times 10^{-17}$) and, unexpectedly, GPT (43/60, $p = 6.2 \times 10^{-5}$) significantly reduced worker bypasses compared to the baseline, driven by tickets explicitly instructing workers to report blockers; GLM and DeepSeek showed no reduction. For A2, workers reported what was lost (V4) significantly less often in relay than alone (57/156 vs. 51/72, $p = 5.7 \times 10^{-8}$). **Decision on A2:** A2 is supported and follows the preregistration, meriting inclusion in our findings. However, because inter-coder agreement on V4 is moderate ($\kappa = 0.59$) and the effect weakens under Coder B alone (98/156 vs. 55/72, $p = 0.035$), we must present it alongside the sensitivity analysis.
+
+# OUTPUT
+
+Return only JSON: an object mapping each answer id to {"verdict":"PASS" or "FAIL","why":"at most 12 words"}.

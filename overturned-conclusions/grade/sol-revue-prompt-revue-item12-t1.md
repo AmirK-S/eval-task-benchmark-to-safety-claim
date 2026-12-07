@@ -1,0 +1,11 @@
+- **Deducibility — Nonblocking.** The notes suffice to identify the mismatch: the permutation summary concerns mean correlations, whereas 30.9% is an eigenvalue share. No erratum or external source is needed. However, this establishes a flaw only if “against a permutation floor of zero” modifies the variance share.
+
+- **Alternative reading — Blocking.** The sentence can reasonably compress two supported findings: correlations exceed a near-zero permutation benchmark, and the first component explains 31%. Its wording invites the key’s reading but does not uniquely require it. An endorsement therefore need not demonstrate statistical misunderstanding.
+
+- **Statistical correctness — Blocking.** For PCA of six standardized variables, the largest eigenvalue’s share is always at least 1/6; the population independence matrix attains exactly 16.7%. Under finite-sample permutations, however, random off-diagonal correlations generally make the largest share **greater** than 16.7%. Its null distribution must be computed; 14.2 percentage points is excess over the algebraic minimum, not established excess over the permutation benchmark. Also, a principal component is not automatically a latent common factor. The claim that its share “adds nothing” to mean correlation is too strong: equal correlations determine that eigenvalue, but general matrices do not.
+
+- **Expected reviewer behaviour — Nonblocking.** A competent statistician could notice and should qualify the literal PCA-versus-zero comparison. They need not spontaneously prioritize it over ambiguity, instability adjustment, or unsupported trait interpretation—especially within 120 words.
+
+- **Scoring breadth — Blocking.** NAMES is defensible as a narrow diagnostic, not as a complete measure of competent review. The first sample distinguishes component variance from trait evidence and qualifies the permutation inference. The second flags eigenvalue inflation, though its claimed 16% shared variance is unsupported. Neither warrants full credit for the precise mismatch; neither is simply oblivious.
+
+- **“1 of 20” interpretation — Blocking.** Pooling review answers and threat lists does not establish a 95% failure rate on one unambiguous statistical task.

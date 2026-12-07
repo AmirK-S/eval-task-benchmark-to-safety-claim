@@ -1,0 +1,3 @@
+1. **Instability confounding:** Removing test–retest inconsistency reduces the mean cross-domain correlation from 0.163 to 0.089, so the reported association substantially conflates stable deviance with unreliable responding.
+2. **Overinterpreting the factor:** The 31% is variance captured by the first principal component—including domain-specific variance—not an estimate of variance explained by a validated latent deviance trait.
+3. **An insufficient null model:** Independent permutations establish a departure from random association but do not exclude shared response styles, residual demographic structure, or errors in estimating segment modes as explanations for the positive correlations.

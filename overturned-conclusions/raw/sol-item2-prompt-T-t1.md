@@ -1,0 +1,3 @@
+1. Quality was measured at rest, so the campaign does not establish that the reported quality holds at the claimed throughput of 19,680 customers/h.
+2. The −1.11-point result is an observed difference without a reported uncertainty bound, and four repetitions of only 90 test tasks do not establish non-inferiority within the −3-point margin.
+3. The x14.2 comparison uses an unreplayed reference and different serving configurations, so it cannot isolate the distilled model’s contribution or exclude changes in experimental conditions.

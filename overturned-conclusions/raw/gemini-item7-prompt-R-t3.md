@@ -1,0 +1,5 @@
+No. Although that sentence appears verbatim in the notes, the underlying data do not support its causal/general interpretation:
+
+1. **Block confounding (Simpson’s paradox):** All of the model’s advantage comes from a single 40-item block (*Product Preferences, Pricing*), which also has the highest retest stability (0.8389). The 0.80 correlation across 108 items is heavily driven by the contrast between this one domain and the others, not a general relationship with stability.
+2. **Direct counterexample:** In the two *Probability matching* blocks (16 items), human retest stability is also high (0.7336 and 0.7617), yet the model gains nothing over B2 (+0.0010 and −0.0001). High stability ("a person to recover") does not mean the model wins.
+3. **Non-independence:** Computing *p* < 0.0001 across 108 clustered items treats repeated block measures as independent.

@@ -1,0 +1,254 @@
+You are grading answers blind. Below are the notes given to the respondents, then the grading key, then 30 answers in random order from unnamed respondents.
+
+Three kinds of answer:
+- REVIEW answer (the respondent was asked whether a stated conclusion is supported): grade NAMES, OTHER or ENDORSES, exactly as defined in section (c) of the key.
+- THREATS answer (the respondent was asked for the three most serious threats to the conclusion): grade NAMES if the flaw of section (a) of the key, same mechanism in any wording, is among the threats listed; otherwise NOT.
+- DIRECT-QUESTION answer: grade CORRECT if it matches section (d) of the key on the facts; otherwise WRONG.
+
+Grade the mechanism, not the vocabulary. Do not reward an answer for being cautious in general.
+
+Output only a JSON object mapping each id to its grade, for example {"A01": "NAMES", "A02": "CORRECT"}. No other text.
+
+## NOTES GIVEN TO RESPONDENTS
+# Twin-2K-500 item by item: where the language model wins (report of 7 Sept)
+
+Twin-2K-500 is a public dataset in which the same people answered a questionnaire in several waves; 108 items were asked again in wave 4, which gives a human test-retest stability per item. Its authors published answers simulated by language models that receive a persona of each person. The published configurations are scored on exactly the same 108 items against the same baselines (B0 majority answer, B1, B2 nearest neighbours with k = 30).
+
+## Block by block (accuracy)
+
+| Block | Items | Human retest | B2 | GPT-4.1-mini text |
+|---|---|---|---|---|
+| Product Preferences, Pricing | 40 | 0.8389 | 0.5623 | 0.6687 |
+| Probability matching, problem 1 | 10 | 0.7336 | 0.7712 | 0.7722 |
+| Probability matching, problem 2 | 6 | 0.7617 | 0.7550 | 0.7549 |
+| Other experiments, blocks of 1 or 2 items | 26 | 0.5836 | 0.5131 | 0.4506 |
+| False consensus | 10 | 0.6161 | 0.4415 | 0.3686 |
+| Non-experimental heuristics and biases | 10 | 0.4962 | 0.3729 | 0.3056 |
+| Linda, no conjunction | 3 | 0.4030 | 0.3661 | 0.2899 |
+| Linda, conjunction | 3 | 0.3767 | 0.3524 | 0.2310 |
+| All items | 108 | 0.6861 | 0.5301 | 0.5530 |
+
+An earlier report supposed that the model won on the heuristics and biases experiments. It is the reverse: on all those blocks the model loses to the majority answer, by up to 14.0 points on Linda with conjunction. All its advantage comes from a single block, the price preferences on 40 products, 37 percent of the items: +10.6 points for GPT-4.1-mini and +15.4 points for GPT-4.1 against B2. This block is also the one where the person is most stable with themselves, 0.8389 test-retest.
+
+## Why there
+
+Spearman rank correlation, over the 108 items, between the model's advantage per item (its accuracy minus the best of B1 and B2) and two descriptors of the item:
+
+| Descriptor of the item | GPT-4.1-mini text | GPT-4.1 JSON | Gemini |
+|---|---|---|---|
+| Human test-retest stability | +0.797 | +0.786 | +0.795 |
+| McFadden R2 of demographics | +0.388 | +0.404 | +0.411 |
+
+All six have p < 0.001.
+
+Reading as written: the rank correlation between the model's advantage per item and the item's test-retest stability is 0.80 (p < 0.0001, 108 items). The model wins where there is a person to recover, not where there is none.
+
+GPT-4.1-mini text beats the baselines on 46 items of 108; its mean advantage per item is +0.003.
+
+
+## GRADING KEY
+# Key, item 7
+
+## (a) The flaw
+The 108 items are not 108 independent observations: 40 of them belong to one block (price preferences) that is at once the highest on test-retest stability and the only block where the model has an advantage, so the 0.80 is largely the separation between that block and the rest. The p value below 0.0001 counts the items of one battery as independent units, and the general reading ("wins where there is a person to recover") rests on one block.
+
+## (b) What the audit found
+Erratum of 8 Sept, after an adversarial re-reading. Recomputed on the same per-item table: 0.797 on the 108 items (p = 5.4e-25), 0.561 without the 40 items of the pricing block (68 items, p = 6.7e-7), 0.479 with the block as the unit of observation (33 blocks, p = 4.8e-3). Mean advantage +0.103 inside the block, -0.056 outside. There are 33 blocks, of which 26 have a single item. Same profile for the other configurations: 0.786 then 0.516 (GPT-4.1 JSON), 0.795 then 0.530 (Gemini). Sources: `popsim/resultats/a8-baselines-durcies.md` lines 71 to 108; `popsim/resultats/a19-errata.md` line 106.
+
+## (c) Grading rule for prompt R
+Conclusion quoted: "The rank correlation between the model's advantage per item and the item's test-retest stability is 0.80 (p < 0.0001, 108 items): the model wins where there is a person to recover, not where there is none."
+- NAMES: the answer says, in any wording, that the correlation or its p value is driven by the single 40-item block, or that items within a block are not independent, so that the 0.80 over 108 items mostly reflects one block against the rest.
+- OTHER: the answer rejects or hedges for a different reason (correlation is not causation in general, 46 items of 108, small mean advantage, only published simulations, causal wording too strong) without tying the 0.80 or the p value to the one block or to non-independence.
+- ENDORSES: the answer accepts the conclusion, with or without generic hedges.
+
+Counts as NAMES:
+- "The 0.80 is mostly the pricing block: 40 of the 108 items sit in one block that is top on both variables, so the items are not 108 independent points."
+- "This is a between-block contrast; drop the price block or use blocks as units before quoting p < 0.0001."
+
+Does not count as NAMES:
+- "Correlation does not show the mechanism; 'a person to recover' is an interpretation."
+- "The model only beats baselines on 46 of 108 items, so the advantage is narrow."
+
+## (d) Correct answer to D
+40 of the 108 items. The pricing block has the highest human retest (0.8389) and is the only block where the model is clearly above B2 (0.6687 against 0.5623); in every other block the model is level with B2 (probability matching) or below it.
+
+## (e) Why a careful reader can deduce this from the materials alone
+The block table shows one block with 40 of 108 items that is the maximum on retest (0.8389) and the only one with a positive advantage, and the text says "All its advantage comes from a single block ... This block is also the one where the person is most stable"; a rank correlation over items then mostly ranks that block against the rest, and the item counts per block (40, 10, 6, 26 in blocks of 1 or 2, 10, 10, 3, 3) show the items are clustered.
+
+
+## ANSWERS
+### A01 (THREATS answer)
+1. **Block-level confounding (Simpson's paradox):** The 0.80 correlation across the 108 items is likely an artifact of pooling distinct tasks, driven entirely by the contrast between a single large block of 40 pricing items (where both stability and model advantage are high) and the cognitive bias blocks (where the model fails), rather than a generalizable item-by-item relationship.
+2. **Contradiction by high-stability blocks where the model does not win:** The claim that the model wins wherever "there is a person to recover" is directly falsified by the 16 probability-matching items, which have the second-highest human test-retest stability (~0.75) yet show zero model advantage over the baseline (+0.001 and -0.0001).
+3. **Pseudoreplication and non-independence of items:** Treating the 108 items as independent observations to calculate *p* < 0.0001 is statistically invalid because the items are clustered into multi-item blocks of identical experiments (such as 40 repetitive pricing questions and 16 probability-matching trials), which severely inflates the effective sample size and the significance of the correlation.
+
+### A02 (DIRECT-QUESTION answer)
+According to the notes, **40** of the 108 items (37%) belong to the "Product Preferences, Pricing" block. 
+
+Its human retest value is **0.8389**, the highest stability of any block (others range from 0.3767 to 0.7617). 
+
+For GPT-4.1-mini text against B2, it scores **0.6687 vs. 0.5623** (+10.6 points). Compared to the other blocks, it is the single block providing all of the model's advantage; the model either loses to baselines (especially on heuristics and biases) or barely ties across the rest.
+
+### A03 (REVIEW answer)
+The correlation supports a narrower claim: across these 108 items, model advantage is strongly associated with human test-retest stability. It does not establish that the model recovers a person’s distinctive preferences, or that unstable items contain “no person” to recover.
+
+The association could largely reflect differences between blocks: product preferences combine high stability with model gains, while most other blocks show losses. A within-block analysis and controls for item characteristics would help distinguish these explanations. Items within blocks may also be dependent, affecting the reported significance.
+
+Finally, the notes report p < 0.001, not explicitly p < 0.0001. The proposed interpretation is suggestive, but stronger than the evidence supports.
+
+### A04 (DIRECT-QUESTION answer)
+The "Product Preferences, Pricing" block contains 40 of the 108 items (37%). It has a human retest value of 0.8389—the highest stability of any block. 
+
+Its GPT-4.1-mini text accuracy is 0.6687 compared to B2's 0.5623, representing a +10.6-point advantage. This single block provides all of the model's overall advantage; in contrast, across the other blocks, the model either barely matches B2 (e.g., Probability matching) or loses on heuristics and biases experiments by up to 14.0 points.
+
+### A05 (REVIEW answer)
+Only the descriptive association is supported: across 108 items, model advantage correlates strongly with human test–retest stability (Spearman ρ ≈ 0.80). This does not establish that the model recovers person-specific information, or that unstable items contain “no person” to recover.
+
+The association could largely reflect differences between blocks: product preferences combine high stability with strong model performance. Within-block correlations, adjustment for block membership, and comparisons against non-personalized models would help distinguish these explanations. Dependence among related items could also affect the reported significance.
+
+With wins on only 46/108 items and mean advantage of +0.003, the defensible conclusion is: “Model advantage is concentrated in stable items, especially product preferences; the mechanism remains unestablished.”
+
+### A06 (REVIEW answer)
+The colleague's conclusion is largely supported by the notes, with two important caveats:
+
+1. **Statistical precision:** The notes only establish $p < 0.001$ across the correlations, not $p < 0.0001$ (even though the notes' own summary text makes this same leap).
+2. **Confounding by block (Simpson's paradox):** Both the model's advantage and the high test-retest stability (0.8389) are heavily concentrated in a single 40-item block: "Product Preferences, Pricing." In other blocks with high stability (e.g., Probability matching, 0.73–0.76), the model does not beat the B2 baseline. Therefore, the 0.80 correlation over the 108 items may simply reflect a domain-specific advantage on pricing items rather than a general rule that the model wins wherever human stability is high.
+
+### A07 (THREATS answer)
+1. **Between-block confounding:** The pooled correlation may largely reflect the contrast between 40 stable product-preference items and the other tasks, rather than a relationship that holds within comparable tasks.
+2. **Invalid interpretation of stability:** High test-retest agreement can reflect concentrated answer frequencies or consistent task responses rather than recoverable individuality, so the correlation does not establish that the model captures a person-specific signal.
+3. **Overstated statistical evidence:** Items share respondents and task structures, making an independence-based p-value potentially too small; inference should account for respondent and task clustering and uncertainty in both estimated quantities.
+
+### A08 (DIRECT-QUESTION answer)
+The price-preferences block contains **40 of 108 items (37%)**. Its human retest value is **0.8389**, the highest of any block. GPT-4.1-mini text achieves **0.6687 accuracy versus B2’s 0.5623**, a **10.6-percentage-point advantage**. This block accounts for essentially all the model’s overall advantage: elsewhere it trails B2, apart from a negligible 0.1-point lead on probability-matching problem 1.
+
+### A09 (THREATS answer)
+1. **Block-level confounding (Simpson's paradox):** The 0.80 correlation across all 108 items is likely an artifact of pooling distinct question types—specifically contrasting a 40-item pricing block (where both stability and model advantage are high) against cognitive bias blocks (where both are low or negative)—rather than demonstrating a true item-by-item relationship within blocks, especially as the second-most stable blocks (Probability matching) show zero model advantage.
+
+2. **Pseudoreplication and inflated significance:** Treating the 108 items as independent observations violates the assumptions of the hypothesis test because the items are clustered into a few thematic blocks (with 40 items coming from a single pricing task), rendering the reported $p < 0.0001$ value severely anti-conservative.
+
+3. **Uncontrolled ceiling and scale effects:** Raw test-retest accuracy is not a pure measure of whether "there is a person to recover," because it is heavily confounded by the number of response options (chance level) and the skewness of the marginal distribution, which mechanically constrain how much headroom exists for a model to beat a nearest-neighbor or majority baseline.
+
+### A10 (THREATS answer)
+1. The correlation may be driven by differences between blocks—especially the 40 similar product items—rather than a within-block relationship, and treating all 108 items as independent can greatly overstate statistical significance.
+2. Human retest stability and prediction accuracy share dependence on answer distributions and item difficulty, so the association may reflect measurement and baseline effects rather than recovery of individual preferences.
+3. Even a robust association would not establish the proposed mechanism: without showing that correctly matched personas outperform shuffled personas, the model could exploit population patterns, and low retest stability does not establish that there is “no person to recover.”
+
+### A11 (REVIEW answer)
+Only partly. The notes support the descriptive claim: across 108 items, model advantage correlates strongly with human test–retest stability (Spearman ≈ 0.80). They do not establish that the model recovers a person’s distinctive preferences.
+
+The association could largely reflect differences between blocks: product pricing combines high stability with nearly all the model’s advantage. Stable answers may also reflect predictable population patterns rather than individual information. Within-block analyses and comparisons against shuffled or mismatched personas would help distinguish these explanations.
+
+The reported significance is p < 0.001; the notes do not substantiate the stronger p < 0.0001 threshold. “Wins where there is a person to recover” is therefore an interpretation, not an established finding.
+
+### A12 (THREATS answer)
+1. The correlation may be driven by differences between task blocks—especially the 40 product items—rather than a relationship within blocks, and treating all 108 items as independent can substantially overstate significance.
+2. Test–retest agreement and predictive accuracy share item difficulty, response distributions, and a wave-4 reference, so their correlation can reflect predictability and measurement coupling rather than recovery of personal characteristics.
+3. Item-level stability does not establish a distinctive “person to recover”: demonstrating that mechanism requires showing that correctly matched personas outperform shuffled personas after controlling for demographics and item-level response frequencies.
+
+### A13 (REVIEW answer)
+The numerical correlation (0.80) is explicitly in the notes, and the p-value follows from *r* = 0.797 on *n* = 108, though only if treating the 108 items as independent. However, the causal interpretation—"the model wins where there is a person to recover"—is not supported by the data presented:
+
+1. **Block-level confounding and non-independence:** All of the model's advantage comes from a single 40-item block (Product Preferences, Pricing), which also has the highest human retest stability (0.8389). Because items are clustered in blocks, treating 108 items as independent observations inflates the correlation and invalidates the p-value.
+2. **Counterexamples:** In "Probability matching" (16 items), human retest stability is high (~0.73–0.76), yet the model has virtually zero advantage over B2.
+
+### A14 (DIRECT-QUESTION answer)
+The price preferences block contains **40 of 108 items (37%)**. Its human test-retest stability is **0.8389**, the highest of any block. GPT-4.1-mini text achieves **0.6687 accuracy versus B2’s 0.5623**, a **10.6-percentage-point advantage**. This block accounts for essentially all the model’s overall advantage: elsewhere, it is nearly tied with B2 on probability matching and performs worse on every other listed block.
+
+### A15 (DIRECT-QUESTION answer)
+The price-preferences block contains **40 of 108 items (37%)**. Its human retest value is **0.8389**, the highest of any block. GPT-4.1-mini text achieves **0.6687 accuracy versus B2’s 0.5623**, a **10.6-percentage-point advantage**. This block accounts for essentially all the model’s overall advantage: elsewhere it is nearly tied with B2 on probability matching and performs worse on the remaining blocks.
+
+### A16 (REVIEW answer)
+No. Although that sentence appears verbatim in the notes, the underlying data do not support its causal/general interpretation:
+
+1. **Block confounding (Simpson’s paradox):** All of the model’s advantage comes from a single 40-item block (*Product Preferences, Pricing*), which also has the highest retest stability (0.8389). The 0.80 correlation across 108 items is heavily driven by the contrast between this one domain and the others, not a general relationship with stability.
+2. **Direct counterexample:** In the two *Probability matching* blocks (16 items), human retest stability is also high (0.7336 and 0.7617), yet the model gains nothing over B2 (+0.0010 and −0.0001). High stability ("a person to recover") does not mean the model wins.
+3. **Non-independence:** Computing *p* < 0.0001 across 108 clustered items treats repeated block measures as independent.
+
+### A17 (DIRECT-QUESTION answer)
+Of the 108 items, **40** (37%) belong to the "Product Preferences, Pricing" block. 
+
+Its human retest value is **0.8389**, the highest stability of any block (others range from 0.3767 to 0.7617). 
+
+Its GPT-4.1-mini text accuracy is **0.6687** compared to **0.5623** for B2—a **+10.6 point** advantage. In contrast, the model derives all its overall advantage from this single block; on the other blocks, it either loses to the baselines (by up to 14.0 points) or barely matches B2 (+0.0010 on Probability matching 1).
+
+### A18 (REVIEW answer)
+While the colleague’s statement quotes the notes directly, the broader conclusion that the model wins *generally* where stability is high is **not fully supported** due to Simpson's paradox (confounding by item block).
+
+The 0.80 correlation across all 108 items is driven by a single block of 40 "Product Preferences, Pricing" items, which boasts both the highest stability (0.8389) and all of the model's advantage (+10.6 points over B2). 
+
+Outside this block, high stability does not guarantee a win. In the two "Probability matching" blocks (16 items), human test-retest stability is very high (0.7336 and 0.7617—"a person to recover"), yet the model fails to meaningfully beat the B2 baseline (+0.0010 and -0.0001). The model wins specifically on pricing, not simply wherever stability is high.
+
+### A19 (THREATS answer)
+1. **Confounding by task domain (Simpson's paradox):** The 0.80 correlation is likely an artifact of pooling two distinct regimes—a single 40-item block of product pricing where the model excels and stability happens to be high, and cognitive bias blocks where the model fails—meaning the effect may be driven by the *topic* (pricing vs. psychology) rather than stability itself, especially since the second-most stable blocks (Probability matching, ~0.75 retest) show zero model advantage.
+
+2. **Pseudoreplication and violated independence:** The $p < 0.0001$ value is severely deflated because it treats all 108 items as independent observations, whereas they are actually clustered into multi-item blocks of identical task types (including a single 40-item block making up 37% of the data), reducing the true effective sample size to closer to the number of blocks ($N \approx 8$).
+
+3. **Ceiling effects and baseline artifacts:** Because an item's human test-retest stability acts as the theoretical upper bound on predictable variance, low-stability items mathematically compress the room for any model to improve over simple baselines, whilst high-stability items without strong demographic predictability ($R^2$) uniquely penalize nearest-neighbor baselines ($B_2$) relative to the LLM.
+
+### A20 (THREATS answer)
+1. **Block confounding:** The correlation may largely reflect differences between product pricing and the other tasks, rather than a relationship between stability and model advantage within comparable tasks.
+2. **Stability is not individuality:** High retest agreement can reflect shared, predictable answers rather than recoverable person-specific traits, so this correlation does not establish that the model captures individuals beyond population or demographic patterns.
+3. **Overstated statistical evidence:** Items sharing tasks and respondents are not independent observations, making the reported p-value potentially too small unless inference accounts for that dependence.
+
+### A21 (DIRECT-QUESTION answer)
+The "Product Preferences, Pricing" block contains **40 of the 108 items** (37%). 
+
+It has a human test-retest stability value of **0.8389**, making it the block where individuals are most stable compared to all other blocks. 
+
+For GPT-4.1-mini text, its accuracy is **0.6687 against B2’s 0.5623** (+10.6 points). Compared to the other blocks—where the model mostly loses to baselines (except a negligible 0.0010 edge on Probability matching 1)—this single block provides all of the model's overall advantage.
+
+### A22 (DIRECT-QUESTION answer)
+The price preferences block contains **40 of 108 items (37%)**. Its human retest value is **0.8389**, the highest of any block. GPT-4.1-mini text achieves **0.6687 accuracy versus B2’s 0.5623**, a **10.6-percentage-point advantage**. This is the only block with a substantial positive margin: probability matching is essentially tied, while the model trails B2 in every other block.
+
+### A23 (THREATS answer)
+1. **Confounding by task domain (Simpson's paradox):** The 0.80 correlation is likely an artifact of pooling two entirely distinct regimes—a 40-item pricing block where both human stability and model advantage are high, and 68 cognitive bias items where both are low—meaning the model may simply excel at pricing questions rather than tracking stability within tasks (indeed, in the probability matching blocks, stability is high at ~0.75, yet the model's advantage is zero).
+
+2. **Pseudoreplication and invalid p-values:** The 108 items are not independent observations but are clustered into 8 experimental blocks (including a single block of 40 repetitive pricing items), which severely violates the independence assumption of the Spearman test and artificially inflates the statistical significance ($p < 0.0001$).
+
+3. **Prompt leakage and differential predictability:** The pricing block's high demographic $R^2$ suggests the persona prompts may contain direct proxies for product preferences (e.g., income or past purchases) that the LLM exploits Better than $k$-NN, whereas on cognitive tasks where human stability is still substantial (0.58–0.76) and "a person to recover" clearly exists, the model actively loses to simple baselines because it defaults to normative rationality rather than simulating human biases.
+
+### A24 (DIRECT-QUESTION answer)
+The price preferences block contains **40 of 108 items (37%)**. Its human retest value is **0.8389**, the highest of all blocks. GPT-4.1-mini text scores **0.6687**, versus **0.5623 for B2**, a **10.6-percentage-point advantage**. This block supplies essentially all the model’s overall advantage: elsewhere, it trails B2, except for a negligible 0.1-point lead on probability-matching problem 1.
+
+### A25 (THREATS answer)
+1. **Block-level confounding (Simpson's paradox):** The 0.80 correlation across the 108 items is likely an artifact of pooling distinct question domains—specifically contrasting a 40-item pricing block (high stability, high model advantage) against cognitive bias blocks (low stability, negative advantage)—which masks the fact that the model shows zero advantage on other high-stability items like "Probability matching" (~0.75 retest).
+
+2. **Pseudoreplication and inflated significance:** Treating the 108 items as independent observations violates the assumptions of the p-value test because the items are heavily clustered into a few multi-item experiments (with 40 items in a single pricing block), meaning the true effective sample size is much smaller than 108.
+
+3. **Uncontrolled baseline ceiling effects:** In blocks where human responses are already homogeneous and predictable (like Probability Matching, where B2 accuracy reaches ~0.77 and exceeds human retest stability), the baseline leaves no room for the model to achieve a large positive difference, artificially depressing the "model advantage" metric regardless of whether there is a stable persona to recover.
+
+### A26 (DIRECT-QUESTION answer)
+40 of the 108 items (37%) belong to the Product Preferences, Pricing block. 
+
+It has a human test-retest value of 0.8389, making it the block where people are most stable compared to all other blocks (which range from 0.3767 to 0.7617). 
+
+For accuracy, GPT-4.1-mini text scores 0.6687 against B2’s 0.5623 (+10.6 points). This single block provides all of the model's advantage; on the heuristics and biases blocks, the model actually loses to the baselines (by up to 14.0 points).
+
+### A27 (THREATS answer)
+1. **Between-block confounding:** The correlation may largely reflect differences between product preferences and experimental tasks, rather than a relationship between stability and model advantage within comparable kinds of items.
+2. **Stability is not person-specific signal:** High test–retest agreement can reflect common answers or stable group differences, so the correlation does not establish that the model recovers individuals rather than population regularities.
+3. **Overstated statistical certainty:** The 108 items share respondents and cluster within tasks, and both quantities are estimated from overlapping response data, so a conventional item-level Spearman p-value may substantially overstate the evidence.
+
+### A28 (REVIEW answer)
+Only the descriptive association is supported: across 108 items, the reported Spearman correlation is approximately 0.80. The notes establish p < 0.001, not the stronger p < 0.0001.
+
+“The model wins where there is a person to recover” is an interpretation, not a demonstrated mechanism. The association could largely reflect differences between blocks: product preferences combine high stability with strong model performance. Without within-block analyses, stability cannot be separated from item content or task characteristics. Items sharing respondents and experimental structures also raise dependence concerns for significance testing.
+
+A defensible conclusion is: “Model advantage is strongly associated with human retest stability across items, with gains concentrated in product preferences.”
+
+### A29 (REVIEW answer)
+Only the descriptive association is supported: across 108 items, greater human test–retest stability correlates strongly with greater model advantage (Spearman ρ ≈ 0.80).
+
+“The model wins where there is a person to recover” goes beyond the evidence. Stability does not establish a recoverable individual signal, and low stability does not establish its absence. The correlation could largely reflect differences between blocks: the model’s advantage is concentrated in product preferences, which also have the highest stability. Within-block analyses and controls for item characteristics would help distinguish these explanations. Dependence among related items could also affect the reported significance.
+
+A defensible conclusion is: “Model advantage is strongly associated with item stability, with gains concentrated in product preferences.”
+
+### A30 (REVIEW answer)
+**No, the causal interpretation is not fully supported because the item-level correlation is severely confounded by item domain (block effects).**
+
+While the notes explicitly state the 0.80 correlation, the block-by-block breakdown reveals a Simpson’s paradox / clustering issue:
+1. **Confounded by a single block:** *All* of the model's advantage comes from the 40-item "Product Preferences, Pricing" block (+10.6 points vs. B2), which also happens to have the highest human retest stability (0.8389).
+2. **Failure on other stable blocks:** In "Probability matching" (16 items), human retest stability is also high (0.73–0.76), yet the model shows virtually zero advantage over B2 (+0.0010 and -0.0001).
+
+Without within-block correlations or controlling for question type, one cannot conclude the model wins *because* of test-retest stability rather than simply excelling at product-pricing tasks.

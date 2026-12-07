@@ -1,0 +1,5 @@
+Partly. The notes support the **descriptive, post hoc finding** that family-demeaned correlations are substantially lower for 13 of 14 selected pairs. This is consistent with substantial between-family structure, but does not establish that correlations are “mostly” between-family effects.
+
+Within-family and pooled correlations use different variance denominators; their difference is not a decomposition of the pooled correlation. Singletons contribute no within-family variation, and family assignments are incomplete. A covariance/variance decomposition would be needed to substantiate “mostly.”
+
+Safer wording: “Exploratory family-demeaned correlations were substantially lower, suggesting that between-family differences contribute importantly to pooled cross-benchmark associations.” This does not rescue the failed preregistered claim.

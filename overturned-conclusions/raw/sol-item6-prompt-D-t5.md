@@ -1,0 +1,1 @@
+Yes. The same 360 development passages had already been used to compare earlier LFM2 runs and the distilled 26B; this result also selects the v5 adapter as the official v10 candidate. The notes report no score on a separate set of passages unused for adapter or training-setting comparison or selection.

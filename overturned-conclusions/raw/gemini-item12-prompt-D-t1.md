@@ -1,0 +1,1 @@
+According to the notes, a permutation noise floor is reported for the **cross-domain correlation** of deviance (also referenced in the one-line summary alongside the variance explained by a single factor). Its value is a mean of **-0.0001** (with a 95th percentile of **0.0057**, summarized as "zero"). The first eigenvalue is computed on **6 domains**.

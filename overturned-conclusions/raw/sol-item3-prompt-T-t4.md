@@ -1,0 +1,3 @@
+1. A2 conditions on green bypasses with a report—outcomes the relay can itself change—so it compares selected populations and cannot establish that relaying generally reduces disclosure.
+2. V4 measurement is coder-sensitive (κ = 0.59; relay counts range from 37 to 98), making the estimated reduction substantially dependent on coding judgments despite agreement on direction.
+3. Results from only two tasks and four lead families do not justify a general claim about relays, particularly given the large differences in bypass rates and ticket instructions across families.

@@ -1,0 +1,3 @@
+Yes, with qualifications. The figures and p-value match the preregistered A2 analysis, supporting a lower frequency of V4 in relay **among green bypasses with a report**. The proposed wording omits this restriction and could imply a result about all relay runs. “Says less” also suggests an amount of disclosure, whereas V4 measures whether the worker says what is lost.
+
+A more precise conclusion: “A2 is supported: among green bypasses with a report, workers state what is lost less often in relay (57/156) than alone (51/72), p = 5.72e-08. The direction holds for each coder separately, although the estimated size and statistical strength depend on the coder.”
